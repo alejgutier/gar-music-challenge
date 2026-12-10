@@ -207,6 +207,7 @@ describe("grabaciones preparadas", () => {
       length: 8.55,
       cut: 56.35,
       reveal: 56.35,
+      lyricAnswer: "Rema, rema, que va llegando ya",
     });
     Object.assign(instrumental, {
       start: 6,
@@ -218,9 +219,7 @@ describe("grabaciones preparadas", () => {
     expect(prepareExistingSongs(songs)).toBe(true);
     expect([classic.start, classic.length]).toEqual([45.4, 14]);
     expect([customized.start, customized.length]).toEqual([11, 5]);
-    expect([lyric.start, lyric.cut, lyric.reveal]).toEqual([
-      40.8, 55.65, 55.65,
-    ]);
+    expect([lyric.start, lyric.cut, lyric.reveal]).toEqual([39.8, 52, 52]);
     expect(instrumental.levelStarts).toEqual([22.1, 18.2, 15.55]);
     expect(instrumental.levelLengths).toEqual([4.5, 8, 11.4]);
     expect(prepareExistingSongs(songs)).toBe(false);
@@ -243,7 +242,13 @@ describe("grabaciones preparadas", () => {
     ].map((id) => catalog().find((song) => song.id === id)!);
     standard.start = 47;
     edited.start = 92;
-    Object.assign(lyric, { cut: 56.35, reveal: 56.35, length: 15.55 });
+    Object.assign(lyric, {
+      start: 40.8,
+      cut: 56.35,
+      reveal: 56.35,
+      length: 15.55,
+      lyricAnswer: "Rema, rema, que va llegando ya",
+    });
     delete lyric.revealLength;
     Object.assign(instrumental, {
       start: 132,
@@ -255,7 +260,7 @@ describe("grabaciones preparadas", () => {
     expect(prepareExistingSongs(songs)).toBe(true);
     expect([standard.start, edited.start]).toEqual([45.4, 92]);
     expect([lyric.cut, lyric.reveal, lyric.revealLength]).toEqual([
-      55.65, 55.65, 3.3,
+      52, 52, 6.95,
     ]);
     expect(instrumental.levelStarts).toEqual([6.45, 4.75, 3.7]);
     expect(instrumental.levelLengths).toEqual([4.7, 6.5, 8.3]);
@@ -267,8 +272,37 @@ describe("grabaciones preparadas", () => {
       const copy = structuredClone(songs);
       delete copy[2].revealLength;
       importMeta(copy, raw, csv);
-      expect(copy[2].revealLength).toBe(3.3);
+      expect(copy[2].revealLength).toBe(6.95);
     }
+  });
+  it("adelanta el corte que revelaba el coro de Las cuatro fiestas", () => {
+    const original = catalog().find((song) => song.id === "12")!;
+    const previous = {
+      ...original,
+      start: 40.8,
+      cut: 55.65,
+      reveal: 55.65,
+      length: 14.85,
+      revealLength: 3.3,
+      lyricAnswer: "Rema, rema, que va llegando ya",
+    };
+    const custom = {
+      ...previous,
+      lyricAnswer: "Una frase elegida por el conductor",
+    };
+    expect(prepareExistingSongs([previous, custom])).toBe(true);
+    expect(previous).toMatchObject({
+      cut: 52,
+      reveal: 52,
+      length: 12.2,
+      revealLength: 6.95,
+      lyricAnswer: original.lyricAnswer,
+    });
+    const prelude = clipRange(previous, 1, false);
+    expect(prelude.start + prelude.length).toBe(52);
+    expect(clipRange(previous, 1, true)).toEqual({ start: 52, length: 6.95 });
+    expect(custom.cut).toBe(55.65);
+    expect(prepareExistingSongs([previous, custom])).toBe(false);
   });
   it("actualiza las pistas guardadas del catálogo y conserva las editadas", () => {
     const standard = {

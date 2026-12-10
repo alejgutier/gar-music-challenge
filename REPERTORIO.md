@@ -14,7 +14,7 @@ La cabina incluye estas 32 grabaciones. La modalidad Clásica utiliza 19 grabaci
 | 09 | [Arbolito de Navidad](https://www.youtube.com/watch?v=1ps-QIAtBe4&t=10s) | Los 50 de Joselito | 0:10,90 – 0:55,90 · 45 s |
 | 10 | [Navidad](https://www.youtube.com/watch?v=Vk3wjfJDHcU&t=26s) | Guayacán Orquesta | 0:26,00 – 0:59,40 y luego 0:08,00 – 0:19,60 · 45 s |
 | 11 | [Loquito por ti](https://www.youtube.com/watch?v=HhFm8wCDm8s&t=35s) | Armando Hernández y El Combo Caribe | 0:35,80 – 0:59,40 y luego 0:13,00 – 0:34,40 · 45 s |
-| 12 | [Las cuatro fiestas](https://www.youtube.com/watch?v=rLW8rJUFUno&t=40s) | Diomedes Díaz | 0:40,80 – 0:55,65 · continuación hasta 0:58,95 |
+| 12 | [Las cuatro fiestas](https://www.youtube.com/watch?v=rLW8rJUFUno&t=39s) | Diomedes Díaz | 0:39,80 – 0:52,00 · continuación hasta 0:58,95 |
 | 13 | [El año viejo](https://www.youtube.com/watch?v=N-7wMQwpjWE&t=24s) | Tony Camargo | 0:24,40 – 0:40,85 · continuación hasta 0:55,85 |
 | 14 | [Feliz Nochebuena](https://www.youtube.com/watch?v=A9B1tEw8pdY&t=12s) | Rodolfo Aicardi y Los Hispanos | 0:12,60 – 0:54,60 · 42 s |
 | 15 | [Mensaje de Navidad](https://www.youtube.com/watch?v=ALKabDn8meM&t=23s) | Diomedes Díaz | 0:23,20 – 0:59,40 y luego 0:23,20 – 0:29,00 · 42 s |
@@ -37,7 +37,7 @@ La cabina incluye estas 32 grabaciones. La modalidad Clásica utiliza 19 grabaci
 | 32 | [El aguardientosky](https://www.youtube.com/watch?v=1O1S039pk2Q&t=16s) | Gustavo Quintero y Los Graduados | 0:16,00 – 0:58,00 · 42 s |
 | 33 | [Otro año](https://www.youtube.com/watch?v=EALW_KofAWE&t=11s) | Los Caporales del Magdalena | 0:11,00 – 0:53,00 · 42 s |
 
-Los tiempos corresponden al video enlazado. En **No olvides la letra** el reloj se abre al llegar al corte y el conductor puede repetir el preludio antes de revelar. La revelación retoma la pista pausada desde ese punto con transiciones breves de volumen. La modalidad Clásica incluye los ID 01, 02, 12 y 13. La Completa suma 21, 23, 27 y 31. Las preguntas de identificación disponen de cortes automáticos cercanos a 40 o 45 segundos. En **Esto me suena**, cada fila muestra los tres pasajes por orden de pista. El corte automático repite tres veces el pasaje seleccionado.
+Los tiempos corresponden al video enlazado. En **No olvides la letra** el reloj se abre al llegar al corte y el conductor puede repetir el preludio antes de revelar. **Revelar y puntuar** muestra la frase y abre la puntuación. **Escuchar continuación** retoma la pista desde el corte. La modalidad Clásica incluye los ID 01, 02, 12 y 13. La Completa suma 21, 23, 27 y 31. Las preguntas de identificación disponen de cortes automáticos cercanos a 40 o 45 segundos. En **Esto me suena**, cada fila muestra los tres pasajes por orden de pista. El corte automático repite tres veces el pasaje seleccionado.
 
 El videoclip de «Modita antigua» acredita a Ryan Castro y SOG. «Tabaco y ron» corresponde a la grabación con La Típica RA7. «El aguardientosky» entra en **La máquina del tiempo** con 1972 como año de referencia. «Otro año» ocupa su antigua plaza de reserva. [Ficha de Codiscos en Apple Music](https://music.apple.com/us/song/1713996658) · [Video oficial de Otro año](https://www.youtube.com/watch?v=EALW_KofAWE).
 

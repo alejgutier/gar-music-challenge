@@ -600,7 +600,7 @@ export function Desk(p: DeskProps) {
         g.events.some((e) => e.kind === "answer" && e.question === song.id) && (
           <QuestionRecap g={g} song={song} />
         )}
-      {["reveal", "validate"].includes(g.phase) && song && !revealing && (
+      {["reveal", "validate"].includes(g.phase) && song && (
         <QuickScore key={song.id} g={g} edit={edit} song={song} />
       )}
       {g.phase === "scored" && (
@@ -681,7 +681,7 @@ export function Desk(p: DeskProps) {
             (g.settings.youtubeInStudio && track?.youtubeUrl)) && (
             <button onClick={() => play(false, true)}>
               <Play />
-              Escuchar revelación
+              {g.round === 3 ? "Escuchar continuación" : "Escuchar revelación"}
             </button>
           )}
       </div>

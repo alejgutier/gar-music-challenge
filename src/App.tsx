@@ -413,10 +413,6 @@ export default function App({ practice }: { practice: boolean }) {
       const revealed = ref.current;
       if (revealed?.round === 4 && revealed.phase === "ready")
         playReadyQuestion();
-      if (revealed?.phase === "validate" && revealed.round === 3) {
-        const track = current(revealed);
-        if (track?.youtubeUrl || track?.asset) void play(false, true);
-      }
       return;
     }
     if (["reveal", "validate"].includes(currentState.phase)) {

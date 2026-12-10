@@ -86,16 +86,20 @@ type LyricCue = {
   video: string;
   cut: number;
   text: string;
-  previousCut?: number;
+  previousCuts?: readonly number[];
+  start?: { previous: number; current: number };
   previousText?: string;
-  revealLength?: { previous?: number; current: number };
+  revealLength?: {
+    previous?: readonly (number | undefined)[];
+    current: number;
+  };
 };
 const lyricsById: Record<string, LyricCue | undefined> = {
   "01": {
     video: "8XKWCugA5LQ",
     cut: 55,
-    previousCut: 53.85,
-    revealLength: { previous: 5.5, current: 4.55 },
+    previousCuts: [53.85],
+    revealLength: { previous: [5.5], current: 4.55 },
     text: "Ay, cariño",
   },
   "02": {
@@ -105,14 +109,17 @@ const lyricsById: Record<string, LyricCue | undefined> = {
   },
   "12": {
     video: "rLW8rJUFUno",
-    cut: 55.65,
-    previousCut: 56.35,
-    text: "Rema, rema, que va llegando ya",
+    cut: 52,
+    previousCuts: [55.65, 56.35],
+    start: { previous: 40.8, current: 39.8 },
+    previousText: "Rema, rema, que va llegando ya",
+    revealLength: { previous: [3.3, undefined], current: 6.95 },
+    text: "Rema, rema, que va llegando Juan",
   },
   "13": {
     video: "N-7wMQwpjWE",
     cut: 40.85,
-    previousCut: 41.25,
+    previousCuts: [41.25],
     text: "Y una buena suegra",
   },
   "14": { video: "A9B1tEw8pdY", cut: 26.7, text: "Olé, lo, lo, lei" },
@@ -130,7 +137,7 @@ const lyricsById: Record<string, LyricCue | undefined> = {
   "23": {
     video: "cgVZWNsyiAs",
     cut: 35.45,
-    previousCut: 32.65,
+    previousCuts: [32.65],
     text: "Quisiera verla de cerca",
   },
   "27": {
@@ -142,7 +149,7 @@ const lyricsById: Record<string, LyricCue | undefined> = {
   "31": {
     video: "KDIsc1d_ytQ",
     cut: 31.5,
-    previousCut: 30.82,
+    previousCuts: [30.82],
     revealLength: { current: 3.75 },
     text: "Con tus brisas decembrinas",
   },
@@ -161,17 +168,22 @@ function prepareLyricCues(songs: Song[]) {
     )
       continue;
 
-    if (cue.previousCut !== undefined && song.cut === cue.previousCut) {
+    const previousCut = song.cut;
+    if (previousCut !== null && cue.previousCuts?.includes(previousCut)) {
       if (
         song.asset ||
         song.start >= cue.cut ||
-        song.reveal !== cue.previousCut ||
-        song.length !== gap(song.start, cue.previousCut)
+        song.reveal !== previousCut ||
+        song.length !== gap(song.start, previousCut)
       )
         continue;
+      if (song.start === cue.start?.previous) song.start = cue.start.current;
       song.cut = song.reveal = cue.cut;
       song.length = gap(song.start, cue.cut);
-      if (cue.revealLength && song.revealLength === cue.revealLength.previous)
+      if (
+        cue.revealLength &&
+        (cue.revealLength.previous ?? [undefined]).includes(song.revealLength)
+      )
         song.revealLength = cue.revealLength.current;
       changed = true;
     }

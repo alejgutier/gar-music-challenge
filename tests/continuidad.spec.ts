@@ -4,7 +4,7 @@ import { emptyAnswer } from "../src/game/types";
 import { offlineServer } from "./offlineServer";
 import { wavFixture } from "./wavFixture";
 
-test("el preludio puede repetirse y la revelación continúa desde el último corte", async ({
+test("repetir, puntuar y escuchar la continuación son acciones separadas", async ({
   page,
   context,
 }) => {
@@ -138,8 +138,17 @@ test("el preludio puede repetirse y la revelación continúa desde el último co
     await expect(
       page.locator(".private-track").getByText(phrase, { exact: true }),
     ).toBeVisible();
-    const starts = await page.evaluate(() => Reflect.get(window, "starts"));
-    expect(starts).toHaveLength(4);
+    const readStarts = () => page.evaluate(() => Reflect.get(window, "starts"));
+    expect(await readStarts()).toHaveLength(3);
+    await page.getByRole("button", { name: "Escuchar continuación" }).click();
+    await expect(
+      page.getByText("La canción continúa desde el corte."),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Acertó +3", exact: true }).first(),
+    ).toBeVisible();
+    await expect.poll(readStarts).toHaveLength(4);
+    const starts = await readStarts();
     expect(starts[3].src).toBe(starts[2].src);
     expect(Math.abs(starts[3].position - stops[2])).toBeLessThan(0.1);
     expect(await page.evaluate(() => Reflect.get(window, "seeks"))).toEqual([
