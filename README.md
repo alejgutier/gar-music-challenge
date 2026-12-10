@@ -4,7 +4,7 @@
 
 ## Abrir el concurso
 
-En **Windows**, usa Python 3.9 o posterior y abre [Descargas para Windows](https://github.com/alejgutier/gar-music-challenge/tree/descargas). Puedes extraer el ZIP o reconstruir la aplicación desde el TXT Kadabra con `py -3 .\kadabra_build.py`. Después abre **Iniciar.bat**. La [guía de Windows](WINDOWS.md) explica ambos recorridos y cómo trasladar una sesión.
+En **Windows**, usa Python 3.9 o posterior y abre [Descargas para Windows](https://github.com/alejgutier/gar-music-challenge/tree/descargas). Puedes extraer el ZIP o reconstruir la aplicación desde el TXT Kadabra con `py -3 .\kadabra_build.py`. Después abre PowerShell en la carpeta de la aplicación y ejecuta `py -3 .\iniciar.py`. La [guía de Windows](WINDOWS.md) explica ambos recorridos y cómo trasladar una sesión.
 
 En **macOS**, la edición compilada para Python se abre con **Iniciar.command** o `python3 iniciar.py`. Necesita Python 3.
 

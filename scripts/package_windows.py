@@ -29,10 +29,8 @@ OUTPUT = ROOT / "entrega"
 def runtime_files() -> dict[str, bytes]:
     files = {
         name: (ROOT / name).read_bytes()
-        for name in ("Iniciar.bat", "iniciar.py", "WINDOWS.md", "REPERTORIO.md")
+        for name in ("iniciar.py", "WINDOWS.md", "REPERTORIO.md")
     }
-    batch = files["Iniciar.bat"].replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
-    files["Iniciar.bat"] = batch
     for path in sorted(DIST.rglob("*")):
         if path.is_file():
             files[path.relative_to(ROOT).as_posix()] = path.read_bytes()

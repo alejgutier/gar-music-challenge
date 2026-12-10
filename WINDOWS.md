@@ -10,7 +10,6 @@ Necesitas Python 3.9 o posterior. Para comprobarlo, abre PowerShell y escribe `p
 
 1. Descarga **GAR-Music-Challenge-Windows.zip**.
 2. Haz clic derecho sobre el ZIP, elige **Extraer todo** y abre la carpeta **GAR Music Challenge**.
-3. Haz doble clic en **Iniciar.bat**.
 
 ## Opción 2 · TXT Kadabra
 
@@ -22,11 +21,16 @@ Necesitas Python 3.9 o posterior. Para comprobarlo, abre PowerShell y escribe `p
    ```
 
    Si usas `python`, ejecuta `python .\kadabra_build.py`. El builder comprueba el SHA-256 de cada archivo, crea una carpeta nueva llamada **GAR Music Challenge** y deja listos los archivos de la aplicación. Para usar otra carpeta, indica el destino como segundo argumento, por ejemplo `py -3 .\kadabra_build.py .\GAR_Music_Challenge_KADABRA.txt ".\GAR nuevo"`.
-3. Abre la carpeta creada y haz doble clic en **Iniciar.bat**.
 
-## Durante el concurso
+## Abrir la cabina
 
-Mantén abierta la terminal que abrió **Iniciar.bat**. En el navegador, la cabina queda en **http://127.0.0.1:4285/**. También puedes iniciarla en PowerShell con `py -3 .\iniciar.py` desde la carpeta de la aplicación.
+Dentro de **GAR Music Challenge**, escribe `powershell` en la barra de direcciones del Explorador y pulsa Enter. En PowerShell, ejecuta:
+
+```powershell
+py -3 .\iniciar.py
+```
+
+Si tu instalación de Python usa el comando `python`, ejecuta `python .\iniciar.py`. Mantén abierta la terminal durante el concurso. La cabina se abre en **http://127.0.0.1:4285/**.
 
 - Pulsa **Pantalla pública** y mueve esa ventana a la segunda pantalla. Usa **Ensayo** para comprobar el audio y los altavoces.
 - Para las canciones de YouTube, usa una conexión a internet y habilita el reproductor en la cabina privada. El reto de palmas funciona sin conexión.
