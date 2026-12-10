@@ -4,7 +4,7 @@
 
 ## Abrir el concurso
 
-En **Windows**, descarga la edición portátil desde [Descargas para Windows](https://github.com/alejgutier/gar-music-challenge/tree/descargas). Extrae el ZIP y abre **Iniciar GAR.exe**. El navegador se abre en **http://127.0.0.1:4285/**. Deja abierta la ventana del iniciador durante el concurso. La [guía de Windows](WINDOWS.md) explica qué ZIP bajar y cómo trasladar tu preparación.
+En **Windows**, usa Python 3.9 o posterior y abre [Descargas para Windows](https://github.com/alejgutier/gar-music-challenge/tree/descargas). Puedes extraer el ZIP o reconstruir la aplicación desde el TXT Kadabra con `py -3 .\kadabra_build.py`. Después abre **Iniciar.bat**. La [guía de Windows](WINDOWS.md) explica ambos recorridos y cómo trasladar una sesión.
 
 En **macOS**, la edición compilada para Python se abre con **Iniciar.command** o `python3 iniciar.py`. Necesita Python 3.
 
@@ -82,4 +82,4 @@ La portada de vinilo y micrófono se creó con ImageGen para este proyecto. Su d
 
 ## Construir la edición para Windows
 
-En macOS o Linux, con Go 1.22 o posterior y `zip`, ejecuta `npm ci` y `sh scripts/package-windows.sh`. Los dos ZIP se generan en `entrega/`. El iniciador incorpora la compilación, por lo que es independiente del código fuente.
+Con Node.js y Python 3, ejecuta `npm ci`, `npm run build` y `python3 scripts/package_windows.py`. En Windows puedes usar `py -3 scripts/package_windows.py` para el último paso. El ZIP, el TXT Kadabra y el decodificador quedan en `entrega/`. El paquete incluye la aplicación compilada y sus archivos de inicio.
