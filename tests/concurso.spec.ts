@@ -63,7 +63,24 @@ test("cinco rondas, dos ventanas, marcador, recuperación y podio", async ({
           name: round === 4 ? "Pista 1 de 3" : "Pregunta 01",
         }),
       ).toBeVisible();
-      if (round === 2) await click("Excluir el año de esta pregunta");
+      const song = songs.find(
+        (entry) => entry.active && entry.round === round,
+      )!;
+      const guide = page.locator(".answer-guide");
+      await expect(guide.getByText(song.title, { exact: true })).toBeVisible();
+      await expect(guide.getByText(song.artist, { exact: true })).toBeVisible();
+      await expect(screen.locator(".on-air")).not.toContainText(song.title);
+      if (round === 2) {
+        await expect(guide).toContainText("Año exacto 2009");
+        await expect(screen.locator(".on-air")).not.toContainText("2009");
+        await click("Excluir el año de esta pregunta");
+        await expect(guide).toContainText("No puntúa");
+      }
+      if (round === 3) {
+        const phrase = song.lyricAnswer!.trim();
+        await expect(guide).toContainText(phrase);
+        await expect(screen.locator(".on-air")).not.toContainText(phrase);
+      }
       await page.locator("body").press("m");
       await expect(
         screen.getByRole("heading", { name: "Clasificación general" }),
@@ -147,6 +164,12 @@ test("cinco rondas, dos ventanas, marcador, recuperación y podio", async ({
       if (round < 4) await click("Continuar a la siguiente ronda");
     }
     await click("Abrir reto de palmas");
+    await expect(
+      page.getByRole("list", { name: "Patrón correcto" }).getByRole("listitem"),
+    ).toHaveCount(8);
+    await expect(
+      screen.getByText("Patrón correcto", { exact: false }),
+    ).toHaveCount(0);
     await click("Reproducir ritmo");
     await click("Los Cañonazos Ganó +1");
     await expect(
@@ -226,8 +249,20 @@ test("audio importado, pausa con M y reconexión del proyector", async ({
   await page.locator("body").press("m");
   await expect(screen.locator(".timer")).toBeVisible({ timeout: 6000 });
   await expect(screen.locator(".on-air")).not.toContainText("El hijo ausente");
-  await expect(page.locator("body")).not.toContainText("El hijo ausente");
-  await expect(page.locator("body")).not.toContainText("Pastor López");
+  const guide = page.locator(".answer-guide");
+  await expect(
+    guide.getByText("El hijo ausente", { exact: true }),
+  ).toBeVisible();
+  await expect(guide.getByText("Pastor López", { exact: true })).toBeVisible();
+  await guide.locator("summary").click();
+  await expect(
+    guide.getByText("El hijo ausente", { exact: true }),
+  ).toBeHidden();
+  await guide.locator("summary").click();
+  await expect(
+    guide.getByText("El hijo ausente", { exact: true }),
+  ).toBeVisible();
+  await expect(page.locator(".monitor")).not.toContainText("El hijo ausente");
   await page
     .getByRole("button", { name: "Cerrar y revelar", exact: true })
     .click();

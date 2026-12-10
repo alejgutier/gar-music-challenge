@@ -116,9 +116,29 @@ test("modalidad Completa: 32 preguntas, año confirmado, saldo diferido y reto d
         } else await click("Cerrar y revelar");
         await expect(screen.locator(".on-air h1")).toHaveText(song.title);
         const delta = 3;
-        if (song.id === "08") {
-          await expect(screen.locator(".on-air")).toContainText("2008");
-          await expect(first.getByLabel("Año respondido")).toHaveCount(1);
+        if (r === 2) {
+          const year = first.getByLabel("Año respondido");
+          if (song.id === "08") {
+            await expect(screen.locator(".on-air")).toContainText("2008");
+            await expect(
+              first.getByRole("button", {
+                name: "Todo correcto +3",
+                exact: true,
+              }),
+            ).toHaveCount(0);
+            await year.fill("2007");
+            await expect(first).toContainText("Año incorrecto · 0 puntos");
+            await first
+              .getByRole("button", {
+                name: "Título e intérprete +2",
+                exact: true,
+              })
+              .click();
+            await expect(first.locator("dd").first()).toHaveText("+2 pts");
+            await expect(year).toHaveValue("2007");
+          }
+          await year.fill(String(song.year));
+          await expect(first).toContainText("Año exacto · +1 punto");
         }
         const verdict =
           r === 1

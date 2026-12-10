@@ -24,7 +24,7 @@ import {
   moreLevels,
   undoQuestion,
 } from "../game/engine";
-import { rhythmPrompt } from "../game/rhythm";
+import { rhythmPatterns, rhythmPrompt } from "../game/rhythm";
 import { issues } from "../game/report";
 import { Check, type StudioProps } from "./shared";
 import { manualTracks } from "../game/questionClips";
@@ -134,6 +134,17 @@ export function Desk(p: DeskProps) {
     song = current(g),
     dx = issues(g);
   const [sub, setSub] = useState("");
+  const [guideOpen, setGuideOpen] = useState(true);
+  const guide = (content: ReactNode) => (
+    <details
+      className="answer-guide"
+      open={guideOpen}
+      onToggle={(event) => setGuideOpen(event.currentTarget.open)}
+    >
+      <summary>Guía privada del conductor</summary>
+      {content}
+    </details>
+  );
   if (g.overlay)
     return (
       <section className="desk pane">
@@ -248,6 +259,7 @@ export function Desk(p: DeskProps) {
     const listening = g.rhythm.step === "listening";
     const canJudge = g.rhythm.step === "respond";
     const teams = g.teams.filter((team) => g.tieIds.includes(team.id));
+    const onsets: readonly number[] = rhythmPatterns[g.rhythm.index];
     return (
       <section className="desk pane">
         <div className="kicker">
@@ -270,6 +282,26 @@ export function Desk(p: DeskProps) {
               ? "Repetir ritmo"
               : "Reproducir ritmo"}
         </button>
+        {guide(
+          <div>
+            <p>
+              Patrón correcto · <b>●</b> palma, <b>·</b> silencio
+            </p>
+            <ol className="rhythm-guide" aria-label="Patrón correcto">
+              {["1", "y", "2", "y", "3", "y", "4", "y"].map((beat, index) => {
+                const clap = onsets.includes(index);
+                return (
+                  <li key={index} className={clap ? "clap" : undefined}>
+                    <small>{beat}</small>
+                    <b aria-label={clap ? "Palma" : "Silencio"}>
+                      {clap ? "●" : "·"}
+                    </b>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>,
+        )}
         {canJudge && (
           <section className="quickscore" aria-label="Ganador del reto">
             <h3>¿Quién lo repitió primero?</h3>
@@ -309,8 +341,6 @@ export function Desk(p: DeskProps) {
     g.round === 3 &&
     ["answer", "locked"].includes(g.phase) &&
     (song?.asset || (g.settings.youtubeInStudio && song?.youtubeUrl));
-  const lyricAnswer =
-    g.round === 3 && song?.round === 3 ? song.lyricAnswer?.trim() : undefined;
   const cue = track ? clipRange(track, g.level, revealAudio) : undefined;
   const needsSource =
     g.phase === "ready" &&
@@ -329,6 +359,47 @@ export function Desk(p: DeskProps) {
             ? "Pista terminada"
             : phases[g.phase]}
       </h2>
+      {song &&
+        [
+          "intro",
+          "ready",
+          "playing",
+          "answer",
+          "locked",
+          "reveal",
+          "validate",
+          "scored",
+        ].includes(g.phase) &&
+        guide(
+          <div className="private-track">
+            <Disc3 />
+            <div>
+              <small>
+                PREGUNTA {g.index + 1} DE {g.queue.length}
+              </small>
+              <b>{song.title}</b>
+              <span>{song.artist}</span>
+              {g.round === 2 && (
+                <p className="private-lyric-answer">
+                  <strong>Año exacto</strong>{" "}
+                  {song.year ?? "Sin año registrado"}
+                  {!song.yearScored && " · No puntúa"}
+                </p>
+              )}
+              {g.round === 3 && (
+                <div className="private-lyric-answer">
+                  <small>Frase que deben completar</small>
+                  <p>
+                    {song.lyricAnswer?.trim()
+                      ? "«" + song.lyricAnswer.trim() + "»"
+                      : "Frase pendiente en Repertorio."}
+                  </p>
+                </div>
+              )}
+              {song.reference && <p>{song.reference}</p>}
+            </div>
+          </div>,
+        )}
       {g.round === 2 &&
         song?.yearScored &&
         (!song.verified || !song.year) &&
@@ -463,13 +534,6 @@ export function Desk(p: DeskProps) {
             </p>
             {["playing", "answer", "locked"].includes(g.phase) && (
               <>
-                <div className="private-track">
-                  <Disc3 />
-                  <div>
-                    <small>RESPUESTA PARA EL CONDUCTOR</small>
-                    <b>{song.title}</b>
-                  </div>
-                </div>
                 <div className="team-actions">
                   {g.teams.map((team) => (
                     <button
@@ -537,36 +601,6 @@ export function Desk(p: DeskProps) {
         g.events.some((e) => e.kind === "answer" && e.question === song.id) && (
           <QuestionRecap g={g} song={song} />
         )}
-      {song && ["reveal", "validate", "scored"].includes(g.phase) && (
-        <div className="private-track">
-          <Disc3 />
-          <div>
-            <small>
-              GUÍA PRIVADA · PREGUNTA {g.index + 1} DE {g.queue.length}
-            </small>
-            <b>{song.title}</b>
-            <span>
-              {song.artist}{" "}
-              {g.round === 2 && !song.yearScored
-                ? " · Año fuera de puntuación"
-                : song.year
-                  ? " · " + song.year
-                  : ""}
-            </span>
-            {g.round === 3 && (
-              <div className="private-lyric-answer">
-                <small>Respuesta correcta</small>
-                <p>
-                  {lyricAnswer
-                    ? "«" + lyricAnswer + "»"
-                    : "Frase pendiente en Repertorio."}
-                </p>
-              </div>
-            )}
-            {song.reference && <p>{song.reference}</p>}
-          </div>
-        </div>
-      )}
       {["reveal", "validate"].includes(g.phase) && song && !revealing && (
         <QuickScore key={song.id} g={g} edit={edit} song={song} />
       )}

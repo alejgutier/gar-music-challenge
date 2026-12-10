@@ -43,6 +43,10 @@ Puedes usar **Asociar respaldo local** para guardar la misma versión de la grab
 
 ## Dirigir y puntuar
 
+La **Guía privada del conductor** muestra la solución de cada pregunta desde la cabina. Incluye el título, el intérprete, el año de referencia, la frase pendiente o el patrón del reto de palmas, según la ronda. Puedes ocultarla con un clic. La pantalla pública revela la respuesta cuando corresponde.
+
+En **La máquina del tiempo**, registra el año que dijo el equipo en **Año respondido**. Ese punto se suma solo si coincide con el año exacto del repertorio. **Título e intérprete** otorga sus dos puntos cuando el año falta o es incorrecto.
+
 En las primeras tres rondas, pulsa **Cerrar y revelar** para mostrar la solución y puntuar. Si el reloj ya llegó a cero, pulsa **Revelar y puntuar**. Elige un resultado por equipo. En la primera ronda, por ejemplo, **Ambos +3** suma tres puntos. Mientras quedan equipos pendientes puedes corregir el resultado y cada equipo muestra sus puntos de la pregunta y su total. Si publicas al cierre de ronda, **En pantalla** indica el saldo visible al público.
 
 En **Esto me suena**, los capitanes dicen el título en voz alta. Pulsa el botón del primer equipo que acierte, incluso mientras suena el fragmento. La app detiene la pista y el reloj, revela el título y registra 3, 2 o 1 punto según la pista. Si nadie acierta, pasa a la siguiente pista o pulsa **Revelar sin acierto** después de la tercera. Tras el último instrumental, **Mostrar clasificación** abre el marcador de cierre.

@@ -110,8 +110,7 @@ export function score(s: Song, a: Answer, bet = 0) {
         Number(
           s.yearScored &&
             s.year !== undefined &&
-            /^\d{4}$/.test(a.year) &&
-            Math.abs(Number(a.year) - s.year) <= 2,
+            a.year.trim() === String(s.year),
         )
       );
     case 3:

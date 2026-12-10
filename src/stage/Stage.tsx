@@ -23,7 +23,7 @@ export function useNow() {
 const instructions = [
   "",
   "Reconozcan el título y el intérprete.",
-  "¿Quién canta, cuál es la canción y de qué año es?",
+  "Identifiquen el título, el intérprete y el año exacto.",
   "Escuchen el preludio. Cuando se corte la música, completen la frase.",
   "Digan el título en voz alta. El primer equipo en acertar gana la pista.",
   rhythmPrompt,

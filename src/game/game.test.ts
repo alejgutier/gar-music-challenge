@@ -37,12 +37,15 @@ describe("Concurso", () => {
     expect(maxima(g)[2]).toBe(17);
   });
   it.each([
-    ["1991", 1],
-    ["1995", 1],
-    ["1990", 0],
-    ["1996", 0],
+    ["1991", 0],
+    ["1992", 0],
+    ["1993", 1],
+    ["1994", 0],
+    ["1995", 0],
+    ["1993.0", 0],
+    [" 1993 ", 1],
     ["", 0],
-  ])("año inclusivo %s", (year, n) => {
+  ])("exige el año exacto con respuesta %s", (year, n) => {
     const g = game();
     expect(
       score(

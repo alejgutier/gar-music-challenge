@@ -29,16 +29,6 @@ function YearResult({
         value={answer.artist}
         onChange={(artist) => store({ artist })}
       />
-      {song.yearScored && (
-        <label>
-          Año respondido
-          <input
-            value={answer.year}
-            inputMode="numeric"
-            onChange={(e) => store({ year: e.target.value })}
-          />
-        </label>
-      )}
       <button onClick={() => onRecord(answer)}>
         Registrar {score(song, answer)} pts
       </button>
@@ -133,6 +123,17 @@ export function QuickScore({
       {results.map((row) => {
         const t = row.team;
         const a = g.answers[t.id];
+        const store = (patch: Partial<Answer>) =>
+          edit((draft) =>
+            Object.assign(draft.answers[t.id], patch, { reviewed: false }),
+          );
+        const yearPoints =
+          g.round === 2 ? score(song, { ...emptyAnswer(), year: a.year }) : 0;
+        const titleAndArtist = {
+          title: true,
+          artist: true,
+          year: song.yearScored ? a.year : "",
+        };
         const choose = (result: Partial<Answer>) =>
           edit((s) => recordResult(s, song.id, t.id, result));
         const button = (
@@ -179,6 +180,28 @@ export function QuickScore({
             {!a.reviewed && row.points !== undefined && (
               <small>Cambio pendiente de registrar</small>
             )}
+            {g.round === 2 && song.yearScored && (
+              <div className="year-entry">
+                <label>
+                  Año respondido
+                  <input
+                    value={a.year}
+                    inputMode="numeric"
+                    aria-describedby={"year-feedback-" + t.id}
+                    onChange={(e) => store({ year: e.target.value })}
+                  />
+                </label>
+                <small id={"year-feedback-" + t.id} aria-live="polite">
+                  {!a.year.trim()
+                    ? "Solo puntúa el año exacto."
+                    : !/^\d{4}$/.test(a.year.trim())
+                      ? "Escribe el año con cuatro cifras."
+                      : yearPoints
+                        ? "Año exacto · +1 punto"
+                        : "Año incorrecto · 0 puntos"}
+                </small>
+              </div>
+            )}
             <div
               className={
                 "verdict-options" +
@@ -208,13 +231,11 @@ export function QuickScore({
                 </>
               ) : g.round === 2 ? (
                 button(
-                  "Todo correcto",
-                  "+" + (song.yearScored ? 3 : 2),
-                  {
-                    title: true,
-                    artist: true,
-                    year: song.yearScored ? String(song.year) : "",
-                  },
+                  song.yearScored && !yearPoints
+                    ? "Título e intérprete"
+                    : "Todo correcto",
+                  "+" + score(song, { ...a, ...titleAndArtist }),
+                  titleAndArtist,
                   "correct",
                 )
               ) : g.round === 4 ? (
@@ -242,11 +263,7 @@ export function QuickScore({
               <YearResult
                 answer={a}
                 song={song}
-                store={(patch) =>
-                  edit((s) =>
-                    Object.assign(s.answers[t.id], patch, { reviewed: false }),
-                  )
-                }
+                store={store}
                 onRecord={choose}
               />
             )}

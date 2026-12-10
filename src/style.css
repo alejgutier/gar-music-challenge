@@ -1556,6 +1556,33 @@ nav .nav-marker {
 .verdict-choice:focus-visible { outline: 2px solid #123e31; outline-offset: 1px; }
 .verdict-options.four .verdict-choice { font-size: clamp(0.68rem, 1vw, 0.81rem); }
 .verdict details { margin-top: 0.35rem; }
+.year-entry {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin-block: 0.55rem;
+}
+.year-entry label { margin: 0; }
+.year-entry input { width: 6rem; }
+.year-entry small { padding-block-end: 0.45rem; }
+.answer-guide { margin-top: 0.45rem; padding-block: 0.55rem; }
+.answer-guide summary { color: var(--pine); }
+.rhythm-guide {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.3rem;
+  padding: 0;
+  margin: 0.4rem 0;
+  list-style: none;
+}
+.rhythm-guide li {
+  padding: 0.25rem 0;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  text-align: center;
+}
+.rhythm-guide li.clap { background: #f4de9f; }
 .track-mode {
   display: flex;
   align-items: center;
