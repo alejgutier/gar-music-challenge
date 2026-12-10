@@ -280,9 +280,10 @@ export function Desk(p: DeskProps) {
               <small>PALABRA DEL RETO</small>
               <b>{singingWords[index]}</b>
               <p>
-                Da el turno al primer equipo que levante la mano. Comprueba que
-                cante dos canciones distintas y que se oiga la palabra en las
-                dos.
+                Da el turno al primer equipo que levante la mano. Valen
+                villancicos y canciones de Navidad o fin de año. Comprueba que
+                sean dos canciones distintas y que se oiga la palabra en ambos
+                fragmentos.
               </p>
             </div>
           </div>,

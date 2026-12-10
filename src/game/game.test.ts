@@ -17,6 +17,7 @@ import {
 import { maxima, places, standings, totals } from "./ranking";
 import { emptyAnswer } from "./types";
 import { publicState } from "../stage/public";
+import { singingWords } from "./singing";
 import { validateBackup } from "./validate";
 function game() {
   const g = fresh();
@@ -274,6 +275,23 @@ describe("Concurso", () => {
     });
     expect(restored.tieIds).toEqual(g.tieIds);
     expect(restored.rhythm).toBeUndefined();
+  });
+
+  it("ofrece las 32 palabras antes de volver a la primera", () => {
+    const g = game();
+    Object.assign(g, { phase: "break", round: 4, queue: ["16"] });
+    advance(g);
+    const drawn: string[] = [];
+    for (let i = 0; i < 32; i++) {
+      showSingingWord(g);
+      drawn.push(publicState(g).singing!.word!);
+      openSinging(g);
+      nextSingingWord(g);
+    }
+    expect(drawn).toEqual(singingWords);
+    expect(new Set(drawn).size).toBe(32);
+    showSingingWord(g);
+    expect(publicState(g).singing?.word).toBe("Navidad");
   });
 
   it("publica solo la pista instrumental que ya está en juego", () => {
