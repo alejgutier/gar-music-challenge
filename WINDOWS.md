@@ -2,8 +2,8 @@
 
 Compatible con Windows 10 y 11 de 64 bits.
 
-1. Abre [la descarga de GAR en GitHub](https://github.com/alejgutier/gar-music-challenge/releases/latest) e inicia sesión con una cuenta con acceso al repositorio.
-2. En **Assets**, descarga **GAR-Music-Challenge-Windows-x64.zip**. Si tu PC es Windows sobre ARM, descarga **GAR-Music-Challenge-Windows-ARM64.zip**. En **Configuración → Sistema → Acerca de → Tipo de sistema** puedes comprobar cuál tienes.
+1. Abre [la descarga de GAR en GitHub](https://github.com/alejgutier/gar-music-challenge/tree/descargas) e inicia sesión con una cuenta con acceso al repositorio.
+2. Abre **GAR-Music-Challenge-Windows-x64.zip** y pulsa **Download raw file**. Para Windows sobre ARM, elige **GAR-Music-Challenge-Windows-ARM64.zip**. En **Configuración → Sistema → Acerca de → Tipo de sistema** puedes comprobar cuál tienes.
 3. Haz clic derecho sobre el ZIP, elige **Extraer todo** y abre la carpeta extraída.
 4. Abre **Iniciar GAR.exe**. Se abrirá la cabina en tu navegador. Si necesitas abrirla manualmente, escribe **http://127.0.0.1:4285/**. Mantén abierta la ventana **GAR Music Challenge** durante el concurso. El ejecutable es portátil y no requiere Python, Node.js ni permisos de administrador.
 5. Desde la cabina pulsa **Pantalla pública** y mueve la proyección a la segunda pantalla. Mantén la cabina en tu pantalla para controlar el audio y puntuar. Usa **Ensayo** para comprobar el audio y los altavoces antes de empezar la sesión oficial.

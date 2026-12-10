@@ -4,7 +4,7 @@
 
 ## Abrir el concurso
 
-En **Windows**, descarga la edición portátil desde [Releases](https://github.com/alejgutier/gar-music-challenge/releases/latest). Extrae el ZIP y abre **Iniciar GAR.exe**. El navegador se abre en **http://127.0.0.1:4285/**. Deja abierta la ventana del iniciador durante el concurso. La [guía de Windows](WINDOWS.md) explica qué ZIP bajar y cómo trasladar tu preparación.
+En **Windows**, descarga la edición portátil desde [Descargas para Windows](https://github.com/alejgutier/gar-music-challenge/tree/descargas). Extrae el ZIP y abre **Iniciar GAR.exe**. El navegador se abre en **http://127.0.0.1:4285/**. Deja abierta la ventana del iniciador durante el concurso. La [guía de Windows](WINDOWS.md) explica qué ZIP bajar y cómo trasladar tu preparación.
 
 En **macOS**, la edición compilada para Python se abre con **Iniciar.command** o `python3 iniciar.py`. Necesita Python 3.
 
