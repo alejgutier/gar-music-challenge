@@ -26,7 +26,12 @@ import {
   moreLevels,
   undoQuestion,
 } from "../game/engine";
-import { singingPrompt, singingSeconds, singingWords } from "../game/singing";
+import {
+  bonusTurns,
+  singingPrompt,
+  singingSeconds,
+  singingWords,
+} from "../game/singing";
 import { instrumentalHint } from "../game/instrumental";
 import { issues } from "../game/report";
 import { Check, type StudioProps } from "./shared";
@@ -257,19 +262,21 @@ export function Desk(p: DeskProps) {
       </div>
     );
   if (g.phase === "tie" && g.singing) {
-    const { kind, step, deadline, index } = g.singing;
+    const { kind, step, deadline, index, completed } = g.singing;
     const bonus = kind === "bonus";
+    const turn = (completed?.length ?? 0) + 1;
     const teams = g.teams.filter((team) => g.tieIds.includes(team.id));
     return (
       <section className="desk pane">
         <div className="kicker">
-          <Trophy /> {bonus ? "RONDA 5 · BONUS" : "DESEMPATE"}
+          <Trophy />
+          {bonus ? `RONDA 5 · VUELTA ${turn} DE ${bonusTurns}` : "DESEMPATE"}
         </div>
         <h2>{bonus ? rounds[5] : "Desempate de Palabra cantada"}</h2>
         <p>{singingPrompt}</p>
         <p className="tie-eligible">
           {bonus
-            ? "Todos los equipos compiten por un punto extra."
+            ? "+1 punto para el primer equipo que cante dos fragmentos válidos."
             : "Compiten " +
               new Intl.ListFormat("es").format(teams.map((team) => team.name)) +
               "."}
@@ -327,11 +334,17 @@ export function Desk(p: DeskProps) {
               </div>
             </section>
             <div className="toolbar tie-actions">
-              <button onClick={() => edit(nextSingingWord)}>
-                Otra palabra
-              </button>
+              {!bonus && (
+                <button onClick={() => edit(nextSingingWord)}>
+                  Otra palabra
+                </button>
+              )}
               <button onClick={() => edit((draft) => resolveSinging(draft))}>
-                {bonus ? "Cerrar sin ganador" : "Compartir primer lugar"}
+                {bonus
+                  ? turn < bonusTurns
+                    ? "Sin ganador · siguiente vuelta"
+                    : "Sin ganador · cerrar ronda"
+                  : "Compartir primer lugar"}
               </button>
             </div>
           </>

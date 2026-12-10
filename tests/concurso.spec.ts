@@ -188,8 +188,33 @@ test("cinco rondas, dos ventanas, marcador, recuperación y podio", async ({
     ).toBeVisible();
     await click("Dar paso al canto");
     await click("Los Cañonazos Ganó +1");
+    for (const [i, word] of ["Amor", "Noche", "Corazón", "Fiesta"].entries()) {
+      const turn = i + 2;
+      await expect(
+        screen.getByText(`Vuelta ${turn} de 5`, { exact: false }),
+      ).toBeVisible();
+      await expect(
+        screen.getByRole("heading", { name: word, exact: true }),
+      ).toHaveCount(0);
+      await click("Mostrar palabra · 20 s");
+      await expect(
+        screen.getByRole("heading", { name: word, exact: true }),
+      ).toBeVisible();
+      await click("Dar paso al canto");
+      await click(
+        turn === 2
+          ? "Los Parranderos Ganó +1"
+          : turn === 4
+            ? "Los Cañonazos Ganó +1"
+            : turn === 5
+              ? "Sin ganador · cerrar ronda"
+              : "Sin ganador · siguiente vuelta",
+      );
+    }
     await expect(
-      screen.getByText(/Los Cañonazos · \+1 punto en la ronda 5/),
+      screen.getByText(
+        /Ronda 5 · Los Cañonazos \+2 puntos · Los Parranderos \+1 punto/,
+      ),
     ).toBeVisible();
     await click("Presentar podio");
     await expect(

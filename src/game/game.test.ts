@@ -17,7 +17,7 @@ import {
 import { maxima, places, standings, totals } from "./ranking";
 import { emptyAnswer } from "./types";
 import { publicState } from "../stage/public";
-import { singingWords } from "./singing";
+import { bonusTurns, singingWords } from "./singing";
 import { validateBackup } from "./validate";
 function game() {
   const g = fresh();
@@ -33,9 +33,9 @@ describe("Concurso", () => {
   });
   it("calcula los máximos a partir de las grabaciones y criterios activos", () => {
     const g = game();
-    expect(maxima(g)).toEqual([0, 15, 18, 12, 12, 1]);
+    expect(maxima(g)).toEqual([0, 15, 18, 12, 12, 5]);
     g.songs.forEach((s) => (s.active = true));
-    expect(maxima(g)).toEqual([0, 30, 18, 24, 24, 1]);
+    expect(maxima(g)).toEqual([0, 30, 18, 24, 24, 5]);
     g.songs[7].yearScored = false;
     expect(maxima(g)[2]).toBe(17);
   });
@@ -166,10 +166,22 @@ describe("Concurso", () => {
     const first = restored.teams[0].id;
     resolveSinging(restored, first);
     resolveSinging(restored, first);
-    expect(restored.phase).toBe("break");
+    expect(restored.phase).toBe("tie");
     expect(totals(restored.events)[first]).toBe(3);
+    for (let turn = 2; turn <= bonusTurns; turn++) {
+      expect(publicState(restored).singing).toMatchObject({
+        turn,
+        step: "ready",
+      });
+      showSingingWord(restored);
+      openSinging(restored);
+      resolveSinging(restored, turn === 5 ? first : undefined);
+    }
+    expect(restored.phase).toBe("break");
+    expect(totals(restored.events)[first]).toBe(4);
     expect(publicState(restored)).toMatchObject({
       bonusClosed: true,
+      bonusResults: [{ name: restored.teams[0].name, points: 2 }],
       tiePending: false,
       lastRound: 5,
     });
@@ -224,6 +236,11 @@ describe("Concurso", () => {
     expect(g.phase).toBe("tie");
     openSinging(g);
     resolveSinging(g, "third");
+    for (let turn = 2; turn <= bonusTurns; turn++) {
+      showSingingWord(g);
+      openSinging(g);
+      resolveSinging(g);
+    }
     const scores = totals(g.events);
     expect(scores.third).toBe(1);
     expect(publicState(g)).toMatchObject({
@@ -233,14 +250,15 @@ describe("Concurso", () => {
     });
     advance(g);
     expect(g.singing).toEqual({
-      index: 1,
+      index: 5,
       step: "ready",
       deadline: null,
       kind: "tiebreak",
+      completed: [0, 1, 2, 3, 4],
     });
     expect(g.tieIds).toEqual(g.teams.slice(0, 2).map((team) => team.id));
     nextSingingWord(g);
-    expect(g.singing?.index).toBe(2);
+    expect(g.singing?.index).toBe(6);
     showSingingWord(g);
     const restored = validateBackup(structuredClone(g));
     expect(restored.singing?.step).toBe("thinking");
@@ -277,21 +295,31 @@ describe("Concurso", () => {
     expect(restored.rhythm).toBeUndefined();
   });
 
-  it("ofrece las 32 palabras antes de volver a la primera", () => {
+  it("deja cambiar una palabra antes de mostrarla y evita repetir vueltas jugadas tras restaurar", () => {
     const g = game();
     Object.assign(g, { phase: "break", round: 4, queue: ["16"] });
     advance(g);
     const drawn: string[] = [];
     for (let i = 0; i < 32; i++) {
-      showSingingWord(g);
-      drawn.push(publicState(g).singing!.word!);
-      openSinging(g);
+      drawn.push(singingWords[g.singing!.index]);
       nextSingingWord(g);
     }
     expect(drawn).toEqual(singingWords);
-    expect(new Set(drawn).size).toBe(32);
     showSingingWord(g);
     expect(publicState(g).singing?.word).toBe("Navidad");
+    openSinging(g);
+    nextSingingWord(g);
+    expect(publicState(g).singing?.word).toBe("Navidad");
+    resolveSinging(g);
+    const restored = validateBackup(structuredClone(g));
+    for (let i = 0; i < 30; i++) nextSingingWord(restored);
+    expect(restored.singing?.index).toBe(31);
+    nextSingingWord(restored);
+    showSingingWord(restored);
+    expect(publicState(restored).singing).toMatchObject({
+      turn: 2,
+      word: "Amor",
+    });
   });
 
   it("publica solo la pista instrumental que ya está en juego", () => {

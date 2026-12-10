@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Disc3, Radio, Maximize, Star } from "lucide-react";
-import { singingPrompt } from "../game/singing";
+import { bonusTurns, singingPrompt } from "../game/singing";
 import { Board } from "./Board";
 import { channelName, type PublicView } from "./public";
 import { useAsset } from "../media/useAsset";
@@ -235,7 +235,7 @@ export function Stage({
                       <>
                         <p className="stage-cue">
                           {v.singing.kind === "bonus"
-                            ? "Todos los equipos compiten por un punto extra."
+                            ? `Vuelta ${v.singing.turn ?? 1} de ${bonusTurns} · +1 punto para el primer equipo que acierte.`
                             : v.tieTeams.join(" · ")}
                         </p>
                         {v.singing.step === "thinking" && (

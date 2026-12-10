@@ -1,4 +1,5 @@
 import { type Game, type ScoreEvent, type Team } from "./types";
+import { bonusTurns } from "./singing";
 export function totals(events: ScoreEvent[]) {
   const scores: Record<string, number> = {};
   for (const event of events)
@@ -91,6 +92,6 @@ export function maxima(g: Game) {
   const byRound = [0, 0, 0, 0, 0, 0];
   for (const s of g.songs.filter((s) => s.active && s.round !== 5))
     byRound[s.round] += s.round === 2 && !s.yearScored ? 2 : 3;
-  byRound[5] = 1;
+  byRound[5] = bonusTurns;
   return byRound;
 }

@@ -102,6 +102,15 @@ test("corta el instrumental con el primer acierto y desempata cantando sin YouTu
     await button("Mostrar palabra · 20 s").click();
     await button("Dar paso al canto").click();
     await button("Los Corraleros Ganó +1").click();
+    for (let turn = 2; turn <= 5; turn++) {
+      await button("Mostrar palabra · 20 s").click();
+      await button("Dar paso al canto").click();
+      await button(
+        turn === 5
+          ? "Sin ganador · cerrar ronda"
+          : "Sin ganador · siguiente vuelta",
+      ).click();
+    }
     await expect(
       screen.getByText(/Hay empate en el primer lugar/),
     ).toBeVisible();
@@ -114,7 +123,7 @@ test("corta el instrumental con el primer acierto y desempata cantando sin YouTu
     await expect(page.locator(".live-desk input")).toHaveCount(0);
     await button("Mostrar palabra · 20 s").click();
     await expect(
-      screen.getByRole("heading", { name: "Amor", exact: true }),
+      screen.getByRole("heading", { name: "Sol", exact: true }),
     ).toBeVisible();
     await expect(button("Los Parranderos Ganó")).toHaveCount(0);
     await page.clock.fastForward(21000);
@@ -123,7 +132,7 @@ test("corta el instrumental con el primer acierto y desempata cantando sin YouTu
     await button("Otra palabra").click();
     await button("Mostrar palabra · 20 s").click();
     await expect(
-      screen.getByRole("heading", { name: "Noche", exact: true }),
+      screen.getByRole("heading", { name: "Vida", exact: true }),
     ).toBeVisible();
     await button("Dar paso al canto").click();
     await button("Los Parranderos Ganó").click();

@@ -1,5 +1,5 @@
 import { current, leaders, nextScoringRound, phases } from "../game/engine";
-import { standings, lastClosedRound } from "../game/ranking";
+import { standings, lastClosedRound, totals } from "../game/ranking";
 import { instrumentalHint } from "../game/instrumental";
 import { singingWords } from "../game/singing";
 import { type Game, rounds } from "../game/types";
@@ -13,7 +13,9 @@ export function publicState(g: Game) {
       singing && singing.kind === "tiebreak"
         ? "Desempate de Palabra cantada"
         : rounds[g.round],
-    bonus = g.events.find((event) => event.kind === "bonus");
+    bonusTotals = bonusClosed
+      ? totals(g.events.filter((event) => event.kind === "bonus"))
+      : {};
   const board =
     g.phase === "podium"
       ? "final"
@@ -50,7 +52,9 @@ export function publicState(g: Game) {
     paused: !!g.resumePhase,
     preFinal: endOfRounds && !bonusClosed,
     bonusClosed,
-    bonusWinner: g.teams.find((team) => team.id === bonus?.team)?.name,
+    bonusResults: g.teams
+      .filter((team) => bonusTotals[team.id] > 0)
+      .map((team) => ({ name: team.name, points: bonusTotals[team.id] })),
     tiePending: bonusClosed && leaders(g).length > 1,
     instrumentalHint:
       song &&
@@ -63,6 +67,10 @@ export function publicState(g: Game) {
           kind: singing.kind,
           step: singing.step,
           deadline: singing.deadline,
+          turn:
+            singing.kind === "bonus"
+              ? (singing.completed?.length ?? 0) + 1
+              : undefined,
           word:
             singing.step === "ready" ? undefined : singingWords[singing.index],
         }

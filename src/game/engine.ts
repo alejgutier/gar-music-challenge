@@ -11,7 +11,7 @@ import {
   emptyAnswer,
 } from "./types";
 import { places, totals, tieResults } from "./ranking";
-import { singingSeconds, singingWords } from "./singing";
+import { bonusTurns, singingSeconds, singingWords } from "./singing";
 export const uid = () => crypto.randomUUID();
 export function shuffle<T>(values: T[], random = Math.random) {
   const a = [...values];
@@ -473,15 +473,25 @@ function showPodium(g: Game) {
   g.overlay = false;
 }
 
+function nextUnusedSingingIndex(index: number, completed: readonly number[]) {
+  do {
+    index = (index + 1) % singingWords.length;
+  } while (completed.includes(index));
+  return index;
+}
+
 function enterSinging(g: Game, kind: NonNullable<Game["singing"]>["kind"]) {
   const teams = kind === "bonus" ? g.teams : leaders(g);
+  const completed = kind === "bonus" ? [] : (g.singing?.completed ?? []);
   const index =
-    kind === "bonus" ? 0 : ((g.singing?.index ?? -1) + 1) % singingWords.length;
+    kind === "bonus"
+      ? 0
+      : nextUnusedSingingIndex(g.singing?.index ?? -1, completed);
   g.round = 5;
   g.roundStart = Date.now();
   g.tieIds = teams.map((team) => team.id);
   g.tieSong = "";
-  g.singing = { index, step: "ready", deadline: null, kind };
+  g.singing = { index, step: "ready", deadline: null, kind, completed };
   g.phase = "tie";
   g.deadline = null;
   g.ended = 0;
@@ -524,10 +534,14 @@ export function nextSingingWord(g: Game) {
     g.phase !== "tie" ||
     g.overlay ||
     !g.singing ||
-    g.singing.step === "thinking"
+    (g.singing.step !== "ready" &&
+      !(g.singing.kind === "tiebreak" && g.singing.step === "sing"))
   )
     return;
-  g.singing.index = (g.singing.index + 1) % singingWords.length;
+  g.singing.index = nextUnusedSingingIndex(
+    g.singing.index,
+    g.singing.completed ?? [],
+  );
   g.singing.step = "ready";
 }
 
@@ -540,6 +554,10 @@ export function resolveSinging(g: Game, winner?: string) {
   )
     return;
   const bonus = g.singing.kind === "bonus";
+  const completed = g.singing.completed ?? [];
+  const reason = bonus
+    ? "Palabra cantada · vuelta " + (completed.length + 1)
+    : "Desempate de Palabra cantada";
   if (winner) {
     snapshotRanks(g);
     g.events.push({
@@ -549,19 +567,27 @@ export function resolveSinging(g: Game, winner?: string) {
       round: 5,
       kind: bonus ? "bonus" : "tie",
       points: bonus ? 1 : 0,
-      reason: bonus ? "Palabra cantada" : "Desempate de Palabra cantada",
+      reason,
       at: Date.now(),
       hit: true,
     });
-    log(
-      g,
-      (bonus ? "Bonus" : "Desempate") +
-        " ganado por " +
-        g.teams.find((team) => team.id === winner)?.name,
-    );
   }
-  if (bonus) closeRound(g);
-  else showPodium(g);
+  log(
+    g,
+    reason +
+      " · " +
+      (winner
+        ? g.teams.find((team) => team.id === winner)?.name
+        : "Sin ganador"),
+  );
+  if (bonus) {
+    g.singing.completed = [...completed, g.singing.index];
+    if (g.singing.completed.length === bonusTurns) closeRound(g);
+    else {
+      g.singing.step = "ready";
+      nextSingingWord(g);
+    }
+  } else showPodium(g);
 }
 
 export function restoreSingingFinal(g: Game) {
@@ -584,8 +610,30 @@ export function restoreSingingFinal(g: Game) {
       enterSinging(g, "bonus");
       return true;
     }
-    if (!Number.isInteger(g.singing.index) || !singingWords[g.singing.index]) {
-      g.singing.index = 0;
+    const stored = g.singing.completed;
+    const limit = g.singing.kind === "bonus" ? bonusTurns - 1 : bonusTurns;
+    const completed = Array.isArray(stored)
+      ? [
+          ...new Set(
+            stored.filter(
+              (index) => Number.isInteger(index) && singingWords[index],
+            ),
+          ),
+        ].slice(0, limit)
+      : [];
+    if (
+      stored !== undefined &&
+      (!Array.isArray(stored) || stored.length !== completed.length)
+    ) {
+      g.singing.completed = completed;
+      changed = true;
+    }
+    if (
+      !Number.isInteger(g.singing.index) ||
+      !singingWords[g.singing.index] ||
+      completed.includes(g.singing.index)
+    ) {
+      g.singing.index = nextUnusedSingingIndex(-1, completed);
       g.singing.step = "ready";
       g.singing.deadline = null;
       return true;

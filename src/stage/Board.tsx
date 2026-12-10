@@ -8,6 +8,7 @@ import {
   Minus,
   AudioLines,
 } from "lucide-react";
+import { bonusTurns } from "../game/singing";
 import type { PublicView } from "./public";
 function Count({
   value,
@@ -145,14 +146,21 @@ export function Board({
       )}
       {v.preFinal && (
         <p className="strategy">
-          Queda Palabra cantada. Todos los equipos compiten por un punto extra.
+          Queda Palabra cantada. Son {bonusTurns} vueltas de un punto cada una.
         </p>
       )}
       {v.bonusClosed && (
         <p className="strategy">
-          {v.bonusWinner
-            ? v.bonusWinner + " · +1 punto en la ronda 5."
-            : "Ronda 5 sin ganador."}
+          {v.bonusResults?.length
+            ? "Ronda 5 · " +
+              v.bonusResults
+                .map(
+                  ({ name, points }) =>
+                    `${name} +${points} ${points === 1 ? "punto" : "puntos"}`,
+                )
+                .join(" · ") +
+              "."
+            : "Ronda 5 sin puntos."}
           {v.tiePending && " Hay empate en el primer lugar."}
         </p>
       )}

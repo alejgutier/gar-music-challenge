@@ -130,6 +130,7 @@ export type Game = {
     step: "ready" | "thinking" | "sing";
     deadline: number | null;
     kind: "bonus" | "tiebreak";
+    completed?: number[];
   };
   // Read only when restoring sessions from the previous round five.
   rhythm?: {

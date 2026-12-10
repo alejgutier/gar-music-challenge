@@ -33,5 +33,5 @@ py -3 .\iniciar.py
 Si tu instalación de Python usa el comando `python`, ejecuta `python .\iniciar.py`. Mantén abierta la terminal durante el concurso. La cabina se abre en **http://127.0.0.1:4285/**.
 
 - Pulsa **Pantalla pública** y mueve esa ventana a la segunda pantalla. Usa **Ensayo** para comprobar el audio y los altavoces.
-- Para las canciones de YouTube, usa una conexión a internet y habilita el reproductor en la cabina privada. Palabra cantada funciona sin conexión.
+- Para las canciones de YouTube, usa una conexión a internet y habilita el reproductor en la cabina privada. Las cinco vueltas de **Palabra cantada** funcionan sin conexión.
 - Usa el mismo navegador y perfil durante el concurso. Para trasladar tu preparación desde otro equipo, exporta **Sesión → Guardar copia** e importa **Sesión → Restaurar copia**. Vuelve a asociar los respaldos de audio locales.
