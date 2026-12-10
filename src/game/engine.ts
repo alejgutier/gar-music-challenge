@@ -11,7 +11,7 @@ import {
   emptyAnswer,
 } from "./types";
 import { places, totals, tieResults } from "./ranking";
-import { rhythmPatterns } from "./rhythm";
+import { singingSeconds, singingWords } from "./singing";
 export const uid = () => crypto.randomUUID();
 export function shuffle<T>(values: T[], random = Math.random) {
   const a = [...values];
@@ -419,10 +419,10 @@ export function advance(g: Game) {
       if (next) {
         snapshotRanks(g);
         enter(g, next);
-      } else if (g.round === 5 && g.rhythm?.kind === "bonus") {
-        if (leaders(g).length > 1) beginRhythmTie(g);
+      } else if (g.round === 5 && g.singing?.kind === "bonus") {
+        if (leaders(g).length > 1) beginSingingTie(g);
         else showPodium(g);
-      } else enterRhythm(g, "bonus");
+      } else enterSinging(g, "bonus");
       break;
     }
   }
@@ -437,7 +437,7 @@ export function adjust(g: Game, team: string, points: number, reason: string) {
   )
     throw Error("Comprueba los puntos y escribe una justificación.");
   if (g.phase === "tie")
-    throw Error("Cierra el reto de palmas antes de ajustar puntos.");
+    throw Error("Cierra Palabra cantada antes de ajustar puntos.");
   snapshotRanks(g);
   g.events.push({
     id: uid(),
@@ -473,66 +473,83 @@ function showPodium(g: Game) {
   g.overlay = false;
 }
 
-function enterRhythm(g: Game, kind: NonNullable<Game["rhythm"]>["kind"]) {
+function enterSinging(g: Game, kind: NonNullable<Game["singing"]>["kind"]) {
   const teams = kind === "bonus" ? g.teams : leaders(g);
   const index =
-    kind === "bonus"
-      ? 0
-      : ((g.rhythm?.index ?? -1) + 1) % rhythmPatterns.length;
+    kind === "bonus" ? 0 : ((g.singing?.index ?? -1) + 1) % singingWords.length;
   g.round = 5;
   g.roundStart = Date.now();
   g.tieIds = teams.map((team) => team.id);
   g.tieSong = "";
-  g.rhythm = { index, step: "ready", kind };
+  g.singing = { index, step: "ready", deadline: null, kind };
   g.phase = "tie";
+  g.deadline = null;
   g.ended = 0;
   g.overlay = false;
   g.special = "";
   log(
     g,
     kind === "bonus"
-      ? "Inicio del reto de palmas"
-      : "Inicio del desempate de palmas",
+      ? "Inicio de Palabra cantada"
+      : "Inicio del desempate de Palabra cantada",
   );
 }
 
-export function beginRhythmTie(g: Game) {
+export function beginSingingTie(g: Game) {
   if (
     leaders(g).length < 2 ||
     !(
       g.phase === "podium" ||
-      (g.phase === "break" && g.rhythm?.kind === "bonus")
+      (g.phase === "break" && g.singing?.kind === "bonus")
     )
   )
     return;
-  enterRhythm(g, "tiebreak");
+  enterSinging(g, "tiebreak");
 }
 
-export function nextRhythm(g: Game) {
-  if (g.phase !== "tie" || !g.rhythm || g.rhythm.step === "listening") return;
-  g.rhythm.index = (g.rhythm.index + 1) % rhythmPatterns.length;
-  g.rhythm.step = "ready";
+export function showSingingWord(g: Game) {
+  if (g.phase !== "tie" || g.overlay || g.singing?.step !== "ready") return;
+  g.singing.step = "thinking";
+  g.singing.deadline = Date.now() + singingSeconds * 1000;
 }
 
-export function resolveRhythm(g: Game, winner?: string) {
+export function openSinging(g: Game) {
+  if (g.phase !== "tie" || g.singing?.step !== "thinking") return;
+  g.singing.step = "sing";
+  g.singing.deadline = null;
+}
+
+export function nextSingingWord(g: Game) {
   if (
     g.phase !== "tie" ||
     g.overlay ||
-    g.rhythm?.step !== "respond" ||
+    !g.singing ||
+    g.singing.step === "thinking"
+  )
+    return;
+  g.singing.index = (g.singing.index + 1) % singingWords.length;
+  g.singing.step = "ready";
+}
+
+export function resolveSinging(g: Game, winner?: string) {
+  if (
+    g.phase !== "tie" ||
+    g.overlay ||
+    g.singing?.step !== "sing" ||
     (winner && !g.tieIds.includes(winner))
   )
     return;
-  const bonus = g.rhythm.kind === "bonus";
+  const bonus = g.singing.kind === "bonus";
   if (winner) {
     snapshotRanks(g);
     g.events.push({
       id: uid(),
-      question: "ritmo-" + (g.rhythm.index + 1),
+      question: "palabra-" + singingWords[g.singing.index].toLowerCase(),
       team: winner,
       round: 5,
       kind: bonus ? "bonus" : "tie",
       points: bonus ? 1 : 0,
-      reason: bonus ? "Reto de palmas" : "Desempate de palmas",
+      reason: bonus ? "Palabra cantada" : "Desempate de Palabra cantada",
       at: Date.now(),
       hit: true,
     });
@@ -547,24 +564,48 @@ export function resolveRhythm(g: Game, winner?: string) {
   else showPodium(g);
 }
 
-export function restoreRhythmFinal(g: Game) {
-  if (g.phase === "tie") {
-    if (g.rhythm?.kind !== "bonus" && g.rhythm?.kind !== "tiebreak") {
-      enterRhythm(g, "bonus");
-      return true;
+export function restoreSingingFinal(g: Game) {
+  let changed = false;
+  if (g.rhythm && g.round === 5) {
+    if (!g.singing) {
+      const kind = g.rhythm.kind === "tiebreak" ? "tiebreak" : "bonus";
+      g.singing = {
+        kind,
+        index: kind === "bonus" ? 0 : 1,
+        step: "ready",
+        deadline: null,
+      };
     }
-    if (!Number.isInteger(g.rhythm.index) || !rhythmPatterns[g.rhythm.index]) {
-      g.rhythm.index = 0;
-      g.rhythm.step = "ready";
-      return true;
-    }
-    if (g.rhythm.step !== "ready" && g.rhythm.step !== "respond") {
-      g.rhythm.step = "ready";
-      return true;
-    }
-    return false;
+    delete g.rhythm;
+    changed = true;
   }
-  if (g.round !== 5 || ["break", "podium"].includes(g.phase)) return false;
+  if (g.phase === "tie") {
+    if (g.singing?.kind !== "bonus" && g.singing?.kind !== "tiebreak") {
+      enterSinging(g, "bonus");
+      return true;
+    }
+    if (!Number.isInteger(g.singing.index) || !singingWords[g.singing.index]) {
+      g.singing.index = 0;
+      g.singing.step = "ready";
+      g.singing.deadline = null;
+      return true;
+    }
+    if (g.singing.step === "thinking") {
+      if (
+        !Number.isFinite(g.singing.deadline) ||
+        g.singing.deadline! <= Date.now()
+      ) {
+        openSinging(g);
+        return true;
+      }
+    } else if (g.singing.step !== "ready" && g.singing.step !== "sing") {
+      g.singing.step = "ready";
+      g.singing.deadline = null;
+      return true;
+    }
+    return changed;
+  }
+  if (g.round !== 5 || ["break", "podium"].includes(g.phase)) return changed;
   g.phase = "break";
   g.deadline = null;
   g.remaining = 0;
@@ -588,5 +629,5 @@ export const phases: Record<Phase, string> = {
   scored: "Puntos aplicados",
   break: "Clasificación general",
   podium: "Premiación",
-  tie: "Reto de palmas",
+  tie: "Palabra cantada",
 };

@@ -101,6 +101,12 @@ test("cinco rondas, dos ventanas, marcador, recuperación y podio", async ({
         await expect(
           screen.getByRole("heading", { name: "Pista 2 de 3" }),
         ).toBeVisible();
+        await expect(
+          screen.getByText("El título es un nombre de mujer."),
+        ).toBeVisible();
+        await expect(screen.locator(".on-air")).not.toContainText(
+          "Rodolfo Aicardi",
+        );
         await click("Los Cañonazos Acertó +2");
         await expect(screen.getByRole("status")).toContainText(
           "Primer acierto · Los Cañonazos",
@@ -148,13 +154,13 @@ test("cinco rondas, dos ventanas, marcador, recuperación y podio", async ({
           .locator(".score"),
       ).toHaveText(String(total));
       if (round === 4) {
-        await expect(screen.getByText(/Queda el reto de palmas/)).toBeVisible();
+        await expect(screen.getByText(/Queda Palabra cantada/)).toBeVisible();
         await expect(
           page.getByText("Guardado local", { exact: false }),
         ).toBeVisible();
         await page.reload();
         await expect(
-          page.getByRole("button", { name: "Abrir reto de palmas" }),
+          page.getByRole("button", { name: "Abrir Palabra cantada" }),
         ).toBeVisible();
         await page.locator("body").press("m");
         await expect(
@@ -163,17 +169,19 @@ test("cinco rondas, dos ventanas, marcador, recuperación y podio", async ({
       }
       if (round < 4) await click("Continuar a la siguiente ronda");
     }
-    await click("Abrir reto de palmas");
+    await click("Abrir Palabra cantada");
+    await expect(page.locator(".answer-guide")).toContainText("Navidad");
     await expect(
-      page.getByRole("list", { name: "Patrón correcto" }).getByRole("listitem"),
-    ).toHaveCount(8);
-    await expect(
-      screen.getByText("Patrón correcto", { exact: false }),
+      screen.getByRole("heading", { name: "Navidad", exact: true }),
     ).toHaveCount(0);
-    await click("Reproducir ritmo");
+    await click("Mostrar palabra · 20 s");
+    await expect(
+      screen.getByRole("heading", { name: "Navidad", exact: true }),
+    ).toBeVisible();
+    await click("Dar paso al canto");
     await click("Los Cañonazos Ganó +1");
     await expect(
-      screen.getByText(/Los Cañonazos · \+1 punto en el reto de palmas/),
+      screen.getByText(/Los Cañonazos · \+1 punto en la ronda 5/),
     ).toBeVisible();
     await click("Presentar podio");
     await expect(

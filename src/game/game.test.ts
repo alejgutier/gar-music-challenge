@@ -6,11 +6,13 @@ import {
   start,
   advance,
   markInstrumentalWinner,
-  nextRhythm,
+  nextSingingWord,
+  showSingingWord,
+  openSinging,
   toggleBoard,
   commit,
   undoQuestion,
-  resolveRhythm,
+  resolveSinging,
 } from "./engine";
 import { maxima, places, standings, totals } from "./ranking";
 import { emptyAnswer } from "./types";
@@ -155,13 +157,14 @@ describe("Concurso", () => {
     expect(restored.phase).toBe("break");
     advance(restored);
     expect(restored.phase).toBe("tie");
-    expect(restored.rhythm?.kind).toBe("bonus");
+    expect(restored.singing?.kind).toBe("bonus");
     expect(publicState(restored).lastRound).toBe(1);
     expect(g.events).toEqual(restored.events);
-    restored.rhythm!.step = "respond";
+    showSingingWord(restored);
+    openSinging(restored);
     const first = restored.teams[0].id;
-    resolveRhythm(restored, first);
-    resolveRhythm(restored, first);
+    resolveSinging(restored, first);
+    resolveSinging(restored, first);
     expect(restored.phase).toBe("break");
     expect(totals(restored.events)[first]).toBe(3);
     expect(publicState(restored)).toMatchObject({
@@ -213,8 +216,13 @@ describe("Concurso", () => {
     advance(g);
     expect(g.phase).toBe("tie");
     expect(g.tieIds).toEqual(g.teams.map((team) => team.id));
-    g.rhythm!.step = "respond";
-    resolveRhythm(g, "third");
+    expect(publicState(g).singing?.word).toBeUndefined();
+    showSingingWord(g);
+    expect(publicState(g).singing?.word).toBe("Navidad");
+    resolveSinging(g, "third");
+    expect(g.phase).toBe("tie");
+    openSinging(g);
+    resolveSinging(g, "third");
     const scores = totals(g.events);
     expect(scores.third).toBe(1);
     expect(publicState(g)).toMatchObject({
@@ -223,19 +231,25 @@ describe("Concurso", () => {
       lastRound: 5,
     });
     advance(g);
-    expect(g.rhythm).toEqual({ index: 1, step: "ready", kind: "tiebreak" });
+    expect(g.singing).toEqual({
+      index: 1,
+      step: "ready",
+      deadline: null,
+      kind: "tiebreak",
+    });
     expect(g.tieIds).toEqual(g.teams.slice(0, 2).map((team) => team.id));
-    nextRhythm(g);
-    expect(g.rhythm?.index).toBe(2);
-    g.rhythm!.step = "listening";
+    nextSingingWord(g);
+    expect(g.singing?.index).toBe(2);
+    showSingingWord(g);
     const restored = validateBackup(structuredClone(g));
-    expect(restored.rhythm?.step).toBe("ready");
-    resolveRhythm(restored, restored.teams[0].id);
+    expect(restored.singing?.step).toBe("thinking");
+    resolveSinging(restored, restored.teams[0].id);
     expect(restored.phase).toBe("tie");
-    restored.rhythm!.step = "respond";
-    resolveRhythm(restored, "third");
+    restored.singing!.deadline = Date.now() - 1;
+    expect(validateBackup(restored).singing?.step).toBe("sing");
+    resolveSinging(restored, "third");
     expect(restored.phase).toBe("tie");
-    resolveRhythm(restored, restored.teams[1].id);
+    resolveSinging(restored, restored.teams[1].id);
     expect(restored.phase).toBe("podium");
     expect(totals(restored.events)).toEqual(scores);
     expect(standings(restored)[0]).toMatchObject({
@@ -244,6 +258,35 @@ describe("Concurso", () => {
       total: 7,
       delta: 0,
     });
+  });
+  it("recupera un desempate de palmas guardado como Palabra cantada", () => {
+    const g = game();
+    g.phase = "tie";
+    g.round = 5;
+    g.tieIds = g.teams.map((team) => team.id);
+    g.rhythm = { kind: "tiebreak", index: 3, step: "listening" };
+    const restored = validateBackup(structuredClone(g));
+    expect(restored.singing).toEqual({
+      kind: "tiebreak",
+      index: 1,
+      step: "ready",
+      deadline: null,
+    });
+    expect(restored.tieIds).toEqual(g.tieIds);
+    expect(restored.rhythm).toBeUndefined();
+  });
+
+  it("publica solo la pista instrumental que ya está en juego", () => {
+    const g = game();
+    Object.assign(g, { round: 4, phase: "playing", queue: ["16"], level: 1 });
+    expect(publicState(g).instrumentalHint).toBe("");
+    g.level = 2;
+    expect(publicState(g).instrumentalHint).toBe(
+      "El título es un nombre de mujer.",
+    );
+    g.level = 3;
+    expect(publicState(g).instrumentalHint).toContain("Rodolfo Aicardi");
+    expect(publicState(g).instrumentalHint).not.toContain("Daniela");
   });
   it("conserva la clasificación al recuperar una sesión detenida en las apuestas antiguas", () => {
     const g = game();

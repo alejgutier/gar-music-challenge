@@ -18,26 +18,26 @@ La cabina incluye estas 32 grabaciones. La modalidad Clásica utiliza 19 grabaci
 | 13 | [El año viejo](https://www.youtube.com/watch?v=N-7wMQwpjWE&t=24s) | Tony Camargo | 0:24,40 – 0:40,85 · continuación hasta 0:55,85 |
 | 14 | [Feliz Nochebuena](https://www.youtube.com/watch?v=A9B1tEw8pdY&t=12s) | Rodolfo Aicardi y Los Hispanos | 0:12,60 – 0:54,60 · 42 s |
 | 15 | [Mensaje de Navidad](https://www.youtube.com/watch?v=ALKabDn8meM&t=23s) | Diomedes Díaz | 0:23,20 – 0:59,40 y luego 0:23,20 – 0:29,00 · 42 s |
-| 16 | [Daniela](https://www.youtube.com/watch?v=gHnicIEs8fY&t=22s) | Rodolfo Aicardi y Los Hispanos | 1 0:22,10–0:26,60 · 2 0:18,20–0:26,20 · 3 0:15,55–0:26,95 |
-| 17 | [Tabaco y ron](https://www.youtube.com/watch?v=WScy9U2UtSg&t=3s) | Rodolfo Aicardi y La Típica RA7 | 1 0:03,75–0:08,55 · 2 0:24,05–0:30,80 · 3 0:00,65–0:09,00 |
-| 18 | [La víspera de Año Nuevo](https://www.youtube.com/watch?v=d3ZfwY21suM&t=4s) | Guillermo Buitrago | 1 0:04,25–0:09,45 · 2 0:37,20–0:44,20 · 3 0:00,70–0:10,85 |
-| 19 | [Bella es la Navidad](https://www.youtube.com/watch?v=enHDkfONQl8&t=26s) | Richie Ray y Bobby Cruz | 1 0:26,10–0:30,10 · 2 0:23,80–0:30,35 · 3 0:21,45–0:30,45 |
+| 16 | [Daniela](https://www.youtube.com/watch?v=gHnicIEs8fY&t=24s) | Rodolfo Aicardi y Los Hispanos | 1 0:24,65–0:26,80 · 2 0:21,10–0:24,35 · 3 0:15,55–0:20,80 |
+| 17 | [Tabaco y ron](https://www.youtube.com/watch?v=WScy9U2UtSg&t=6s) | Rodolfo Aicardi y La Típica RA7 | 1 0:06,15–0:08,80 · 2 0:24,05–0:28,70 · 3 0:00,65–0:05,85 |
+| 18 | [La víspera de Año Nuevo](https://www.youtube.com/watch?v=d3ZfwY21suM&t=7s) | Guillermo Buitrago | 1 0:07,40–0:10,65 · 2 0:37,20–0:42,40 · 3 0:00,70–0:07,10 |
+| 19 | [Bella es la Navidad](https://www.youtube.com/watch?v=enHDkfONQl8&t=28s) | Richie Ray y Bobby Cruz | 1 0:28,50–0:30,40 · 2 0:25,55–0:28,25 · 3 0:21,45–0:25,30 |
 | 20 | [Faltan cinco pa’ las doce](https://www.youtube.com/watch?v=ocU2Ygsi3FM&t=11s) | Néstor Zavarce | 0:11,75 – 0:53,75 · 42 s |
 | 21 | [Adonay](https://www.youtube.com/watch?v=xI8s5eihefA&t=14s) | Rodolfo Aicardi | 0:14,50 – 0:28,50 · continuación hasta 0:39,50 |
-| 22 | [Grito vagabundo](https://www.youtube.com/watch?v=Qp8JGclUt9I&t=18s) | Guillermo Buitrago | 1 0:18,60–0:23,60 · 2 0:16,10–0:24,40 · 3 0:12,70–0:24,70 |
+| 22 | [Grito vagabundo](https://www.youtube.com/watch?v=Qp8JGclUt9I&t=22s) | Guillermo Buitrago | 1 0:22,10–0:24,55 · 2 0:18,10–0:21,80 · 3 0:12,70–0:17,80 |
 | 23 | [25 de diciembre](https://www.youtube.com/watch?v=cgVZWNsyiAs&t=18s) | Diomedes Díaz | 0:18,00 – 0:35,45 · continuación hasta 0:50,45 |
 | 24 | [Traicionera](https://www.youtube.com/watch?v=28pLCTA3chA&t=29s) | Pastor López | 0:29,50 – 0:59,40 y luego 0:12,00 – 0:24,10 · 42 s |
 | 25 | [El pájaro amarillo](https://www.youtube.com/watch?v=d2XLJL6UHrg&t=42s) | Los 50 de Joselito | 0:42,50 – 0:59,40 y luego 0:15,00 – 0:40,10 · 42 s |
-| 26 | [Melancolía](https://www.youtube.com/watch?v=a9k_KHVJCog&t=6s) | Willy García | 1 0:06,45–0:11,15 · 2 0:04,75–0:11,25 · 3 0:03,70–0:12,00 |
+| 26 | [Melancolía](https://www.youtube.com/watch?v=a9k_KHVJCog&t=10s) | Willy García | 1 0:10,05–0:11,95 · 2 0:07,20–0:09,80 · 3 0:03,70–0:06,95 |
 | 27 | [Vientos de Navidad](https://www.youtube.com/watch?v=Xutm-of1kjk&t=0s) | Los Diablitos | 0:00,90 – 0:14,65 · continuación hasta 0:29,65 |
 | 28 | [Pascua de Navidad](https://www.youtube.com/watch?v=BzkDz8oIj6o&t=26s) | Nelson y sus Estrellas | 0:26,30 – 0:59,40 y luego 0:26,30 – 0:35,20 · 42 s |
-| 29 | [Año Nuevo](https://www.youtube.com/watch?v=TJw3I8LI_jk&t=17s) | Billo’s Caracas Boys | 1 0:17,80–0:22,70 · 2 0:09,50–0:17,40 · 3 0:00,75–0:12,10 |
-| 30 | [Parranda de Navidad](https://www.youtube.com/watch?v=g3Fea3-rEFc&t=13s) | Tania | 1 0:13,90–0:19,20 · 2 0:08,30–0:16,90 · 3 0:01,65–0:13,50 |
+| 29 | [Año Nuevo](https://www.youtube.com/watch?v=TJw3I8LI_jk&t=18s) | Billo’s Caracas Boys | 1 0:18,80–0:22,05 · 2 0:08,25–0:12,10 · 3 0:00,75–0:08,00 |
+| 30 | [Parranda de Navidad](https://www.youtube.com/watch?v=g3Fea3-rEFc&t=15s) | Tania | 1 0:15,20–0:18,90 · 2 0:09,45–0:14,90 · 3 0:01,65–0:09,20 |
 | 31 | [Navidad](https://www.youtube.com/watch?v=KDIsc1d_ytQ&t=16s) | Binomio de Oro | 0:16,00 – 0:31,50 · continuación hasta 0:35,25 |
 | 32 | [El aguardientosky](https://www.youtube.com/watch?v=1O1S039pk2Q&t=16s) | Gustavo Quintero y Los Graduados | 0:16,00 – 0:58,00 · 42 s |
 | 33 | [Otro año](https://www.youtube.com/watch?v=EALW_KofAWE&t=11s) | Los Caporales del Magdalena | 0:11,00 – 0:53,00 · 42 s |
 
-Los tiempos corresponden al video enlazado. En **No olvides la letra** el reloj se abre al llegar al corte y el conductor puede repetir el preludio antes de revelar. **Revelar y puntuar** muestra la frase y abre la puntuación. **Escuchar continuación** retoma la pista desde el corte. La modalidad Clásica incluye los ID 01, 02, 12 y 13. La Completa suma 21, 23, 27 y 31. Las preguntas de identificación disponen de cortes automáticos cercanos a 40 o 45 segundos. En **Esto me suena**, cada fila muestra los tres pasajes por orden de pista. El corte automático repite tres veces el pasaje seleccionado.
+Los tiempos corresponden al video enlazado. En **No olvides la letra** el reloj se abre al llegar al corte y el conductor puede repetir el preludio antes de revelar. **Revelar y puntuar** muestra la frase y abre la puntuación. **Escuchar continuación** retoma la pista desde el corte. La modalidad Clásica incluye los ID 01, 02, 12 y 13. La Completa suma 21, 23, 27 y 31. Las preguntas de identificación disponen de cortes automáticos cercanos a 40 o 45 segundos. En **Esto me suena**, cada fila muestra tres pasajes separados por orden de pista. La segunda pista añade contexto sobre el título y la tercera da una pista más directa junto al intérprete. El corte automático repite tres veces el pasaje seleccionado.
 
 El videoclip de «Modita antigua» acredita a Ryan Castro y SOG. «Tabaco y ron» corresponde a la grabación con La Típica RA7. «El aguardientosky» entra en **La máquina del tiempo** con 1972 como año de referencia. «Otro año» ocupa su antigua plaza de reserva. [Ficha de Codiscos en Apple Music](https://music.apple.com/us/song/1713996658) · [Video oficial de Otro año](https://www.youtube.com/watch?v=EALW_KofAWE).
 

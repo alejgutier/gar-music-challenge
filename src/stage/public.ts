@@ -1,14 +1,18 @@
 import { current, leaders, nextScoringRound, phases } from "../game/engine";
 import { standings, lastClosedRound } from "../game/ranking";
+import { instrumentalHint } from "../game/instrumental";
+import { singingWords } from "../game/singing";
 import { type Game, rounds } from "../game/types";
 export function publicState(g: Game) {
   const song = current(g),
     revealed = ["reveal", "validate", "scored"].includes(g.phase),
     endOfRounds = g.phase === "break" && !nextScoringRound(g),
-    bonusClosed = endOfRounds && g.round === 5 && g.rhythm?.kind === "bonus",
-    rhythmKind = g.phase === "tie" ? g.rhythm?.kind : undefined,
+    bonusClosed = endOfRounds && g.round === 5 && g.singing?.kind === "bonus",
+    singing = g.phase === "tie" && g.singing,
     roundName =
-      rhythmKind === "tiebreak" ? "Desempate de palmas" : rounds[g.round],
+      singing && singing.kind === "tiebreak"
+        ? "Desempate de Palabra cantada"
+        : rounds[g.round],
     bonus = g.events.find((event) => event.kind === "bonus");
   const board =
     g.phase === "podium"
@@ -22,7 +26,7 @@ export function publicState(g: Game) {
     label:
       g.round === 4 && g.phase === "locked"
         ? "Pista terminada"
-        : rhythmKind
+        : singing
           ? roundName
           : phases[g.phase],
     round: g.round,
@@ -48,8 +52,21 @@ export function publicState(g: Game) {
     bonusClosed,
     bonusWinner: g.teams.find((team) => team.id === bonus?.team)?.name,
     tiePending: bonusClosed && leaders(g).length > 1,
-    rhythmKind,
-    rhythmStep: g.phase === "tie" ? g.rhythm?.step : undefined,
+    instrumentalHint:
+      song &&
+      g.round === 4 &&
+      ["ready", "playing", "answer", "locked"].includes(g.phase)
+        ? instrumentalHint(song, g.level)
+        : "",
+    singing: singing
+      ? {
+          kind: singing.kind,
+          step: singing.step,
+          deadline: singing.deadline,
+          word:
+            singing.step === "ready" ? undefined : singingWords[singing.index],
+        }
+      : null,
     // Keep the projection field compatible with screens open during an update.
     locked:
       g.round === 4

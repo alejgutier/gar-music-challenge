@@ -145,15 +145,14 @@ export function Board({
       )}
       {v.preFinal && (
         <p className="strategy">
-          Queda el reto de palmas. Todos los equipos compiten por un punto
-          extra.
+          Queda Palabra cantada. Todos los equipos compiten por un punto extra.
         </p>
       )}
       {v.bonusClosed && (
         <p className="strategy">
           {v.bonusWinner
-            ? v.bonusWinner + " · +1 punto en el reto de palmas."
-            : "Reto de palmas sin ganador."}
+            ? v.bonusWinner + " · +1 punto en la ronda 5."
+            : "Ronda 5 sin ganador."}
           {v.tiePending && " Hay empate en el primer lugar."}
         </p>
       )}

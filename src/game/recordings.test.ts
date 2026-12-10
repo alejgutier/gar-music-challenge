@@ -51,6 +51,13 @@ describe("grabaciones preparadas", () => {
         expect(s.levelLengths).toEqual(instrumentalClues[s.id]?.lengths);
         expect(s.levelLengths![0]).toBeLessThan(s.levelLengths![1]);
         expect(s.levelLengths![1]).toBeLessThan(s.levelLengths![2]);
+        const passages = [1, 2, 3]
+          .map((level) => clipRange(s, level, false))
+          .sort((a, b) => a.start - b.start);
+        for (let i = 1; i < passages.length; i++)
+          expect(
+            passages[i - 1].start + passages[i - 1].length,
+          ).toBeLessThanOrEqual(passages[i].start);
         expect(s.length).toBe(s.levelLengths?.[2]);
       }
     }
@@ -220,8 +227,8 @@ describe("grabaciones preparadas", () => {
     expect([classic.start, classic.length]).toEqual([45.4, 14]);
     expect([customized.start, customized.length]).toEqual([11, 5]);
     expect([lyric.start, lyric.cut, lyric.reveal]).toEqual([39.8, 52, 52]);
-    expect(instrumental.levelStarts).toEqual([22.1, 18.2, 15.55]);
-    expect(instrumental.levelLengths).toEqual([4.5, 8, 11.4]);
+    expect(instrumental.levelStarts).toEqual([24.65, 21.1, 15.55]);
+    expect(instrumental.levelLengths).toEqual([2.15, 3.25, 5.25]);
     expect(prepareExistingSongs(songs)).toBe(false);
     for (const [raw, csv] of [
       [JSON.stringify(metadata(songs)), false],
@@ -262,8 +269,8 @@ describe("grabaciones preparadas", () => {
     expect([lyric.cut, lyric.reveal, lyric.revealLength]).toEqual([
       52, 52, 6.95,
     ]);
-    expect(instrumental.levelStarts).toEqual([6.45, 4.75, 3.7]);
-    expect(instrumental.levelLengths).toEqual([4.7, 6.5, 8.3]);
+    expect(instrumental.levelStarts).toEqual([10.05, 7.2, 3.7]);
+    expect(instrumental.levelLengths).toEqual([1.9, 2.6, 3.25]);
     expect(prepareExistingSongs(songs)).toBe(false);
     for (const [raw, csv] of [
       [JSON.stringify(metadata(songs)), false],
@@ -312,13 +319,25 @@ describe("grabaciones preparadas", () => {
       levelStarts: [0.6, 0.6, 0.6],
       levelLengths: [6, 9, 12] as const,
     };
+    const previous = {
+      ...standard,
+      start: 3.75,
+      length: 8.35,
+      levelStarts: [3.75, 24.05, 0.65],
+      levelLengths: [4.8, 6.75, 8.35] as const,
+    };
     const edited = { ...standard, levelStarts: [0.6, 25, 0.6] };
     const backup = { ...standard, asset: "grabacion-local" };
-    expect(prepareExistingSongs([standard, edited, backup])).toBe(true);
-    expect(standard.levelStarts).toEqual([3.75, 24.05, 0.65]);
+    expect(prepareExistingSongs([standard, previous, edited, backup])).toBe(
+      true,
+    );
+    expect(standard.levelStarts).toEqual([6.15, 24.05, 0.65]);
+    expect(previous.levelStarts).toEqual(standard.levelStarts);
     expect(edited.levelStarts).toEqual([0.6, 25, 0.6]);
     expect(backup.levelStarts).toEqual([0.6, 0.6, 0.6]);
-    expect(prepareExistingSongs([standard, edited, backup])).toBe(false);
+    expect(prepareExistingSongs([standard, previous, edited, backup])).toBe(
+      false,
+    );
   });
   it("amplía cada pista de catálogo y conserva las ventanas de letra y de los niveles", () => {
     const songs = catalog();

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { fresh, restoreRhythmFinal } from "./engine";
+import { fresh, restoreSingingFinal } from "./engine";
 import {
   prepareExistingSongs,
   prepareLineup,
@@ -40,7 +40,7 @@ export function useHost(practice: boolean) {
       if (!live) return;
       const prepared = prepareExistingSongs(game.songs);
       const migrated = prepareScoringRepertoire(game.songs, game.mode);
-      const restored = restoreRhythmFinal(game);
+      const restored = restoreSingingFinal(game);
       const rearranged = !game.started && prepareLineup(game.songs, game.mode);
       if (prepared || rearranged || migrated || restored) {
         await saveGame(key, game);

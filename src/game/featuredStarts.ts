@@ -55,21 +55,96 @@ export const reviewedCues: Record<
   "29": { start: 18.5 },
 };
 
-// Start times and lengths are paired with the original YouTube publications.
+type Passages = {
+  starts: readonly [number, number, number];
+  lengths: readonly [number, number, number];
+};
+
+// Each level uses a different passage from the previously reviewed audio.
 export const instrumentalClues: Record<
   string,
-  | {
-      starts: readonly [number, number, number];
-      lengths: readonly [number, number, number];
-    }
+  | (Passages & {
+      previous: Passages;
+      title: string;
+      hints: readonly [string, string];
+    })
   | undefined
 > = {
-  "16": { starts: [22.1, 18.2, 15.55], lengths: [4.5, 8, 11.4] },
-  "17": { starts: [3.75, 24.05, 0.65], lengths: [4.8, 6.75, 8.35] },
-  "18": { starts: [4.25, 37.2, 0.7], lengths: [5.2, 7, 10.15] },
-  "19": { starts: [26.1, 23.8, 21.45], lengths: [4, 6.55, 9] },
-  "22": { starts: [18.6, 16.1, 12.7], lengths: [5, 8.3, 12] },
-  "26": { starts: [6.45, 4.75, 3.7], lengths: [4.7, 6.5, 8.3] },
-  "29": { starts: [17.8, 9.5, 0.75], lengths: [4.9, 7.9, 11.35] },
-  "30": { starts: [13.9, 8.3, 1.65], lengths: [5.3, 8.6, 11.85] },
+  "16": {
+    title: "Daniela",
+    starts: [24.65, 21.1, 15.55],
+    lengths: [2.15, 3.25, 5.25],
+    previous: { starts: [22.1, 18.2, 15.55], lengths: [4.5, 8, 11.4] },
+    hints: ["El título es un nombre de mujer.", "El nombre empieza por D."],
+  },
+  "17": {
+    title: "Tabaco y ron",
+    starts: [6.15, 24.05, 0.65],
+    lengths: [2.65, 4.65, 5.2],
+    previous: { starts: [3.75, 24.05, 0.65], lengths: [4.8, 6.75, 8.35] },
+    hints: [
+      "El título junta dos cosas de una parranda.",
+      "Una se fuma y la otra se bebe.",
+    ],
+  },
+  "18": {
+    title: "La víspera de Año Nuevo",
+    starts: [7.4, 37.2, 0.7],
+    lengths: [3.25, 5.2, 6.4],
+    previous: { starts: [4.25, 37.2, 0.7], lengths: [5.2, 7, 10.15] },
+    hints: [
+      "El título se refiere a la última noche de diciembre.",
+      "Busca cómo se llama el día anterior a una celebración.",
+    ],
+  },
+  "19": {
+    title: "Bella es la Navidad",
+    starts: [28.5, 25.55, 21.45],
+    lengths: [1.9, 2.7, 3.85],
+    previous: { starts: [26.1, 23.8, 21.45], lengths: [4, 6.55, 9] },
+    hints: [
+      "El título celebra una fiesta de diciembre.",
+      "Es un elogio a la Navidad y empieza por un adjetivo.",
+    ],
+  },
+  "22": {
+    title: "Grito vagabundo",
+    starts: [22.1, 18.1, 12.7],
+    lengths: [2.45, 3.7, 5.1],
+    previous: { starts: [18.6, 16.1, 12.7], lengths: [5, 8.3, 12] },
+    hints: [
+      "El título junta un sonido con la idea de andar errante.",
+      "La primera palabra es lo que sale cuando alzas mucho la voz.",
+    ],
+  },
+  "26": {
+    title: "Melancolía",
+    starts: [10.05, 7.2, 3.7],
+    lengths: [1.9, 2.6, 3.25],
+    previous: { starts: [6.45, 4.75, 3.7], lengths: [4.7, 6.5, 8.3] },
+    hints: [
+      "El título nombra un sentimiento.",
+      "Es una palabra que describe una tristeza cercana a la nostalgia.",
+    ],
+  },
+  "29": {
+    title: "Año Nuevo",
+    starts: [18.8, 8.25, 0.75],
+    lengths: [3.25, 3.85, 7.25],
+    previous: { starts: [17.8, 9.5, 0.75], lengths: [4.9, 7.6, 11.35] },
+    hints: [
+      "La canción celebra un cambio de calendario.",
+      "El título tiene dos palabras y nombra lo que empieza el primero de enero.",
+    ],
+  },
+  "30": {
+    title: "Parranda de Navidad",
+    starts: [15.2, 9.45, 1.65],
+    lengths: [3.7, 5.45, 7.55],
+    previous: { starts: [13.9, 8.3, 1.65], lengths: [5.3, 8.6, 11.85] },
+    hints: [
+      "El título describe una reunión festiva de diciembre.",
+      "La primera palabra también significa juerga.",
+    ],
+  },
 };

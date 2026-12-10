@@ -1,5 +1,5 @@
 import type { Game } from "./types";
-import { fresh, phases, restoreRhythmFinal } from "./engine";
+import { fresh, phases, restoreSingingFinal } from "./engine";
 import { prepareExistingSongs, prepareScoringRepertoire } from "./catalog";
 import { importMeta, metadata } from "../studio/catalogIO";
 export function validateBackup(raw: unknown): Game {
@@ -76,6 +76,6 @@ export function validateBackup(raw: unknown): Game {
     throw Error("Respuestas incompletas");
   prepareExistingSongs(g.songs);
   prepareScoringRepertoire(g.songs, g.mode);
-  restoreRhythmFinal(g);
+  restoreSingingFinal(g);
   return g;
 }

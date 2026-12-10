@@ -18,7 +18,7 @@ async function teams(page: Page) {
   await button(page, "Sortear equipos").click();
 }
 
-test("modalidad Completa: 32 preguntas, año confirmado, saldo diferido y reto de palmas", async ({
+test("modalidad Completa: 32 preguntas, año confirmado, saldo diferido y Palabra cantada", async ({
   page,
   context,
 }) => {
@@ -204,13 +204,14 @@ test("modalidad Completa: 32 preguntas, año confirmado, saldo diferido y reto d
       }
       if (r === 4)
         await expect(screen.locator(".strategy")).toContainText(
-          "Queda el reto de palmas.",
+          "Queda Palabra cantada.",
         );
       if (r < 4) await click("Continuar a la siguiente ronda");
     }
     expect([questions, total, secondTotal]).toEqual([32, 95, 10]);
-    await click("Abrir reto de palmas");
-    await click("Reproducir ritmo");
+    await click("Abrir Palabra cantada");
+    await click("Mostrar palabra · 20 s");
+    await click("Dar paso al canto");
     await click("Los Parranderos Ganó +1");
     await click("Presentar podio");
     await expect(screen.locator(".step1")).toContainText("95 puntos");

@@ -21,7 +21,6 @@ let player: HTMLAudioElement | null = null,
   endAt = 0,
   onEnd: (() => void) | undefined;
 let held = false;
-let endRhythm: (() => void) | undefined;
 let parkedAudio: { song: string; asset: string } | undefined;
 let preloaded: { key: string; blob: Promise<Blob | undefined> } | undefined;
 export function preload(key: string) {
@@ -30,7 +29,6 @@ export function preload(key: string) {
     : undefined;
 }
 export function stop() {
-  endRhythm?.();
   stopVideo();
   held = false;
   generation++;
@@ -247,58 +245,6 @@ export async function segment(
     }, 22);
   }
 }
-export async function playRhythm(beats: readonly number[], volume: number) {
-  endRhythm?.();
-  const context = new AudioContext();
-  await new Promise<void>((resolve, reject) => {
-    let finished = false;
-    let timer = 0;
-    const finish = (error?: unknown) => {
-      if (finished) return;
-      finished = true;
-      window.clearTimeout(timer);
-      endRhythm = undefined;
-      void context.close().catch(() => undefined);
-      if (error) reject(error);
-      else resolve();
-    };
-    const stop = () => finish();
-    endRhythm = stop;
-
-    void context
-      .resume()
-      .then(() => {
-        if (finished) return;
-        const clap = context.createBuffer(
-          1,
-          Math.ceil(context.sampleRate * 0.11),
-          context.sampleRate,
-        );
-        const samples = clap.getChannelData(0);
-        for (let sample = 0; sample < samples.length; sample++) {
-          const time = sample / context.sampleRate;
-          samples[sample] = (Math.random() * 2 - 1) * Math.exp(-time * 36);
-        }
-        const output = context.createGain();
-        output.gain.value = Math.min(1, Math.max(0, volume)) * 0.85;
-        output.connect(context.destination);
-        const start = context.currentTime + 0.1;
-        const halfBeat = 0.28;
-        for (const beat of beats) {
-          const note = context.createBufferSource();
-          note.buffer = clap;
-          note.connect(output);
-          note.start(start + beat * halfBeat);
-        }
-        timer = window.setTimeout(
-          stop,
-          (start + 8 * halfBeat - context.currentTime) * 1000,
-        );
-      })
-      .catch(finish);
-  });
-}
-
 export function sound(win = false) {
   try {
     const ctx = new AudioContext();

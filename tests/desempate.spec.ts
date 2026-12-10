@@ -3,7 +3,7 @@ import { adjust, draw, fresh } from "../src/game/engine";
 import { offlineServer } from "./offlineServer";
 import { wavFixture } from "./wavFixture";
 
-test("corta el instrumental con el primer acierto y toca el desempate sin YouTube", async ({
+test("corta el instrumental con el primer acierto y desempata cantando sin YouTube", async ({
   page,
   context,
 }) => {
@@ -18,12 +18,6 @@ test("corta el instrumental con el primer acierto y toca el desempate sin YouTub
         if (this.src.startsWith("blob:"))
           Reflect.set(window, "instrumental", this);
         return play.call(this);
-      };
-      const start = AudioBufferSourceNode.prototype.start;
-      AudioBufferSourceNode.prototype.start = function (...args) {
-        const strokes = Number(Reflect.get(window, "strokes") ?? 0);
-        Reflect.set(window, "strokes", strokes + 1);
-        return start.apply(this, args);
       };
     });
     const seed = fresh();
@@ -100,30 +94,38 @@ test("corta el instrumental con el primer acierto y toca el desempate sin YouTub
     await expect(screen.locator(".timer")).toHaveCount(0);
     await expect(button("Los Parranderos Acertó +3")).toHaveCount(0);
     await button("Mostrar clasificación").click();
-    await expect(screen.getByText(/Queda el reto de palmas/)).toBeVisible();
-    await button("Abrir reto de palmas").click();
+    await expect(screen.getByText(/Queda Palabra cantada/)).toBeVisible();
+    await button("Abrir Palabra cantada").click();
     await expect(
-      screen.getByRole("heading", { name: "Reto de palmas" }),
+      screen.getByRole("heading", { name: "Palabra cantada", exact: true }),
     ).toBeVisible();
-    await button("Reproducir ritmo").click();
+    await button("Mostrar palabra · 20 s").click();
+    await button("Dar paso al canto").click();
     await button("Los Corraleros Ganó +1").click();
     await expect(
       screen.getByText(/Hay empate en el primer lugar/),
     ).toBeVisible();
+
+    await page.clock.install();
     await button("Jugar desempate").click();
     await expect(
-      screen.getByRole("heading", { name: "Desempate de palmas" }),
+      screen.getByRole("heading", { name: "Desempate de Palabra cantada" }),
     ).toBeVisible();
     await expect(page.locator(".live-desk input")).toHaveCount(0);
-    await button("Reproducir ritmo").click();
-    await expect(screen.getByRole("status")).toHaveText("Escuchen el ritmo");
-    await expect(screen.getByRole("status")).toHaveText("¡Repitan con palmas!");
-    expect(await page.evaluate(() => Reflect.get(window, "strokes"))).toBe(8);
+    await button("Mostrar palabra · 20 s").click();
+    await expect(
+      screen.getByRole("heading", { name: "Amor", exact: true }),
+    ).toBeVisible();
+    await expect(button("Los Parranderos Ganó")).toHaveCount(0);
+    await page.clock.fastForward(21000);
+    await expect(screen.getByRole("status")).toHaveText("¡A cantar!");
     await expect(button("Los Corraleros Ganó")).toHaveCount(0);
-    await button("Otro ritmo").click();
-    await button("Reproducir ritmo").click();
-    await expect(screen.getByRole("status")).toHaveText("¡Repitan con palmas!");
-    expect(await page.evaluate(() => Reflect.get(window, "strokes"))).toBe(12);
+    await button("Otra palabra").click();
+    await button("Mostrar palabra · 20 s").click();
+    await expect(
+      screen.getByRole("heading", { name: "Noche", exact: true }),
+    ).toBeVisible();
+    await button("Dar paso al canto").click();
     await button("Los Parranderos Ganó").click();
     await expect(screen.locator(".step1")).toContainText("Los Parranderos");
     await expect(screen.locator(".step1")).toContainText("3 puntos");

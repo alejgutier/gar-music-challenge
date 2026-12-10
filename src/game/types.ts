@@ -125,6 +125,13 @@ export type Game = {
   tieIds: string[];
   tieSong: string;
   tieUsed: string[];
+  singing?: {
+    index: number;
+    step: "ready" | "thinking" | "sing";
+    deadline: number | null;
+    kind: "bonus" | "tiebreak";
+  };
+  // Read only when restoring sessions from the previous round five.
   rhythm?: {
     index: number;
     step: "ready" | "listening" | "respond";
@@ -136,7 +143,7 @@ export const rounds: Record<Round, string> = {
   2: "La máquina del tiempo",
   3: "No olvides la letra",
   4: "Esto me suena",
-  5: "Reto de palmas",
+  5: "Palabra cantada",
 };
 export const teamNames = [
   "Los Cañonazos",

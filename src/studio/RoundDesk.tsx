@@ -14,17 +14,20 @@ import { type Game, rounds } from "../game/types";
 import {
   current,
   answerTime,
-  beginRhythmTie,
+  beginSingingTie,
   leaders,
-  nextRhythm,
+  nextSingingWord,
   nextScoringRound,
   phases,
-  resolveRhythm,
+  resolveSinging,
+  openSinging,
+  showSingingWord,
   skip,
   moreLevels,
   undoQuestion,
 } from "../game/engine";
-import { rhythmPatterns, rhythmPrompt } from "../game/rhythm";
+import { singingPrompt, singingSeconds, singingWords } from "../game/singing";
+import { instrumentalHint } from "../game/instrumental";
 import { issues } from "../game/report";
 import { Check, type StudioProps } from "./shared";
 import { manualTracks } from "../game/questionClips";
@@ -60,11 +63,11 @@ export function nextLabel(g: Game) {
         : "Siguiente canción",
     break: nextScoringRound(g)
       ? "Continuar a la siguiente ronda"
-      : g.round === 5 && g.rhythm?.kind === "bonus"
+      : g.round === 5 && g.singing?.kind === "bonus"
         ? leaders(g).length > 1
           ? "Jugar desempate"
           : "Presentar podio"
-        : "Abrir reto de palmas",
+        : "Abrir Palabra cantada",
     podium: "Premiación",
     tie: "Resolver desempate",
   }[g.phase];
@@ -78,7 +81,6 @@ type DeskProps = StudioProps & {
     message: string;
   } | null;
   awardInstrumental: (question: string, team: string, level: number) => void;
-  playRhythm: () => void;
   nextInstrumentalClue: () => void;
   externalAudio: () => void;
   enableYouTube: () => void;
@@ -254,19 +256,17 @@ export function Desk(p: DeskProps) {
         </div>
       </div>
     );
-  if (g.phase === "tie" && g.rhythm) {
-    const bonus = g.rhythm.kind === "bonus";
-    const listening = g.rhythm.step === "listening";
-    const canJudge = g.rhythm.step === "respond";
+  if (g.phase === "tie" && g.singing) {
+    const { kind, step, deadline, index } = g.singing;
+    const bonus = kind === "bonus";
     const teams = g.teams.filter((team) => g.tieIds.includes(team.id));
-    const onsets: readonly number[] = rhythmPatterns[g.rhythm.index];
     return (
       <section className="desk pane">
         <div className="kicker">
           <Trophy /> {bonus ? "RONDA 5 · BONUS" : "DESEMPATE"}
         </div>
-        <h2>{bonus ? rounds[5] : "Desempate de palmas"}</h2>
-        <p>{rhythmPrompt}</p>
+        <h2>{bonus ? rounds[5] : "Desempate de Palabra cantada"}</h2>
+        <p>{singingPrompt}</p>
         <p className="tie-eligible">
           {bonus
             ? "Todos los equipos compiten por un punto extra."
@@ -274,59 +274,66 @@ export function Desk(p: DeskProps) {
               new Intl.ListFormat("es").format(teams.map((team) => team.name)) +
               "."}
         </p>
-        <button className="primary" onClick={p.playRhythm} disabled={listening}>
-          <Play />{" "}
-          {listening
-            ? "Sonando…"
-            : canJudge
-              ? "Repetir ritmo"
-              : "Reproducir ritmo"}
-        </button>
         {guide(
-          <div>
-            <p>
-              Patrón correcto · <b>●</b> palma, <b>·</b> silencio
-            </p>
-            <ol className="rhythm-guide" aria-label="Patrón correcto">
-              {["1", "y", "2", "y", "3", "y", "4", "y"].map((beat, index) => {
-                const clap = onsets.includes(index);
-                return (
-                  <li key={index} className={clap ? "clap" : undefined}>
-                    <small>{beat}</small>
-                    <b aria-label={clap ? "Palma" : "Silencio"}>
-                      {clap ? "●" : "·"}
-                    </b>
-                  </li>
-                );
-              })}
-            </ol>
+          <div className="private-track">
+            <div>
+              <small>PALABRA DEL RETO</small>
+              <b>{singingWords[index]}</b>
+              <p>
+                Da el turno al primer equipo que levante la mano. Comprueba que
+                cante dos canciones distintas y que se oiga la palabra en las
+                dos.
+              </p>
+            </div>
           </div>,
         )}
-        {canJudge && (
-          <section className="quickscore" aria-label="Ganador del reto">
-            <h3>¿Quién lo repitió primero?</h3>
-            <div className="team-actions">
-              {teams.map((team) => (
-                <button
-                  className="team-action"
-                  key={team.id}
-                  onClick={() => edit((draft) => resolveRhythm(draft, team.id))}
-                >
-                  <i style={{ background: team.color }} />
-                  <span>{team.name}</span>
-                  <strong>{bonus ? "Ganó +1" : "Ganó"}</strong>
-                </button>
-              ))}
-            </div>
-          </section>
-        )}
-        {canJudge && (
-          <div className="toolbar tie-actions">
-            <button onClick={() => edit(nextRhythm)}>Otro ritmo</button>
-            <button onClick={() => edit((draft) => resolveRhythm(draft))}>
-              {bonus ? "Cerrar sin ganador" : "Compartir primer lugar"}
+        {step === "ready" && (
+          <div className="toolbar">
+            <button className="primary" onClick={() => edit(showSingingWord)}>
+              <Play /> Mostrar palabra · {singingSeconds} s
+            </button>
+            <button onClick={() => edit(nextSingingWord)}>
+              Cambiar palabra
             </button>
           </div>
+        )}
+        {step === "thinking" && (
+          <div className="toolbar">
+            <strong>
+              {Math.max(0, Math.ceil(((deadline ?? 0) - Date.now()) / 1000))} s
+            </strong>
+            <button onClick={() => edit(openSinging)}>Dar paso al canto</button>
+          </div>
+        )}
+        {step === "sing" && (
+          <>
+            <section className="quickscore" aria-label="Ganador del reto">
+              <h3>¿Quién cantó dos canciones válidas?</h3>
+              <div className="team-actions">
+                {teams.map((team) => (
+                  <button
+                    className="team-action"
+                    key={team.id}
+                    onClick={() =>
+                      edit((draft) => resolveSinging(draft, team.id))
+                    }
+                  >
+                    <i style={{ background: team.color }} />
+                    <span>{team.name}</span>
+                    <strong>{bonus ? "Ganó +1" : "Ganó"}</strong>
+                  </button>
+                ))}
+              </div>
+            </section>
+            <div className="toolbar tie-actions">
+              <button onClick={() => edit(nextSingingWord)}>
+                Otra palabra
+              </button>
+              <button onClick={() => edit((draft) => resolveSinging(draft))}>
+                {bonus ? "Cerrar sin ganador" : "Compartir primer lugar"}
+              </button>
+            </div>
+          </>
         )}
       </section>
     );
@@ -527,10 +534,12 @@ export function Desk(p: DeskProps) {
                 primero
               </span>
             </div>
-            <p>
-              Los equipos dicen el título en voz alta. Marca al primero que
-              acierte.
-            </p>
+            <p>Marca al primer equipo que diga el título correcto.</p>
+            {instrumentalHint(song, g.level) && (
+              <p className="instrumental-hint">
+                {instrumentalHint(song, g.level)}
+              </p>
+            )}
             {["playing", "answer", "locked"].includes(g.phase) && (
               <>
                 <div className="team-actions">
@@ -612,7 +621,7 @@ export function Desk(p: DeskProps) {
         </p>
       )}
       {g.phase === "podium" && leaders(g).length > 1 && (
-        <button onClick={() => edit(beginRhythmTie)}>Jugar desempate</button>
+        <button onClick={() => edit(beginSingingTie)}>Jugar desempate</button>
       )}
       {g.phase === "ready" &&
         song &&

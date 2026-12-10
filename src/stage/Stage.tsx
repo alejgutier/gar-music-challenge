@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Disc3, Radio, Maximize, Star } from "lucide-react";
-import { rhythmPrompt } from "../game/rhythm";
+import { singingPrompt } from "../game/singing";
 import { Board } from "./Board";
 import { channelName, type PublicView } from "./public";
 import { useAsset } from "../media/useAsset";
@@ -26,7 +26,7 @@ const instructions = [
   "Identifiquen el título, el intérprete y el año exacto.",
   "Escuchen el preludio. Cuando se corte la música, completen la frase.",
   "Digan el título en voz alta. El primer equipo en acertar gana la pista.",
-  rhythmPrompt,
+  singingPrompt,
 ];
 export function Stage({
   v,
@@ -110,7 +110,7 @@ export function Stage({
                         (v.phase === "draw"
                           ? "¡Así suenan los equipos!"
                           : v.phase === "tie"
-                            ? v.roundName
+                            ? (v.singing?.word ?? v.roundName)
                             : v.phase === "intro"
                               ? v.roundName
                               : v.phase === "bets"
@@ -200,6 +200,9 @@ export function Stage({
                         {v.level === 3 ? "punto" : "puntos"}.
                       </p>
                     )}
+                    {showingClue && v.instrumentalHint && (
+                      <p className="instrumental-hint">{v.instrumentalHint}</p>
+                    )}
                     {v.revealed?.year && (
                       <div className="time-line">
                         <span>2026</span>
@@ -228,20 +231,29 @@ export function Stage({
                           : "Sin aciertos."}
                       </p>
                     )}
-                    {v.phase === "tie" && (
+                    {v.singing && (
                       <>
                         <p className="stage-cue">
-                          {v.rhythmKind === "bonus"
+                          {v.singing.kind === "bonus"
                             ? "Todos los equipos compiten por un punto extra."
                             : v.tieTeams.join(" · ")}
                         </p>
-                        <strong className="rhythm-call" role="status">
-                          {v.rhythmStep === "listening"
-                            ? "Escuchen el ritmo"
-                            : v.rhythmStep === "respond"
-                              ? "¡Repitan con palmas!"
-                              : "Capitanes, preparados"}
-                        </strong>
+                        {v.singing.step === "thinking" && (
+                          <strong className="timer">
+                            {Math.max(
+                              0,
+                              Math.ceil(
+                                ((v.singing.deadline ?? 0) - now) / 1000,
+                              ),
+                            )}{" "}
+                            s
+                          </strong>
+                        )}
+                        {v.singing.step === "sing" && (
+                          <strong className="singing-call" role="status">
+                            ¡A cantar!
+                          </strong>
+                        )}
                       </>
                     )}
                     {v.paused && <b>En pausa</b>}

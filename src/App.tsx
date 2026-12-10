@@ -25,6 +25,7 @@ import {
   fresh,
   lock,
   markInstrumentalWinner,
+  openSinging,
   pause,
   start,
   toggleBoard,
@@ -40,7 +41,6 @@ import { Settings } from "./studio/Settings";
 import { Desk, MusicTransport, Rundown } from "./studio/RoundDesk";
 import { Check } from "./studio/shared";
 import { prepareLineup } from "./game/catalog";
-import { rhythmPatterns } from "./game/rhythm";
 import { manualTracks } from "./game/questionClips";
 import * as audio from "./media/audio";
 import { stopVideo, videoClip } from "./media/youtube";
@@ -434,43 +434,6 @@ export default function App({ practice }: { practice: boolean }) {
       setAudioNotice(null);
     }
   }
-  async function startRhythm() {
-    const state = ref.current;
-    if (
-      !state?.rhythm ||
-      state.phase !== "tie" ||
-      state.rhythm.step === "listening"
-    )
-      return;
-    const { index } = state.rhythm;
-    audio.stop();
-    edit((draft) => {
-      draft.rhythm!.step = "listening";
-    });
-    const isListening = () => {
-      const live = ref.current;
-      return (
-        live?.id === state.id &&
-        live.phase === "tie" &&
-        live.rhythm?.index === index &&
-        live.rhythm.step === "listening"
-      );
-    };
-    try {
-      await audio.playRhythm(rhythmPatterns[index], state.settings.volume);
-      if (isListening())
-        edit((draft) => {
-          draft.rhythm!.step = "respond";
-        });
-    } catch {
-      if (isListening()) {
-        edit((draft) => {
-          draft.rhythm!.step = "ready";
-        });
-        error("No se pudo reproducir el ritmo. Vuelve a intentarlo.");
-      }
-    }
-  }
   function nextInstrumentalClue() {
     const state = ref.current;
     if (
@@ -581,6 +544,19 @@ export default function App({ practice }: { practice: boolean }) {
     return () => clearTimeout(id);
   }, [g?.deadline, g?.phase, edit]);
   useEffect(() => {
+    const deadline = g?.singing?.deadline;
+    if (g?.phase !== "tie" || g.singing?.step !== "thinking" || !deadline)
+      return;
+    const id = window.setTimeout(
+      () =>
+        edit((draft) => {
+          if (draft.singing?.deadline === deadline) openSinging(draft);
+        }),
+      Math.max(0, deadline - Date.now()),
+    );
+    return () => window.clearTimeout(id);
+  }, [g?.phase, g?.singing?.step, g?.singing?.deadline, edit]);
+  useEffect(() => {
     if (!g?.special) return;
     const id = setTimeout(
       () =>
@@ -636,7 +612,6 @@ export default function App({ practice }: { practice: boolean }) {
       }
       play={play}
       awardInstrumental={awardInstrumental}
-      playRhythm={startRhythm}
       nextInstrumentalClue={nextInstrumentalClue}
       pause={freeze}
       tab={openTab}

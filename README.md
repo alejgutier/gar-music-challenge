@@ -1,6 +1,6 @@
 # GAR Music Challenge · Christmas Edition 2026
 
-**Diferentes generaciones. Una misma frecuencia.** Concurso musical local para los Viernes de GAR, con cabina privada, pantalla de proyección y cinco rondas. La quinta es un reto de palmas por un punto extra. La instalación está pensada para dos presentadores que comparten un equipo.
+**Diferentes generaciones. Una misma frecuencia.** Concurso musical local para los Viernes de GAR, con cabina privada, pantalla de proyección y cinco rondas. La quinta, Palabra cantada, da un punto extra. La instalación está pensada para dos presentadores que comparten un equipo.
 
 ## Abrir el concurso
 
@@ -33,7 +33,7 @@ El [listado de grabaciones y tiempos](REPERTORIO.md) recoge las 32 preguntas.
 
 Pulsa **Comenzar pregunta** para reproducir desde la entrada preparada. En modo **Manual**, los videos preparados encadenan sus pasajes y los repiten hasta que pulses **Abrir respuestas**. Los archivos locales y los enlaces personalizados se reproducen desde la entrada hasta su fin. **Pausar pista** y **Reanudar pista** conservan el punto de reproducción. Si la pista termina sola, el reloj queda a la espera. Antes de reproducir puedes elegir **Duración de la pista → Corte automático** para usar los tiempos del repertorio, de unos 40 a 45 segundos en identificación. La cabina recuerda tu elección.
 
-En la ronda instrumental, cada canción tiene tres pasajes seleccionados en su grabación. La primera pista da una entrada corta, la segunda añade otro tramo y la tercera hace más reconocible la melodía. El modo Manual repite la pista hasta que marques al equipo que acertó o pases a la siguiente pista. Con corte automático suena tres veces y el reloj se abre al terminar el fragmento. Los tiempos están en **Repertorio**. **No olvides la letra** abre el reloj al cortar justo antes de la frase. Usa **Repetir preludio** o **R** antes de revelar para escuchar el mismo pasaje y volver a abrir el reloj completo. La pista y el reloj siguen su curso al mostrar el marcador. Cuando el reloj cierra, pulsa **Revelar y puntuar**. La frase correcta aparece en la proyección y en la guía del conductor. Puedes editarla desde **Repertorio**. Los botones de puntuación aparecen al revelar la frase. Pulsa **Escuchar continuación** si quieres oír la respuesta desde el punto donde se detuvo la pista. También puedes puntuar mientras suena. El repertorio clásico de la ronda incluye Cariñito, Los sabanales, Las cuatro fiestas y El año viejo.
+En la ronda instrumental, cada canción tiene tres pasajes seleccionados en su grabación. La primera pista es solo musical. La segunda toca un pasaje distinto y añade una pista sobre el título. La tercera toca otro pasaje más largo, muestra una pista más directa y nombra al intérprete. El modo Manual repite la pista hasta que marques al equipo que acertó o pases a la siguiente pista. Con corte automático suena tres veces y el reloj se abre al terminar el fragmento. Los tiempos están en **Repertorio**. **No olvides la letra** abre el reloj al cortar justo antes de la frase. Usa **Repetir preludio** o **R** antes de revelar para escuchar el mismo pasaje y volver a abrir el reloj completo. La pista y el reloj siguen su curso al mostrar el marcador. Cuando el reloj cierra, pulsa **Revelar y puntuar**. La frase correcta aparece en la proyección y en la guía del conductor. Puedes editarla desde **Repertorio**. Los botones de puntuación aparecen al revelar la frase. Pulsa **Escuchar continuación** si quieres oír la respuesta desde el punto donde se detuvo la pista. También puedes puntuar mientras suena. El repertorio clásico de la ronda incluye Cariñito, Los sabanales, Las cuatro fiestas y El año viejo.
 
 En **Repertorio**, pega el enlace en **Enlace de YouTube** y pulsa **Usar enlace**. Si el enlace trae un instante de inicio, se copia al fragmento. **Probar video en la cabina privada** abre el reproductor integrado para revisar el corte.
 
@@ -43,7 +43,7 @@ Puedes usar **Asociar respaldo local** para guardar la misma versión de la grab
 
 ## Dirigir y puntuar
 
-La **Guía privada del conductor** muestra la solución de cada pregunta desde la cabina. Incluye el título, el intérprete, el año de referencia, la frase pendiente o el patrón del reto de palmas, según la ronda. Puedes ocultarla con un clic. La pantalla pública revela la respuesta cuando corresponde.
+La **Guía privada del conductor** muestra la solución de cada pregunta desde la cabina. Incluye el título, el intérprete, el año de referencia, la frase pendiente o la palabra del reto final, según la ronda. Puedes ocultarla con un clic. La pantalla pública revela la respuesta cuando corresponde.
 
 En **La máquina del tiempo**, registra el año que dijo el equipo en **Año respondido**. Ese punto se suma solo si coincide con el año exacto del repertorio. **Título e intérprete** otorga sus dos puntos cuando el año falta o es incorrecto.
 
@@ -55,8 +55,8 @@ Para corregir el último resultado, usa **Revisar última puntuación** antes de
 
 - **Compacto.** Durante las preguntas aparece una banda con puesto, color, nombre y puntuación. Puedes desactivarla desde Marcador.
 - **Completo.** Pulsa **M** o **Mostrar marcador** para abrir la clasificación. Vuelve a pulsar para regresar al mismo punto. El cronómetro y la reproducción del reto se suspenden mientras consultas la tabla. Se muestran los puntos de la última ronda cerrada, el cambio de puesto respecto a la publicación anterior, la distancia al líder y los empates. Al cerrar cada ronda el marcador queda fijo. **Continuar a la siguiente ronda** es la acción que permite avanzar.
-- **Ronda 5.** Tras la última clasificación de canciones, pulsa **Abrir reto de palmas**. Todos los equipos compiten por un punto extra. Pulsa **Reproducir ritmo** y, cuando aparezca **¡Repitan con palmas!**, los capitanes lo copian. Pulsa el botón del primer equipo que lo repita correctamente. Puedes repetir el ritmo, tocar otro o cerrar el reto si nadie acierta. La clasificación vuelve a mostrarse con el resultado.
-- **Final.** Pulsa **Presentar podio** cuando haya un único líder. Si el primer lugar queda empatado, pulsa **Jugar desempate**. En ese ritmo compiten solo los líderes y el ganador ocupa el primer lugar con los mismos puntos. El reto y el desempate funcionan sin internet.
+- **Ronda 5.** Tras la última clasificación de canciones, pulsa **Abrir Palabra cantada**. Todos los equipos compiten por un punto extra. **Mostrar palabra** da 20 segundos para pensar en dos canciones distintas que la incluyan. Cuando aparezca **¡A cantar!**, da el turno al primer equipo que levante la mano. Selecciona al primero que cante dos fragmentos válidos. Puedes cambiar la palabra o cerrar sin ganador.
+- **Final.** Pulsa **Presentar podio** cuando haya un único líder. Si el primer lugar queda empatado, pulsa **Jugar desempate**. Solo los líderes compiten con una palabra nueva y el ganador ocupa el primer lugar con los mismos puntos. Palabra cantada funciona sin internet.
 
 Los atajos predeterminados incluyen espacio para reproducir o pausar, **R** para repetir, flechas para avanzar o retroceder cuando corresponda, **M** para el marcador, **D** para Doom y **F** para pantalla completa. Los campos de escritura conservan el uso normal del teclado. Los dos presentadores pueden repartirse el control musical y la validación en una misma cabina.
 

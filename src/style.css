@@ -1500,7 +1500,7 @@ nav .nav-marker {
 .tie-actions {
   margin-top: 1rem;
 }
-.rhythm-call {
+.singing-call {
   display: block;
   margin-top: 0.8rem;
   color: #f4d176;
@@ -1568,21 +1568,15 @@ nav .nav-marker {
 .year-entry small { padding-block-end: 0.45rem; }
 .answer-guide { margin-top: 0.45rem; padding-block: 0.55rem; }
 .answer-guide summary { color: var(--pine); }
-.rhythm-guide {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 0.3rem;
-  padding: 0;
-  margin: 0.4rem 0;
-  list-style: none;
+.instrumental-hint {
+  border-inline-start: 3px solid #b88623;
+  padding-inline-start: 0.65rem;
 }
-.rhythm-guide li {
-  padding: 0.25rem 0;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  text-align: center;
+.on-air p.instrumental-hint {
+  color: #fff1c3;
+  font-weight: 700;
+  margin-block: 0.4em;
 }
-.rhythm-guide li.clap { background: #f4de9f; }
 .track-mode {
   display: flex;
   align-items: center;
