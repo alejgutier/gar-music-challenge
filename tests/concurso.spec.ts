@@ -171,7 +171,9 @@ test("cinco rondas, dos ventanas, marcador, recuperación y podio", async ({
     }
     await click("Abrir Palabra cantada");
     const rule = "Preparen dos canciones distintas de Navidad o fin de año.";
-    await expect(page.getByText(rule, { exact: false })).toBeVisible();
+    await expect(
+      page.locator(".desk").getByText(rule, { exact: false }),
+    ).toBeVisible();
     await expect(screen.getByText(rule, { exact: false })).toBeVisible();
     await expect(page.locator(".answer-guide")).toContainText(
       "Valen villancicos",
