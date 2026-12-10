@@ -135,14 +135,14 @@ export const recordings: Record<string, Recording> = {
     start: 2,
   },
   "25": {
-    video: "d2XLJL6UHrg",
-    version: "Los 50 de Joselito · videoclip oficial",
-    start: 2,
+    video: "8bcNCsoZV7g",
+    version: "Darío Gómez · audio de Discos Dago distribuido por ONErpm",
+    start: 13.1,
   },
   "26": {
-    video: "a9k_KHVJCog",
-    version: "Willy García · videoclip oficial",
-    start: 144,
+    video: "jQ9Y1uqTrhw",
+    version: "Gabriel Romero con Los Black Stars · audio de Discos Fuentes",
+    start: 11.55,
   },
   "27": {
     video: "Xutm-of1kjk",

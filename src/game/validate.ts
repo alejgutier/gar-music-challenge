@@ -1,6 +1,10 @@
 import type { Game } from "./types";
 import { fresh, phases, restoreSingingFinal } from "./engine";
-import { prepareExistingSongs, prepareScoringRepertoire } from "./catalog";
+import {
+  prepareExistingSongs,
+  prepareScoringRepertoire,
+  prepareRepertoireReplacements,
+} from "./catalog";
 import { importMeta, metadata } from "../studio/catalogIO";
 export function validateBackup(raw: unknown): Game {
   const g = raw as Game;
@@ -74,6 +78,7 @@ export function validateBackup(raw: unknown): Game {
     g.teams.some((t) => !g.answers[t.id])
   )
     throw Error("Respuestas incompletas");
+  prepareRepertoireReplacements(g.songs, g);
   prepareExistingSongs(g.songs);
   prepareScoringRepertoire(g.songs, g.mode);
   restoreSingingFinal(g);

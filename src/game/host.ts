@@ -3,6 +3,7 @@ import { fresh, restoreSingingFinal } from "./engine";
 import {
   prepareExistingSongs,
   prepareLineup,
+  prepareRepertoireReplacements,
   prepareScoringRepertoire,
 } from "./catalog";
 import type { Game } from "./types";
@@ -38,11 +39,12 @@ export function useHost(practice: boolean) {
         }
       }
       if (!live) return;
+      const replaced = prepareRepertoireReplacements(game.songs, game);
       const prepared = prepareExistingSongs(game.songs);
       const migrated = prepareScoringRepertoire(game.songs, game.mode);
       const restored = restoreSingingFinal(game);
       const rearranged = !game.started && prepareLineup(game.songs, game.mode);
-      if (prepared || rearranged || migrated || restored) {
+      if (prepared || rearranged || migrated || restored || replaced) {
         await saveGame(key, game);
         if (!live) return;
       }

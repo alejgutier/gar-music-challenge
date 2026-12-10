@@ -22,8 +22,6 @@ export const featuredStarts: Record<string, number> = {
   "22": 109,
   "23": 18,
   "24": 29.5,
-  "25": 42.5,
-  "26": 132,
   "27": 0.9,
   "28": 26.3,
   "30": 2,
@@ -51,7 +49,6 @@ export const reviewedCues: Record<
   "19": { start: 20.2 },
   "20": { start: 11.75 },
   "22": { start: 12.4 },
-  "26": { start: 4.8, levelLengths: [6, 7, 8] },
   "29": { start: 18.5 },
 };
 
@@ -64,7 +61,7 @@ type Passages = {
 export const instrumentalClues: Record<
   string,
   | (Passages & {
-      previous: Passages;
+      previous?: Passages;
       title: string;
       hints: readonly [string, string];
     })
@@ -118,13 +115,12 @@ export const instrumentalClues: Record<
     ],
   },
   "26": {
-    title: "Melancolía",
-    starts: [10.05, 7.2, 3.7],
-    lengths: [1.9, 2.6, 3.25],
-    previous: { starts: [6.45, 4.75, 3.7], lengths: [4.7, 6.5, 8.3] },
+    title: "La piragua",
+    starts: [11.55, 8.35, 4.35],
+    lengths: [1.8, 2.9, 3.75],
     hints: [
-      "El título nombra un sentimiento.",
-      "Es una palabra que describe una tristeza cercana a la nostalgia.",
+      "La historia recorre pueblos del río Magdalena.",
+      "El título es el nombre de una embarcación tradicional.",
     ],
   },
   "29": {

@@ -1,6 +1,6 @@
 # Repertorio del GAR Music Challenge 2026
 
-La cabina incluye estas 32 grabaciones. La modalidad Clásica utiliza 19 grabaciones. Las otras 13 están disponibles en la modalidad Completa y como reservas. «Faltan cinco pa’ las doce» queda en el repertorio de la primera ronda como reserva de la Clásica. Cada enlace abre la publicación utilizada por el reproductor, cerca de la entrada del fragmento.
+La cabina incluye estas 32 grabaciones. La modalidad Clásica utiliza 19 grabaciones. Las otras 13 están disponibles en la modalidad Completa y como reservas. «Faltan cinco pa’ las doce» queda en el repertorio de la primera ronda como reserva de la Clásica. «Esta Navidad no es mía» es reserva de la ronda 1 y «La piragua» de la ronda 4. Ambas entran en la Completa. Cada enlace abre la publicación utilizada por el reproductor, cerca de la entrada del fragmento.
 
 | ID | Grabación | Intérprete | Fragmento de la pregunta |
 | --- | --- | --- | --- |
@@ -27,8 +27,8 @@ La cabina incluye estas 32 grabaciones. La modalidad Clásica utiliza 19 grabaci
 | 22 | [Grito vagabundo](https://www.youtube.com/watch?v=Qp8JGclUt9I&t=22s) | Guillermo Buitrago | 1 0:22,10–0:24,55 · 2 0:18,10–0:21,80 · 3 0:12,70–0:17,80 |
 | 23 | [25 de diciembre](https://www.youtube.com/watch?v=cgVZWNsyiAs&t=18s) | Diomedes Díaz | 0:18,00 – 0:35,45 · continuación hasta 0:50,45 |
 | 24 | [Traicionera](https://www.youtube.com/watch?v=28pLCTA3chA&t=29s) | Pastor López | 0:29,50 – 0:59,40 y luego 0:12,00 – 0:24,10 · 42 s |
-| 25 | [El pájaro amarillo](https://www.youtube.com/watch?v=d2XLJL6UHrg&t=42s) | Los 50 de Joselito | 0:42,50 – 0:59,40 y luego 0:15,00 – 0:40,10 · 42 s |
-| 26 | [Melancolía](https://www.youtube.com/watch?v=a9k_KHVJCog&t=10s) | Willy García | 1 0:10,05–0:11,95 · 2 0:07,20–0:09,80 · 3 0:03,70–0:06,95 |
+| 25 | [Esta Navidad no es mía](https://www.youtube.com/watch?v=8bcNCsoZV7g&t=13s) | Darío Gómez | 0:13,10 – 0:55,10 · 42 s |
+| 26 | [La piragua](https://www.youtube.com/watch?v=jQ9Y1uqTrhw&t=11s) | Gabriel Romero y Los Black Stars | 1 0:11,55–0:13,35 · 2 0:08,35–0:11,25 · 3 0:04,35–0:08,10 |
 | 27 | [Vientos de Navidad](https://www.youtube.com/watch?v=Xutm-of1kjk&t=0s) | Los Diablitos | 0:00,90 – 0:14,65 · continuación hasta 0:29,65 |
 | 28 | [Pascua de Navidad](https://www.youtube.com/watch?v=BzkDz8oIj6o&t=26s) | Nelson y sus Estrellas | 0:26,30 – 0:59,40 y luego 0:26,30 – 0:35,20 · 42 s |
 | 29 | [Año Nuevo](https://www.youtube.com/watch?v=TJw3I8LI_jk&t=18s) | Billo’s Caracas Boys | 1 0:18,80–0:22,05 · 2 0:08,25–0:12,10 · 3 0:00,75–0:08,00 |

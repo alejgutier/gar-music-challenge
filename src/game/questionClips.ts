@@ -25,7 +25,6 @@ const secondStarts: Record<string, number> = {
   "11": 13,
   "21": 8,
   "24": 12,
-  "25": 15,
 };
 
 export function clipRange(

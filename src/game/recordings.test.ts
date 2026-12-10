@@ -1,5 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { catalog, prepareExistingSongs, previousPreparedSong } from "./catalog";
+import {
+  catalog,
+  prepareExistingSongs,
+  prepareRepertoireReplacements,
+  previousPreparedSong,
+} from "./catalog";
 import { recordings } from "./recordings";
 import { clipRange, videoRanges } from "./questionClips";
 import { instrumentalClues } from "./featuredStarts";
@@ -245,7 +250,7 @@ describe("grabaciones preparadas", () => {
       "03",
       "04",
       "12",
-      "26",
+      "29",
     ].map((id) => catalog().find((song) => song.id === id)!);
     standard.start = 47;
     edited.start = 92;
@@ -258,9 +263,9 @@ describe("grabaciones preparadas", () => {
     });
     delete lyric.revealLength;
     Object.assign(instrumental, {
-      start: 132,
+      start: 111,
       length: 12,
-      levelStarts: [132, 132, 132],
+      levelStarts: [111, 111, 111],
       levelLengths: [6, 9, 12],
     });
     const songs = [standard, edited, lyric, instrumental];
@@ -269,8 +274,8 @@ describe("grabaciones preparadas", () => {
     expect([lyric.cut, lyric.reveal, lyric.revealLength]).toEqual([
       52, 52, 6.95,
     ]);
-    expect(instrumental.levelStarts).toEqual([10.05, 7.2, 3.7]);
-    expect(instrumental.levelLengths).toEqual([1.9, 2.6, 3.25]);
+    expect(instrumental.levelStarts).toEqual([18.8, 8.25, 0.75]);
+    expect(instrumental.levelLengths).toEqual([3.25, 3.85, 7.25]);
     expect(prepareExistingSongs(songs)).toBe(false);
     for (const [raw, csv] of [
       [JSON.stringify(metadata(songs)), false],
@@ -338,6 +343,70 @@ describe("grabaciones preparadas", () => {
     expect(prepareExistingSongs([standard, previous, edited, backup])).toBe(
       false,
     );
+  });
+  it("incorpora Darío Gómez y La piragua en las plazas anteriores", () => {
+    const game = fresh();
+    const dario = game.songs.find((song) => song.id === "25")!;
+    const piragua = game.songs.find((song) => song.id === "26")!;
+    expect(dario).toMatchObject({
+      title: "Esta Navidad no es mía",
+      artist: "Darío Gómez",
+      round: 1,
+      active: false,
+      extra: true,
+      youtubeUrl: "https://www.youtube.com/watch?v=8bcNCsoZV7g",
+    });
+    expect(piragua).toMatchObject({
+      title: "La piragua",
+      artist: "Gabriel Romero y Los Black Stars",
+      round: 4,
+      active: false,
+      extra: true,
+      youtubeUrl: "https://www.youtube.com/watch?v=jQ9Y1uqTrhw",
+    });
+    expect(videoRanges(dario, 1, false)).toEqual([{ start: 13.1, length: 42 }]);
+    expect(
+      game.songs
+        .filter((song) => song.artist === "Los 50 de Joselito")
+        .map((song) => song.id),
+    ).toEqual(["08", "09"]);
+  });
+
+  it("reemplaza las fichas guardadas pendientes y conserva el historial y el audio personalizado", () => {
+    const game = fresh();
+    const original = game.songs.find((song) => song.id === "25")!;
+    const originalPiragua = game.songs.find((song) => song.id === "26")!;
+    const legacy = {
+      ...original,
+      title: "El pájaro amarillo",
+      artist: "Los 50 de Joselito",
+      youtubeUrl: "https://www.youtube.com/watch?v=d2XLJL6UHrg",
+      active: true,
+    };
+    const legacyPiragua = {
+      ...originalPiragua,
+      title: "Melancolía",
+      artist: "Willy García",
+      youtubeUrl: "https://www.youtube.com/watch?v=a9k_KHVJCog",
+    };
+    const played = { ...legacy };
+    const local = { ...legacyPiragua, asset: "audio-local" };
+    expect(prepareRepertoireReplacements([legacy, legacyPiragua], game)).toBe(
+      true,
+    );
+    expect(legacy).toMatchObject({
+      title: original.title,
+      active: true,
+      start: original.start,
+    });
+    expect(legacyPiragua).toMatchObject({
+      title: originalPiragua.title,
+      levelStarts: originalPiragua.levelStarts,
+    });
+    game.played = ["25"];
+    expect(prepareRepertoireReplacements([played, local], game)).toBe(false);
+    expect(played.title).toBe("El pájaro amarillo");
+    expect(local.title).toBe("Melancolía");
   });
   it("amplía cada pista de catálogo y conserva las ventanas de letra y de los niveles", () => {
     const songs = catalog();

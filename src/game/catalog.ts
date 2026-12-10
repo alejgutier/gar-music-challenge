@@ -1,4 +1,4 @@
-import { type Song, type Round, type Mode } from "./types";
+import { type Game, type Song, type Round, type Mode } from "./types";
 import { recordings } from "./recordings";
 import { extendedLevelLengths } from "./instrumental";
 import {
@@ -31,8 +31,8 @@ const tracks: [string, string, Round, number?, string?][] = [
   ["Grito vagabundo", "Guillermo Buitrago", 4],
   ["25 de diciembre", "Diomedes Díaz", 3],
   ["Traicionera", "Pastor López", 1],
-  ["El pájaro amarillo", "Los 50 de Joselito", 1],
-  ["Melancolía", "Willy García", 4],
+  ["Esta Navidad no es mía", "Darío Gómez", 1],
+  ["La piragua", "Gabriel Romero y Los Black Stars", 4],
   ["Vientos de Navidad", "Los Diablitos", 3],
   ["Pascua de Navidad", "Nelson y sus Estrellas", 3],
   ["Año Nuevo", "Billo’s Caracas Boys", 4],
@@ -212,15 +212,15 @@ function prepareInstrumentalClues(songs: Song[]) {
       sameLevelStarts(song, previousStart) &&
       song.levelLengths?.length === previousLengths.length &&
       previousLengths.every((length, i) => song.levelLengths?.[i] === length);
+    const previous = cue.previous;
     const overlappingCut =
-      song.start === cue.previous.starts[0] &&
-      song.length === cue.previous.lengths[2] &&
-      song.levelStarts.length === cue.previous.starts.length &&
-      cue.previous.starts.every((start, i) => song.levelStarts[i] === start) &&
-      song.levelLengths?.length === cue.previous.lengths.length &&
-      cue.previous.lengths.every(
-        (length, i) => song.levelLengths?.[i] === length,
-      );
+      previous &&
+      song.start === previous.starts[0] &&
+      song.length === previous.lengths[2] &&
+      song.levelStarts.length === previous.starts.length &&
+      previous.starts.every((start, i) => song.levelStarts[i] === start) &&
+      song.levelLengths?.length === previous.lengths.length &&
+      previous.lengths.every((length, i) => song.levelLengths?.[i] === length);
     if (
       song.youtubeUrl !==
         "https://www.youtube.com/watch?v=" + recording.video ||
@@ -458,10 +458,84 @@ export function prepareScoringRepertoire(songs: Song[], mode: Mode) {
   return oldFinals.length > 0;
 }
 
+const replacedRecordings = [
+  {
+    id: "25",
+    title: "El pájaro amarillo",
+    artist: "Los 50 de Joselito",
+    video: "d2XLJL6UHrg",
+    round: 1,
+  },
+  {
+    id: "26",
+    title: "Melancolía",
+    artist: "Willy García",
+    video: "a9k_KHVJCog",
+    round: 4,
+  },
+] as const;
+
+export function prepareRepertoireReplacements(
+  songs: Song[],
+  session?: Pick<
+    Game,
+    "played" | "skipped" | "events" | "phase" | "queue" | "index"
+  >,
+) {
+  const used = new Set(
+    session
+      ? [
+          ...session.played,
+          ...session.skipped,
+          ...session.events.map((event) => event.question),
+        ]
+      : [],
+  );
+  if (
+    session &&
+    ["playing", "answer", "locked", "reveal", "validate", "scored"].includes(
+      session.phase,
+    )
+  )
+    used.add(session.queue[session.index]);
+
+  let changed = false;
+  for (const previous of replacedRecordings) {
+    const song = songs.find((track) => track.id === previous.id);
+    if (
+      !song ||
+      used.has(previous.id) ||
+      song.asset ||
+      song.title !== previous.title ||
+      song.artist !== previous.artist ||
+      song.round !== previous.round
+    )
+      continue;
+    const oldUrl = "https://www.youtube.com/watch?v=" + previous.video;
+    if (
+      song.youtubeUrl !== oldUrl &&
+      (song.youtubeUrl || song.source || song.version)
+    )
+      continue;
+
+    const { active, extra, volume, fade, difficulty } = song;
+    Object.assign(song, structuredClone(preparedSongs.get(previous.id)!), {
+      active,
+      extra,
+      volume,
+      fade,
+      difficulty,
+    });
+    changed = true;
+  }
+  return changed;
+}
+
 export function prepareLineup(songs: Song[], mode: Mode = "Clásica") {
   const migrated = prepareScoringRepertoire(songs, mode);
   const rearranged = prepareLyricLineup(songs);
-  const changed = prepareLyricCues(songs) || rearranged || migrated;
+  const replaced = prepareRepertoireReplacements(songs);
+  const changed = prepareLyricCues(songs) || rearranged || migrated || replaced;
   const retired = songs.findIndex(
     (song) =>
       song.id === "07" &&
