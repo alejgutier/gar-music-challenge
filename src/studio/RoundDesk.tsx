@@ -359,6 +359,25 @@ export function Desk(p: DeskProps) {
             ? "Pista terminada"
             : phases[g.phase]}
       </h2>
+      {needsSource && !failed && (
+        <div className="audio-notice">
+          <p>
+            Abre el reproductor privado de YouTube para escuchar la canción.
+          </p>
+          <div className="toolbar">
+            <button
+              className="primary"
+              onClick={p.enableYouTube}
+              disabled={!!g.resumePhase}
+            >
+              <Play /> Activar YouTube en la cabina privada
+            </button>
+            <button onClick={p.externalAudio} disabled={!!g.resumePhase}>
+              Usar audio externo
+            </button>
+          </div>
+        </div>
+      )}
       {song &&
         [
           "intro",
@@ -432,26 +451,6 @@ export function Desk(p: DeskProps) {
             Excluir el año de esta pregunta
           </button>
         )}
-      {needsSource && !failed && (
-        <div className="audio-notice">
-          <p>
-            Esta canción está en YouTube. Para jugar sin video, usa audio
-            externo o asocia un archivo en Repertorio.
-          </p>
-          <div className="toolbar">
-            <button
-              className="primary"
-              onClick={p.externalAudio}
-              disabled={!!g.resumePhase}
-            >
-              Usar audio externo
-            </button>
-            <button onClick={p.enableYouTube} disabled={!!g.resumePhase}>
-              Activar YouTube en la cabina privada
-            </button>
-          </div>
-        </div>
-      )}
       {p.audioNotice && (
         <div className="audio-notice" role={failed ? "alert" : "status"}>
           <b>

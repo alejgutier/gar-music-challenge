@@ -52,6 +52,10 @@ export async function offlineServer(playerStub?: string) {
   const url = "http://127.0.0.1:" + (server.address() as AddressInfo).port;
   return {
     url,
+    updateIndex(update: (html: string) => string) {
+      const path = "/index.html";
+      files.set(path, Buffer.from(update(files.get(path)!.toString())));
+    },
     async stop() {
       if (server.listening) {
         server.closeAllConnections();
