@@ -1,0 +1,85 @@
+# GAR Music Challenge · Christmas Edition 2026
+
+**Diferentes generaciones. Una misma frecuencia.** Concurso musical local para los Viernes de GAR, con cabina privada, pantalla de proyección y cinco rondas. La quinta es un reto de palmas por un punto extra. La instalación está pensada para dos presentadores que comparten un equipo.
+
+## Abrir el concurso
+
+En **Windows**, descarga la edición portátil desde [Releases](https://github.com/alejgutier/gar-music-challenge/releases/latest). Extrae el ZIP y abre **Iniciar GAR.exe**. El navegador se abre en **http://127.0.0.1:4285/**. Deja abierta la ventana del iniciador durante el concurso. La [guía de Windows](WINDOWS.md) explica qué ZIP bajar y cómo trasladar tu preparación.
+
+En **macOS**, la edición compilada para Python se abre con **Iniciar.command** o `python3 iniciar.py`. Necesita Python 3.
+
+Para trabajar desde el código, utiliza Node.js 22.12 o posterior y npm:
+
+```sh
+npm ci
+npm run build
+npm start
+```
+
+Para desarrollo con recarga automática, usa `npm run dev`. Usa siempre la misma dirección, puerto, navegador y perfil para recuperar la sesión del evento. Las fuentes, ilustraciones y código se sirven desde el propio equipo. Tras la primera carga de producción, un service worker guarda los archivos de la interfaz para uso sin red.
+
+## Preparar el viernes
+
+1. En **Equipos**, pega los nombres uno por línea, elige la cantidad y pulsa **Sortear equipos**. Puedes editar colores, capitanes e integrantes.
+2. En **Sesión**, selecciona Clásica (19), Extendida (selección editable) o Completa (32). Ajusta animaciones, sonido y atajos. Puedes cargar el afiche, la ambientación y un recurso para el momento Doom. En **Estudio**, usa **Poner «Ojitos hechiceros»** para repetir un fragmento de espera a volumen bajo. Se apaga al comenzar el concurso.
+3. **Repertorio** incluye 32 grabaciones de YouTube con sus fragmentos preparados. La modalidad Clásica utiliza 19 y la Completa utiliza las 32. Cada ficha muestra la grabación y sus tiempos. El concurso acepta 2008 como año de *A punta e’ copa*.
+4. Abre **Pantalla pública** desde la cabina y proyecta o comparte **solo esa ventana** por Teams. En Teams incluye el sonido del equipo para compartir el audio que emite la cabina. Las ventanas se comunican por BroadcastChannel en el mismo navegador, perfil y origen. La pantalla pública ofrece pantalla completa en la esquina inferior derecha.
+5. En **Estudio**, revisa el diagnóstico. Para música que reproducirás desde otro equipo, activa explícitamente el modo manual. **Ensayo** abre otra sesión con almacenamiento y proyección independientes. El primer ensayo toma los equipos, la configuración y el repertorio disponibles en la sesión oficial.
+6. **Comenzar concurso** presenta primero los equipos. Abre la ronda y pulsa **Comenzar pregunta**. El fragmento se reproduce y abre el tiempo de respuesta al llegar al corte. Con música externa, pulsa el botón cuando los equipos puedan responder.
+
+El [listado de grabaciones y tiempos](REPERTORIO.md) recoge las 32 preguntas.
+
+## Reproducir desde YouTube
+
+Pulsa **Comenzar pregunta** para reproducir desde la entrada preparada. En modo **Manual**, los videos preparados encadenan sus pasajes y los repiten hasta que pulses **Abrir respuestas**. Los archivos locales y los enlaces personalizados se reproducen desde la entrada hasta su fin. **Pausar pista** y **Reanudar pista** conservan el punto de reproducción. Si la pista termina sola, el reloj queda a la espera. Antes de reproducir puedes elegir **Duración de la pista → Corte automático** para usar los tiempos del repertorio, de unos 40 a 45 segundos en identificación. La cabina recuerda tu elección.
+
+En la ronda instrumental, cada canción tiene tres pasajes seleccionados en su grabación. La primera pista da una entrada corta, la segunda añade otro tramo y la tercera hace más reconocible la melodía. El modo Manual repite la pista hasta que marques al equipo que acertó o pases a la siguiente pista. Con corte automático suena tres veces y el reloj se abre al terminar el fragmento. Los tiempos están en **Repertorio**. **No olvides la letra** abre el reloj al cortar justo antes de la frase. Usa **Repetir preludio** o **R** antes de revelar para escuchar el mismo pasaje y volver a abrir el reloj completo. La pista y el reloj siguen su curso al mostrar el marcador. Cuando el reloj cierra, pulsa **Revelar y puntuar**. La frase correcta aparece en la proyección y en la guía del conductor. Puedes editarla desde **Repertorio**. El reproductor conserva la pista en el punto de pausa y continúa desde ahí, con una transición breve de volumen. Después aparecen los botones de puntuación. El repertorio clásico de la ronda incluye Cariñito, Los sabanales, Las cuatro fiestas y El año viejo.
+
+En **Repertorio**, pega el enlace en **Enlace de YouTube** y pulsa **Usar enlace**. Si el enlace trae un instante de inicio, se copia al fragmento. **Probar video en la cabina privada** abre el reproductor integrado para revisar el corte.
+
+Para jugar con archivos locales, deja desactivado **Sesión → Permitir video de YouTube en la cabina**. Si solo hay un enlace para la pregunta, puedes pulsar **Usar audio externo**. El reloj espera a que pulses **Abrir respuestas**. Si el conductor dispone de una pantalla privada, **Activar YouTube en la cabina privada** habilita el reproductor integrado para la partida. Comparte con los equipos únicamente **Pantalla pública**. Si el navegador pide interacción, pulsa **Activar sonido y reproducir** en el reproductor integrado.
+
+Puedes usar **Asociar respaldo local** para guardar la misma versión de la grabación con los mismos tiempos de corte. Si el corte se traba, la cabina reintenta desde el último segundo reproducido. Si YouTube sigue sin funcionar, la cabina usa el respaldo local cuando está asociado. En corte automático, el reloj de respuesta empieza cuando termina la música. **Reintentar** y **Usar audio externo** siguen disponibles para el conductor.
+
+## Dirigir y puntuar
+
+En las primeras tres rondas, pulsa **Cerrar y revelar** para mostrar la solución y puntuar. Si el reloj ya llegó a cero, pulsa **Revelar y puntuar**. Elige un resultado por equipo. En la primera ronda, por ejemplo, **Ambos +3** suma tres puntos. Mientras quedan equipos pendientes puedes corregir el resultado y cada equipo muestra sus puntos de la pregunta y su total. Si publicas al cierre de ronda, **En pantalla** indica el saldo visible al público.
+
+En **Esto me suena**, los capitanes dicen el título en voz alta. Pulsa el botón del primer equipo que acierte, incluso mientras suena el fragmento. La app detiene la pista y el reloj, revela el título y registra 3, 2 o 1 punto según la pista. Si nadie acierta, pasa a la siguiente pista o pulsa **Revelar sin acierto** después de la tercera. Tras el último instrumental, **Mostrar clasificación** abre el marcador de cierre.
+
+Para corregir el último resultado, usa **Revisar última puntuación** antes de avanzar. En **Sesión** puedes sumar o restar un ajuste justificado. También puedes omitir una pregunta o sustituirla en preparación.
+
+- **Compacto.** Durante las preguntas aparece una banda con puesto, color, nombre y puntuación. Puedes desactivarla desde Marcador.
+- **Completo.** Pulsa **M** o **Mostrar marcador** para abrir la clasificación. Vuelve a pulsar para regresar al mismo punto. El cronómetro y la reproducción del reto se suspenden mientras consultas la tabla. Se muestran los puntos de la última ronda cerrada, el cambio de puesto respecto a la publicación anterior, la distancia al líder y los empates. Al cerrar cada ronda el marcador queda fijo. **Continuar a la siguiente ronda** es la acción que permite avanzar.
+- **Ronda 5.** Tras la última clasificación de canciones, pulsa **Abrir reto de palmas**. Todos los equipos compiten por un punto extra. Pulsa **Reproducir ritmo** y, cuando aparezca **¡Repitan con palmas!**, los capitanes lo copian. Pulsa el botón del primer equipo que lo repita correctamente. Puedes repetir el ritmo, tocar otro o cerrar el reto si nadie acierta. La clasificación vuelve a mostrarse con el resultado.
+- **Final.** Pulsa **Presentar podio** cuando haya un único líder. Si el primer lugar queda empatado, pulsa **Jugar desempate**. En ese ritmo compiten solo los líderes y el ganador ocupa el primer lugar con los mismos puntos. El reto y el desempate funcionan sin internet.
+
+Los atajos predeterminados incluyen espacio para reproducir o pausar, **R** para repetir, flechas para avanzar o retroceder cuando corresponda, **M** para el marcador, **D** para Doom y **F** para pantalla completa. Los campos de escritura conservan el uso normal del teclado. Los dos presentadores pueden repartirse el control musical y la validación en una misma cabina.
+
+## Recuperación y resultados
+
+IndexedDB guarda las acciones, respuestas, puntuaciones y archivos locales. Una recarga recupera la pregunta y los puntos. Si había un fragmento en reproducción, vuelve a **Preparación** para que el presentador decida cuándo repetirlo. Un cronómetro que venció con la ventana cerrada vuelve bloqueado.
+
+**Reiniciar partida**, disponible arriba en la cabina y en Sesión, pide confirmar el alcance. **Reiniciar con la misma preparación** pone a cero el concurso y conserva equipos, repertorio, audios y ajustes. **Restablecer todo** recupera el catálogo original y la configuración inicial. El botón actúa sobre la sesión que tienes abierta, oficial o de ensayo.
+
+**Sesión → Guardar copia** exporta configuración, metadatos y resultados en JSON. Los archivos de audio, afiches y videos permanecen en el navegador. Para migrar de equipo restaura el JSON y vuelve a asociar los archivos originales. **Resultados JSON** incluye clasificación, evolución de puntos, rondas, aciertos y duración. **Resultados CSV** genera una fila por equipo para Excel. El borrado de los datos del navegador elimina la sesión y sus archivos locales.
+
+## Arquitectura y pruebas
+
+React, TypeScript estricto, Vite, Tailwind, Motion y Lucide. El estado global se modifica mediante transacciones sobre una copia de la sesión. El motor en `src/game` mantiene el historial de puntuación, la máquina de estados y las reglas de desempate. `src/media` administra recursos y reproducción por segmentos. `src/stage/public.ts` construye el mensaje que recibe la proyección. `src/studio` contiene los controles privados.
+
+```sh
+npm test
+npm run build
+npx playwright install chromium
+npm run e2e
+```
+
+Vitest cubre los límites de años, los tres niveles y el desempate, idempotencia, recuperación, pausas y clasificación. Playwright recorre las cinco rondas y el desempate, sincroniza dos ventanas, prueba un archivo WAV sintético, verifica el ensayo independiente y recarga el podio sin red. El archivo de prueba se genera en memoria. El repertorio distribuido contiene únicamente metadatos.
+
+La portada de vinilo y micrófono se creó con ImageGen para este proyecto. Su descripción de producción se conserva en `public/portada.txt`.
+
+
+## Construir la edición para Windows
+
+En macOS o Linux, con Go 1.22 o posterior y `zip`, ejecuta `npm ci` y `sh scripts/package-windows.sh`. Los dos ZIP se generan en `entrega/`. El iniciador incorpora la compilación, por lo que es independiente del código fuente.

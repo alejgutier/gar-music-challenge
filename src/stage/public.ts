@@ -1,0 +1,76 @@
+import { current, leaders, nextScoringRound, phases } from "../game/engine";
+import { standings, lastClosedRound } from "../game/ranking";
+import { type Game, rounds } from "../game/types";
+export function publicState(g: Game) {
+  const song = current(g),
+    revealed = ["reveal", "validate", "scored"].includes(g.phase),
+    endOfRounds = g.phase === "break" && !nextScoringRound(g),
+    bonusClosed = endOfRounds && g.round === 5 && g.rhythm?.kind === "bonus",
+    rhythmKind = g.phase === "tie" ? g.rhythm?.kind : undefined,
+    roundName =
+      rhythmKind === "tiebreak" ? "Desempate de palmas" : rounds[g.round],
+    bonus = g.events.find((event) => event.kind === "bonus");
+  const board =
+    g.phase === "podium"
+      ? "final"
+      : g.overlay || g.phase === "break"
+        ? "full"
+        : "stage";
+  return {
+    session: g.id,
+    phase: g.phase,
+    label:
+      g.round === 4 && g.phase === "locked"
+        ? "Pista terminada"
+        : rhythmKind
+          ? roundName
+          : phases[g.phase],
+    round: g.round,
+    roundName,
+    number: g.index + 1,
+    count: g.queue.length,
+    board,
+    compact: g.compact,
+    scoredTeams: g.teams.filter((t) => g.answers[t.id]?.reviewed).length,
+    deferred: g.settings.update === "round",
+    motion: g.settings.motion,
+    poster: g.settings.poster,
+    meme: g.special === "DOOM DOOM DOOM" ? g.settings.meme : "",
+    special: g.special,
+    rows: standings(g),
+    lastRound: lastClosedRound(g),
+    yearExcluded: g.round === 2 && song?.yearScored === false,
+    level: g.level,
+    deadline: g.deadline,
+    remaining: g.remaining,
+    paused: !!g.resumePhase,
+    preFinal: endOfRounds && !bonusClosed,
+    bonusClosed,
+    bonusWinner: g.teams.find((team) => team.id === bonus?.team)?.name,
+    tiePending: bonusClosed && leaders(g).length > 1,
+    rhythmKind,
+    rhythmStep: g.phase === "tie" ? g.rhythm?.step : undefined,
+    // Keep the projection field compatible with screens open during an update.
+    locked:
+      g.round === 4
+        ? g.teams.filter((t) => g.answers[t.id]?.correct).map((t) => t.name)
+        : [],
+    revealed:
+      revealed && song
+        ? {
+            title: song.title,
+            artist: song.artist,
+            lyricAnswer:
+              g.round === 3 && song.round === 3
+                ? song.lyricAnswer?.trim()
+                : undefined,
+            year: g.round === 2 && song.yearScored ? song.year : undefined,
+          }
+        : null,
+    bets: [],
+    tieTeams: g.teams.filter((t) => g.tieIds.includes(t.id)).map((t) => t.name),
+  };
+}
+export type PublicView = ReturnType<typeof publicState>;
+export const channelName = (practice: boolean) =>
+  "gar-stage-v1-" + (practice ? "ensayo" : "oficial");

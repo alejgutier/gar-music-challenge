@@ -1,0 +1,327 @@
+import { describe, it, expect } from "vitest";
+import { catalog, prepareExistingSongs, previousPreparedSong } from "./catalog";
+import { recordings } from "./recordings";
+import { clipRange, videoRanges } from "./questionClips";
+import { instrumentalClues } from "./featuredStarts";
+import { metadata, importMeta, catalogCsv } from "../studio/catalogIO";
+import { issues } from "./report";
+import { fresh } from "./engine";
+
+describe("grabaciones preparadas", () => {
+  it("prepara también las reservas y todas las mecánicas de audio", () => {
+    const game = fresh();
+    expect(game.songs.filter((s) => s.active)).toHaveLength(19);
+    expect(new Set(game.songs.map((s) => s.youtubeUrl)).size).toBe(32);
+    expect(game.songs.find((s) => s.id === "07")).toBeUndefined();
+    expect(game.songs.find((s) => s.id === "32")).toMatchObject({
+      round: 2,
+      year: 1972,
+      verified: true,
+      active: true,
+    });
+    expect(game.songs.find((s) => s.id === "33")).toMatchObject({
+      title: "Otro año",
+      round: 1,
+      extra: true,
+      active: false,
+    });
+    expect(
+      game.songs.filter((s) => s.round === 3 && s.active).map((s) => s.id),
+    ).toEqual(["01", "02", "12", "13"]);
+    expect(game.songs.filter((s) => s.round === 3)).toHaveLength(8);
+    const earlier = previousPreparedSong("01")!;
+    expect(videoRanges({ ...earlier }, 1, false)).toHaveLength(2);
+    const lyric = game.songs.find((s) => s.id === "01")!;
+    expect(clipRange({ ...lyric, reveal: 2 }, 1, true).start).toBe(lyric.cut);
+    for (const s of game.songs) {
+      expect(s.youtubeUrl).toMatch(
+        /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/,
+      );
+      s.active = true;
+      if (s.round !== 4) expect(s.length).toBeGreaterThanOrEqual(12);
+      if (s.round === 3) {
+        expect(s.lyricAnswer?.trim()).toBeTruthy();
+        expect(s.reveal).toBe(s.cut);
+        expect(s.cut).toBeGreaterThan(s.start);
+        expect(s.start + s.length).toBeCloseTo(s.cut!);
+      }
+      if (s.round === 4) {
+        expect(new Set(s.levelStarts).size).toBe(3);
+        expect(s.levelStarts).toEqual(instrumentalClues[s.id]?.starts);
+        expect(s.levelLengths).toEqual(instrumentalClues[s.id]?.lengths);
+        expect(s.levelLengths![0]).toBeLessThan(s.levelLengths![1]);
+        expect(s.levelLengths![1]).toBeLessThan(s.levelLengths![2]);
+        expect(s.length).toBe(s.levelLengths?.[2]);
+      }
+    }
+    expect(issues(game).audio).toEqual([]);
+    expect(game.songs.find((s) => s.id === "08")).toMatchObject({
+      year: 2008,
+      verified: true,
+      yearScored: true,
+    });
+    expect(issues(game).years).toEqual([]);
+  });
+
+  it("completa las respuestas de sesiones antiguas y conserva las ediciones", () => {
+    const song = catalog().find((track) => track.id === "02")!;
+    const older = { ...song };
+    delete older.lyricAnswer;
+    const recut = { ...older, cut: 46 };
+    const alternate = {
+      ...older,
+      youtubeUrl: "https://www.youtube.com/watch?v=M7lc1UVf-VE",
+    };
+    const custom = { ...older, lyricAnswer: "Otra frase" };
+    const cleared = { ...older, lyricAnswer: "" };
+    const songs = [older, recut, alternate, custom, cleared];
+    expect(prepareExistingSongs(songs)).toBe(true);
+    expect(older.lyricAnswer).toBe(song.lyricAnswer);
+    expect(recut.lyricAnswer).toBeUndefined();
+    expect(alternate.lyricAnswer).toBeUndefined();
+    expect(custom.lyricAnswer).toBe("Otra frase");
+    expect(cleared.lyricAnswer).toBe("");
+    expect(prepareExistingSongs(songs)).toBe(false);
+
+    for (const [raw, csv] of [
+      [JSON.stringify(metadata([custom])), false],
+      [catalogCsv([custom]), true],
+    ] as const) {
+      const copy = { ...song };
+      importMeta([copy], raw, csv);
+      expect(copy.lyricAnswer).toBe(custom.lyricAnswer);
+    }
+  });
+
+  it("sincroniza cortes guardados de YouTube y respeta los editados", () => {
+    const save = fresh();
+    const original = save.songs.find((track) => track.id === "01")!;
+    const older = {
+      ...original,
+      cut: 53.85,
+      reveal: 53.85,
+      length: 19.35,
+      revealLength: 5.5,
+    };
+    const withAsset = { ...older, asset: "respaldo-marcado-a-mano" };
+    const customAnswer = { ...older, lyricAnswer: "Otra frase" };
+    const customCut = { ...older, cut: 54, reveal: 54, length: 19.5 };
+    const shortPrelude = {
+      ...save.songs.find((track) => track.id === "12")!,
+      start: 56,
+      cut: 56.35,
+      reveal: 56.35,
+      length: 0.35,
+    };
+    const adonay = save.songs.find((track) => track.id === "21")!;
+    const previousAdonay = {
+      ...adonay,
+      lyricAnswer: "¿Por qué te casaste, Adonay?",
+    };
+    const tracks = [
+      older,
+      withAsset,
+      customAnswer,
+      customCut,
+      shortPrelude,
+      previousAdonay,
+    ];
+
+    expect(prepareExistingSongs(tracks)).toBe(true);
+    expect(older).toMatchObject({
+      cut: 55,
+      reveal: 55,
+      length: 20.5,
+      revealLength: 4.55,
+    });
+    expect(withAsset.cut).toBe(53.85);
+    expect(customAnswer.cut).toBe(53.85);
+    expect(customCut.cut).toBe(54);
+    expect(shortPrelude.cut).toBe(56.35);
+    expect(previousAdonay.lyricAnswer).toBe(adonay.lyricAnswer);
+    expect(prepareExistingSongs(tracks)).toBe(false);
+  });
+
+  it("confirma 2008 en sesiones antiguas y respeta los años y puntos editados", () => {
+    const save = fresh();
+    const original = save.songs.find((s) => s.id === "08")!;
+    delete original.yearCatalogApplied;
+    original.verified = false;
+    original.start = 16.25;
+    const excluded = { ...original, yearScored: false };
+    const otherYear = { ...original, year: 2009 };
+    const otherSource = {
+      ...original,
+      youtubeUrl: "https://www.youtube.com/watch?v=M7lc1UVf-VE",
+    };
+    expect(issues(save).years).toEqual([original]);
+    const songs = [original, excluded, otherYear, otherSource];
+    expect(prepareExistingSongs(songs)).toBe(true);
+    expect(issues(save).years).toEqual([]);
+    expect(original.start).toBe(16.25);
+    expect(excluded).toMatchObject({ verified: true, yearScored: false });
+    expect(otherYear).toMatchObject({ year: 2009, verified: false });
+    expect(otherSource.verified).toBe(false);
+    original.verified = false;
+    expect(prepareExistingSongs(songs)).toBe(false);
+    expect(issues(save).years).toEqual([original]);
+  });
+
+  it("completa una partida antigua una vez y respeta fuentes y cortes personalizados", () => {
+    const songs = catalog().slice(0, 5);
+    songs.forEach((s) =>
+      Object.assign(s, {
+        recordingCatalogApplied: undefined,
+        youtubeUrl: "",
+        start: 0,
+        length: 5,
+        version: "",
+        source: "",
+      }),
+    );
+    songs[1].asset = "mi-archivo";
+    songs[2].youtubeUrl = "https://www.youtube.com/watch?v=M7lc1UVf-VE";
+    songs[3].start = 19;
+    songs[4].title = "Otra canción";
+    expect(prepareExistingSongs(songs)).toBe(true);
+    expect(songs[0].youtubeUrl).toBe(catalog()[0].youtubeUrl);
+    expect(songs[1].youtubeUrl).toBe("");
+    expect(songs[2].youtubeUrl).toContain("M7lc1UVf-VE");
+    expect(songs[3].start).toBe(19);
+    expect(songs[4].youtubeUrl).toBe("");
+    songs[0].youtubeUrl = "";
+    expect(prepareExistingSongs(songs)).toBe(false);
+    expect(songs[0].youtubeUrl).toBe("");
+  });
+  it("actualiza los cortes originales de una sesión guardada y conserva los personalizados", () => {
+    const [classic, customized, lyric, instrumental] = [
+      "03",
+      "04",
+      "12",
+      "16",
+    ].map((id) => catalog().find((song) => song.id === id)!);
+    Object.assign(classic, { start: recordings["03"].start, length: 5 });
+    Object.assign(customized, { start: 11, length: 5 });
+    Object.assign(lyric, {
+      start: 47.8,
+      length: 8.55,
+      cut: 56.35,
+      reveal: 56.35,
+    });
+    Object.assign(instrumental, {
+      start: 6,
+      length: 8,
+      levelStarts: [6, 6, 6],
+    });
+    delete instrumental.levelLengths;
+    const songs = [classic, customized, lyric, instrumental];
+    expect(prepareExistingSongs(songs)).toBe(true);
+    expect([classic.start, classic.length]).toEqual([45.4, 14]);
+    expect([customized.start, customized.length]).toEqual([11, 5]);
+    expect([lyric.start, lyric.cut, lyric.reveal]).toEqual([
+      40.8, 55.65, 55.65,
+    ]);
+    expect(instrumental.levelStarts).toEqual([22.1, 18.2, 15.55]);
+    expect(instrumental.levelLengths).toEqual([4.5, 8, 11.4]);
+    expect(prepareExistingSongs(songs)).toBe(false);
+    for (const [raw, csv] of [
+      [JSON.stringify(metadata(songs)), false],
+      [catalogCsv(songs), true],
+    ] as const) {
+      const copy = structuredClone(songs);
+      delete copy[3].levelLengths;
+      importMeta(copy, raw, csv);
+      expect(copy[3].levelLengths).toEqual(instrumental.levelLengths);
+    }
+  });
+  it("actualiza los cortes largos ya guardados y respeta los editados", () => {
+    const [standard, edited, lyric, instrumental] = [
+      "03",
+      "04",
+      "12",
+      "26",
+    ].map((id) => catalog().find((song) => song.id === id)!);
+    standard.start = 47;
+    edited.start = 92;
+    Object.assign(lyric, { cut: 56.35, reveal: 56.35, length: 15.55 });
+    delete lyric.revealLength;
+    Object.assign(instrumental, {
+      start: 132,
+      length: 12,
+      levelStarts: [132, 132, 132],
+      levelLengths: [6, 9, 12],
+    });
+    const songs = [standard, edited, lyric, instrumental];
+    expect(prepareExistingSongs(songs)).toBe(true);
+    expect([standard.start, edited.start]).toEqual([45.4, 92]);
+    expect([lyric.cut, lyric.reveal, lyric.revealLength]).toEqual([
+      55.65, 55.65, 3.3,
+    ]);
+    expect(instrumental.levelStarts).toEqual([6.45, 4.75, 3.7]);
+    expect(instrumental.levelLengths).toEqual([4.7, 6.5, 8.3]);
+    expect(prepareExistingSongs(songs)).toBe(false);
+    for (const [raw, csv] of [
+      [JSON.stringify(metadata(songs)), false],
+      [catalogCsv(songs), true],
+    ] as const) {
+      const copy = structuredClone(songs);
+      delete copy[2].revealLength;
+      importMeta(copy, raw, csv);
+      expect(copy[2].revealLength).toBe(3.3);
+    }
+  });
+  it("actualiza las pistas guardadas del catálogo y conserva las editadas", () => {
+    const standard = {
+      ...catalog().find((song) => song.id === "17")!,
+      start: 0.6,
+      length: 12,
+      levelStarts: [0.6, 0.6, 0.6],
+      levelLengths: [6, 9, 12] as const,
+    };
+    const edited = { ...standard, levelStarts: [0.6, 25, 0.6] };
+    const backup = { ...standard, asset: "grabacion-local" };
+    expect(prepareExistingSongs([standard, edited, backup])).toBe(true);
+    expect(standard.levelStarts).toEqual([3.75, 24.05, 0.65]);
+    expect(edited.levelStarts).toEqual([0.6, 25, 0.6]);
+    expect(backup.levelStarts).toEqual([0.6, 0.6, 0.6]);
+    expect(prepareExistingSongs([standard, edited, backup])).toBe(false);
+  });
+  it("amplía cada pista de catálogo y conserva las ventanas de letra y de los niveles", () => {
+    const songs = catalog();
+    for (const song of songs) {
+      const levels = song.round === 4 ? [1, 2, 3] : [1];
+      for (const level of levels) {
+        const short = clipRange(song, level, false);
+        const plan = videoRanges(song, level, false);
+        const total = plan.reduce((sum, part) => sum + part.length, 0);
+        expect(plan[0].start).toBe(short.start);
+        if (song.round === 3) expect(plan).toEqual([short]);
+        else {
+          expect(total).toBeGreaterThanOrEqual(short.length * 3 - 2);
+          expect(total).toBeLessThanOrEqual(short.length * 3 + 0.001);
+        }
+        expect(plan.every((part) => part.start + part.length <= 59.401)).toBe(
+          true,
+        );
+        if (song.round === 4) {
+          expect(plan).toEqual([short, short, short]);
+        }
+      }
+      expect(videoRanges(song, 1, true)).toEqual([clipRange(song, 1, true)]);
+    }
+    const game = fresh();
+    game.mode = "Completa";
+    game.songs.forEach((song) => {
+      song.active = true;
+    });
+    const originalEstimate = issues(game).estimate;
+    game.settings.youtubeInStudio = true;
+    expect(issues(game).estimate).toBe(originalEstimate + 9);
+    const edited = {
+      ...songs.find((song) => song.id === "03")!,
+      start: 16,
+      length: 13,
+    };
+    expect(videoRanges(edited, 1, false)).toEqual([{ start: 16, length: 13 }]);
+  });
+});
