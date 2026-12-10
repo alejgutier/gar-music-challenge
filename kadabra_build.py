@@ -23,7 +23,7 @@ CONTENT_END = "===== KADABRA CONTENT END ====="
 
 BUNDLE_NAME = "GAR_Music_Challenge_KADABRA.txt"
 BUNDLE_KIND = "gar_windows_runtime"
-REQUIRED_FILES = {"Iniciar.bat", "iniciar.py", "dist/index.html", "dist/sw.js"}
+REQUIRED_FILES = {"iniciar.py", "dist/index.html", "dist/sw.js"}
 SAFE_COMPONENT = re.compile(r"[A-Za-z0-9_-][A-Za-z0-9._-]*")
 WINDOWS_RESERVED = re.compile(r"CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9]", re.I)
 
@@ -110,7 +110,7 @@ def main() -> int:
         print(f"Kadabra: {error}", file=sys.stderr)
         return 1
     print(f"Kadabra verificó y restauró {count} archivos en {args.target.absolute()}.")
-    print("Abre esa carpeta y ejecuta Iniciar.bat.")
+    print(r"Abre PowerShell en esa carpeta y ejecuta: py -3 .\iniciar.py")
     return 0
 
 
