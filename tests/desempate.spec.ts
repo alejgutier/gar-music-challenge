@@ -101,14 +101,16 @@ test("corta el instrumental con el primer acierto y desempata cantando sin YouTu
     ).toBeVisible();
     await button("Mostrar palabra · 20 s").click();
     await button("Dar paso al canto").click();
-    await button("Los Corraleros Ganó +1").click();
+    await button("Los Cañonazos Ganó +5").click();
     for (let turn = 2; turn <= 5; turn++) {
       await button("Mostrar palabra · 20 s").click();
       await button("Dar paso al canto").click();
       await button(
-        turn === 5
-          ? "Sin ganador · cerrar ronda"
-          : "Sin ganador · siguiente vuelta",
+        turn === 2
+          ? "Los Parranderos Ganó +5"
+          : turn === 5
+            ? "Sin ganador · cerrar ronda"
+            : "Sin ganador · siguiente vuelta",
       ).click();
     }
     await expect(
@@ -137,9 +139,9 @@ test("corta el instrumental con el primer acierto y desempata cantando sin YouTu
     await button("Dar paso al canto").click();
     await button("Los Parranderos Ganó").click();
     await expect(screen.locator(".step1")).toContainText("Los Parranderos");
-    await expect(screen.locator(".step1")).toContainText("3 puntos");
+    await expect(screen.locator(".step1")).toContainText("8 puntos");
     await expect(screen.locator(".step2")).toContainText("Los Cañonazos");
-    await expect(screen.locator(".step2")).toContainText("3 puntos");
+    await expect(screen.locator(".step2")).toContainText("8 puntos");
   } finally {
     await server.stop();
   }

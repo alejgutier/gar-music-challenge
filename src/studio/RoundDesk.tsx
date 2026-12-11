@@ -27,6 +27,7 @@ import {
   undoQuestion,
 } from "../game/engine";
 import {
+  bonusPoints,
   bonusTurns,
   singingPrompt,
   singingSeconds,
@@ -276,7 +277,7 @@ export function Desk(p: DeskProps) {
         <p>{singingPrompt}</p>
         <p className="tie-eligible">
           {bonus
-            ? "+1 punto para el primer equipo que cante dos fragmentos válidos."
+            ? `+${bonusPoints} puntos para el primer equipo que cante dos fragmentos válidos.`
             : "Compiten " +
               new Intl.ListFormat("es").format(teams.map((team) => team.name)) +
               "."}
@@ -328,7 +329,7 @@ export function Desk(p: DeskProps) {
                   >
                     <i style={{ background: team.color }} />
                     <span>{team.name}</span>
-                    <strong>{bonus ? "Ganó +1" : "Ganó"}</strong>
+                    <strong>{bonus ? `Ganó +${bonusPoints}` : "Ganó"}</strong>
                   </button>
                 ))}
               </div>

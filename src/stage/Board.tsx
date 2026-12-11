@@ -8,7 +8,7 @@ import {
   Minus,
   AudioLines,
 } from "lucide-react";
-import { bonusTurns } from "../game/singing";
+import { bonusPoints, bonusTurns } from "../game/singing";
 import type { PublicView } from "./public";
 function Count({
   value,
@@ -146,7 +146,8 @@ export function Board({
       )}
       {v.preFinal && (
         <p className="strategy">
-          Queda Palabra cantada. Son {bonusTurns} vueltas de un punto cada una.
+          Queda Palabra cantada. Son {bonusTurns} vueltas de {bonusPoints} puntos
+          cada una.
         </p>
       )}
       {v.bonusClosed && (

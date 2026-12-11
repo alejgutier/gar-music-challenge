@@ -11,7 +11,7 @@ import {
   emptyAnswer,
 } from "./types";
 import { places, totals, tieResults } from "./ranking";
-import { bonusTurns, singingSeconds, singingWords } from "./singing";
+import { bonusPoints, bonusTurns, singingSeconds, singingWords } from "./singing";
 export const uid = () => crypto.randomUUID();
 export function shuffle<T>(values: T[], random = Math.random) {
   const a = [...values];
@@ -600,7 +600,7 @@ export function resolveSinging(g: Game, winner?: string) {
       team: winner,
       round: 5,
       kind: bonus ? "bonus" : "tie",
-      points: bonus ? 1 : 0,
+      points: bonus ? bonusPoints : 0,
       reason,
       at: Date.now(),
       hit: true,

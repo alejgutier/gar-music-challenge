@@ -35,5 +35,6 @@ export const singingWords = [
 
 export const singingSeconds = 20;
 export const bonusTurns = 5;
+export const bonusPoints = 5;
 export const singingPrompt =
   "Preparen dos canciones distintas de Navidad o fin de año. A la señal, levanten la mano y canten un fragmento de cada una donde se oiga la palabra.";

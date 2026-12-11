@@ -34,9 +34,9 @@ describe("Concurso", () => {
   });
   it("calcula los máximos a partir de las grabaciones y criterios activos", () => {
     const g = game();
-    expect(maxima(g)).toEqual([0, 21, 18, 18, 15, 5]);
+    expect(maxima(g)).toEqual([0, 21, 18, 18, 15, 25]);
     g.songs.forEach((s) => (s.active = true));
-    expect(maxima(g)).toEqual([0, 36, 18, 30, 24, 5]);
+    expect(maxima(g)).toEqual([0, 36, 18, 30, 24, 25]);
     g.songs[7].yearScored = false;
     expect(maxima(g)[2]).toBe(17);
   });
@@ -269,7 +269,7 @@ describe("Concurso", () => {
     resolveSinging(restored, first);
     resolveSinging(restored, first);
     expect(restored.phase).toBe("tie");
-    expect(totals(restored.events)[first]).toBe(3);
+    expect(totals(restored.events)[first]).toBe(7);
     for (let turn = 2; turn <= bonusTurns; turn++) {
       expect(publicState(restored).singing).toMatchObject({
         turn,
@@ -280,10 +280,10 @@ describe("Concurso", () => {
       resolveSinging(restored, turn === 5 ? first : undefined);
     }
     expect(restored.phase).toBe("break");
-    expect(totals(restored.events)[first]).toBe(4);
+    expect(totals(restored.events)[first]).toBe(12);
     expect(publicState(restored)).toMatchObject({
       bonusClosed: true,
-      bonusResults: [{ name: restored.teams[0].name, points: 2 }],
+      bonusResults: [{ name: restored.teams[0].name, points: 10 }],
       tiePending: false,
       lastRound: 5,
     });
@@ -344,7 +344,7 @@ describe("Concurso", () => {
       resolveSinging(g);
     }
     const scores = totals(g.events);
-    expect(scores.third).toBe(1);
+    expect(scores.third).toBe(5);
     expect(publicState(g)).toMatchObject({
       bonusClosed: true,
       tiePending: true,

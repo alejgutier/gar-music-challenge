@@ -154,7 +154,9 @@ test("cinco rondas, dos ventanas, marcador, recuperación y podio", async ({
           .locator(".score"),
       ).toHaveText(String(total));
       if (round === 4) {
-        await expect(screen.getByText(/Queda Palabra cantada/)).toBeVisible();
+        await expect(
+          screen.getByText(/5 vueltas de 5 puntos cada una/),
+        ).toBeVisible();
         await expect(
           page.getByText("Guardado local", { exact: false }),
         ).toBeVisible();
@@ -175,6 +177,7 @@ test("cinco rondas, dos ventanas, marcador, recuperación y podio", async ({
       page.locator(".desk").getByText(rule, { exact: false }),
     ).toBeVisible();
     await expect(screen.getByText(rule, { exact: false })).toBeVisible();
+    await expect(screen.getByText(/Vuelta 1 de 5 · \+5 puntos/)).toBeVisible();
     await expect(page.locator(".answer-guide")).toContainText(
       "Valen villancicos",
     );
@@ -187,7 +190,10 @@ test("cinco rondas, dos ventanas, marcador, recuperación y podio", async ({
       screen.getByRole("heading", { name: "Navidad", exact: true }),
     ).toBeVisible();
     await click("Dar paso al canto");
-    await click("Los Cañonazos Ganó +1");
+    await click("Los Cañonazos Ganó +5");
+    await expect(
+      screen.locator(".compact").getByTitle("Los Cañonazos").locator("b"),
+    ).toHaveText("15 pts");
     for (const [i, word] of ["Amor", "Noche", "Corazón", "Fiesta"].entries()) {
       const turn = i + 2;
       await expect(
@@ -203,9 +209,9 @@ test("cinco rondas, dos ventanas, marcador, recuperación y podio", async ({
       await click("Dar paso al canto");
       await click(
         turn === 2
-          ? "Los Parranderos Ganó +1"
+          ? "Los Parranderos Ganó +5"
           : turn === 4
-            ? "Los Cañonazos Ganó +1"
+            ? "Los Cañonazos Ganó +5"
             : turn === 5
               ? "Sin ganador · cerrar ronda"
               : "Sin ganador · siguiente vuelta",
@@ -213,7 +219,7 @@ test("cinco rondas, dos ventanas, marcador, recuperación y podio", async ({
     }
     await expect(
       screen.getByText(
-        /Ronda 5 · Los Cañonazos \+2 puntos · Los Parranderos \+1 punto/,
+        /Ronda 5 · Los Cañonazos \+10 puntos · Los Parranderos \+5 puntos/,
       ),
     ).toBeVisible();
     await click("Presentar podio");
