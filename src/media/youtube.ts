@@ -62,7 +62,7 @@ export function videoClip(
   else stopVideo();
   const panel = document.getElementById("gar-private-video");
   if (!panel) throw Error("El reproductor de la cabina no está disponible.");
-  const address = new URL("/reproductor.html?v=8", location.origin);
+  const address = new URL("/reproductor.html?v=9", location.origin);
   if (address.hostname === "127.0.0.1") address.hostname = "localhost";
 
   const mount = () => {

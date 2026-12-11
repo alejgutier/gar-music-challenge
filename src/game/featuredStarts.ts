@@ -132,9 +132,12 @@ export const instrumentalClues: Record<
   },
   "26": {
     title: "La piragua",
-    starts: [156.7, 79.3, 4.35],
-    lengths: [3.8, 5.8, 7.9],
-    previous: [{ starts: [11.55, 8.35, 4.35], lengths: [1.8, 2.9, 3.75] }],
+    starts: [156.7, 79.3, 5.35],
+    lengths: [3.8, 5.8, 6.9],
+    previous: [
+      { starts: [156.7, 79.3, 4.35], lengths: [3.8, 5.8, 7.9] },
+      { starts: [11.55, 8.35, 4.35], lengths: [1.8, 2.9, 3.75] },
+    ],
     hints: [
       "La historia recorre pueblos del río Magdalena.",
       "El título es el nombre de una embarcación tradicional.",

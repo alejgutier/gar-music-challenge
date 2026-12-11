@@ -12,8 +12,8 @@ const host = window.parent;
 const startupTimeout = 6500;
 const continuationTimeout = 1200;
 const stallTimeout = 3500;
-const rejectedVideos = new Set([2, 100, 153]);
-let clip, player, api, timer;
+const rejectedVideos = new Set([2, 100]);
+let clip, player, api, timer, verifiedVideo;
 let ready = false;
 let generation = 0;
 
@@ -101,13 +101,29 @@ function setClipVolume(scale) {
 
 function startAtPosition() {
   if (!clip || !ready || clip.held) return;
+  const reuse = !clip.retries && verifiedVideo === clip.id && player.seekTo;
   clip.loaded = true;
   clip.confirmed = false;
   clip.requested = clip.position;
   clip.lastProgressAt = performance.now();
   clip.volumeSent = undefined;
-  setClipVolume(clip.lyric === "reveal" && !clip.started ? 0 : 1);
-  player.loadVideoById({ videoId: clip.id, startSeconds: clip.requested });
+  setClipVolume(0);
+  if (reuse) {
+    player.seekTo(clip.requested, true);
+    player.playVideo();
+  } else {
+    verifiedVideo = undefined;
+    // Leave a short lead-in on retry so we can catch the exact instant
+    // even when YouTube initially lands on a nearby video keyframe.
+    const startSeconds = Math.max(
+      0,
+      clip.requested - (clip.needsLeadIn ? 0.55 : 0),
+    );
+    const request = { videoId: clip.id, startSeconds };
+    if (!clip.lyric && clip.length !== null)
+      request.endSeconds = clip.start + clip.length;
+    player.loadVideoById(request);
+  }
 }
 
 function play() {
@@ -127,6 +143,7 @@ enable.onclick = () => {
 function discardPlayer() {
   generation++;
   ready = false;
+  verifiedVideo = undefined;
   player?.destroy();
   player = undefined;
   mount.replaceChildren();
@@ -153,7 +170,11 @@ function createPlayer() {
   player = new YT.Player(el, {
     width: Math.min(560, Math.max(200, innerWidth - 24)),
     height: 200,
-    playerVars: { origin: location.origin, playsinline: 1 },
+    playerVars: {
+      origin: location.origin,
+      widget_referrer: clip.origin,
+      playsinline: 1,
+    },
     events: {
       onReady({ target }) {
         if (generation !== attempt) return;
@@ -183,6 +204,8 @@ function createPlayer() {
         const message = "YouTube no pudo reproducir la grabación.";
         if (code === 101 || code === 150)
           finish("YouTube restringió esta grabación en el reproductor.");
+        else if (code === 153)
+          finish("YouTube no pudo identificar la cabina desde este navegador.");
         else if (rejectedVideos.has(code)) finish(message);
         else recover(message);
       },
@@ -236,12 +259,24 @@ function check(next) {
     const actual = player.getVideoData?.()?.video_id;
     const state = player.getPlayerState();
     const correctVideo = !actual || actual === next.id;
+    if (
+      !next.confirmed &&
+      !next.needsLeadIn &&
+      correctVideo &&
+      state === 1 &&
+      position > next.requested + 1.5 &&
+      now - next.lastProgressAt >= 700
+    ) {
+      next.needsLeadIn = true;
+      recover("YouTube adelantó el inicio del fragmento.");
+      return;
+    }
     // Ignore the previous video's clock while YouTube is still seeking.
     if (
       !next.confirmed &&
       correctVideo &&
       state === 1 &&
-      position >= next.requested - 0.25 &&
+      position >= next.requested &&
       position <= next.requested + 1.5
     ) {
       next.confirmed = true;
@@ -251,6 +286,7 @@ function check(next) {
       if (position > next.position + 0.04 && position <= next.position + 2) {
         next.position = position;
         next.lastProgressAt = now;
+        verifiedVideo = next.id;
         if (!next.started) {
           next.started = true;
           notify("started");
@@ -258,17 +294,18 @@ function check(next) {
         enable.hidden = true;
         statusLine.textContent = "Fragmento en reproducción.";
       }
+      const end = next.length === null ? Infinity : next.start + next.length;
       if (next.lyric) {
         const intoReveal =
           next.lyric === "reveal" ? (position - next.start) / 0.2 : 1;
-        const beforeCut = (next.start + next.length - position) / 0.25;
+        const beforeCut = (end - position) / 0.25;
         setClipVolume(Math.max(0, Math.min(1, intoReveal, beforeCut)));
-      }
+      } else
+        setClipVolume(position >= next.requested && position < end ? 1 : 0);
       if (
         next.length === null
           ? state === 0 && next.started
-          : next.position >= next.start + next.length ||
-            (state === 0 && next.position >= next.start + next.length - 0.25)
+          : next.position >= end || (state === 0 && next.position >= end - 0.25)
       ) {
         finish();
         return;

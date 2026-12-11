@@ -28,7 +28,7 @@ La cabina incluye estas 32 grabaciones. La modalidad Clásica utiliza 19 grabaci
 | 23 | [25 de diciembre](https://www.youtube.com/watch?v=cgVZWNsyiAs&t=18s) | Diomedes Díaz | 0:18,00 – 0:35,45 · continuación hasta 0:50,45 |
 | 24 | [Traicionera](https://www.youtube.com/watch?v=28pLCTA3chA&t=29s) | Pastor López | 0:29,50 – 0:59,40 y luego 0:12,00 – 0:24,10 · 42 s |
 | 25 | [Esta Navidad no es mía](https://www.youtube.com/watch?v=8bcNCsoZV7g&t=13s) | Darío Gómez | 0:13,10 – 0:55,10 · 42 s |
-| 26 | [La piragua](https://www.youtube.com/watch?v=jQ9Y1uqTrhw&t=156s) | Gabriel Romero y Los Black Stars | 1 2:36,70–2:40,50 · 2 1:19,30–1:25,10 · 3 0:04,35–0:12,25 |
+| 26 | [La piragua](https://www.youtube.com/watch?v=jQ9Y1uqTrhw&t=156s) | Gabriel Romero y Los Black Stars | 1 2:36,70–2:40,50 · 2 1:19,30–1:25,10 · 3 0:05,35–0:12,25 |
 | 27 | [Vientos de Navidad](https://www.youtube.com/watch?v=Xutm-of1kjk&t=0s) | Los Diablitos | 0:00,90 – 0:14,65 · continuación hasta 0:29,65 |
 | 28 | [Pascua de Navidad](https://www.youtube.com/watch?v=BzkDz8oIj6o&t=26s) | Nelson y sus Estrellas | 0:26,30 – 0:59,40 y luego 0:26,30 – 0:35,20 · 42 s |
 | 29 | [Año Nuevo](https://www.youtube.com/watch?v=TJw3I8LI_jk&t=118s) | Billo’s Caracas Boys | 1 1:58,40–2:02,90 · 2 0:19,10–0:25,35 · 3 0:00,75–0:08,85 |
