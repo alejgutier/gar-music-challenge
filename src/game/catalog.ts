@@ -172,7 +172,9 @@ const lyricsById: Record<string, LyricCue | undefined> = {
   },
   "39": {
     video: "V153dci3AQQ",
-    cut: 47.35,
+    cut: 49.5,
+    previousCuts: [47.35],
+    revealLength: { previous: [7, undefined], current: 4.85 },
     text: "El jíbarito cantando aires de felicidad",
   },
 };

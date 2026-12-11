@@ -322,6 +322,25 @@ describe("grabaciones preparadas", () => {
     expect(custom.cut).toBe(55.65);
     expect(prepareExistingSongs([previous, custom])).toBe(false);
   });
+  it("actualiza el corte original de Aires de Navidad en partidas guardadas", () => {
+    const current = catalog().find((song) => song.id === "39")!;
+    const saved = {
+      ...current,
+      cut: 47.35,
+      reveal: 47.35,
+      length: 18.85,
+      revealLength: 7,
+    };
+    const custom = { ...saved, cut: 48, reveal: 48, length: 19.5 };
+    const local = { ...saved, asset: "respaldo" };
+    expect(prepareExistingSongs([saved, custom, local])).toBe(true);
+    expect(videoRanges(saved, 1, false)).toEqual([{ start: 28.5, length: 21 }]);
+    expect(videoRanges(saved, 1, true)).toEqual([{ start: 49.5, length: 4.85 }]);
+    expect(saved).toEqual(current);
+    expect(custom.cut).toBe(48);
+    expect(local.cut).toBe(47.35);
+    expect(prepareExistingSongs([saved, custom, local])).toBe(false);
+  });
   it("actualiza las pistas guardadas del catálogo y conserva las editadas", () => {
     const standard = {
       ...catalog().find((song) => song.id === "17")!,
