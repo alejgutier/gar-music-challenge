@@ -1,4 +1,5 @@
 import type { Song } from "../game/types";
+import { retiredRecordingIds } from "../game/catalog";
 import { parseVideoLink } from "../media/youtubeLink";
 const keys = [
   "youtubeUrl",
@@ -100,6 +101,7 @@ export function importMeta(gSongs: Song[], raw: string, isCsv: boolean) {
   )
     throw Error("Catálogo inválido.");
   for (const row of rows) {
+    if (typeof row.id === "string" && retiredRecordingIds.has(row.id)) continue;
     const song = gSongs.find((s) => s.id === row.id);
     if (!song) throw Error("Identificador desconocido.");
     for (const k of keys) {

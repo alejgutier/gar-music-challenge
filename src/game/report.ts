@@ -63,7 +63,7 @@ export function report(g: Game) {
     const a = answers.filter((e) => e.question === id);
     return {
       id,
-      title: g.songs.find((s) => s.id === id)?.title ?? id,
+      title: g.songs.find((s) => s.id === id)?.title ?? a[0]?.reason ?? id,
       hits: a.filter((e) => e.hit).length,
       rate: a.length ? a.filter((e) => e.hit).length / a.length : 0,
     };

@@ -18,6 +18,7 @@ import { maxima, places, standings, totals } from "./ranking";
 import { emptyAnswer } from "./types";
 import { publicState } from "../stage/public";
 import { bonusTurns, singingWords } from "./singing";
+import { report } from "./report";
 import { validateBackup } from "./validate";
 function game() {
   const g = fresh();
@@ -33,13 +34,13 @@ describe("Concurso", () => {
   });
   it("calcula los máximos a partir de las grabaciones y criterios activos", () => {
     const g = game();
-    expect(maxima(g)).toEqual([0, 21, 24, 18, 15, 5]);
+    expect(maxima(g)).toEqual([0, 21, 18, 18, 15, 5]);
     g.songs.forEach((s) => (s.active = true));
-    expect(maxima(g)).toEqual([0, 36, 24, 30, 24, 5]);
+    expect(maxima(g)).toEqual([0, 36, 18, 30, 24, 5]);
     g.songs[7].yearScored = false;
-    expect(maxima(g)[2]).toBe(23);
+    expect(maxima(g)[2]).toBe(17);
   });
-  it("carga las seis novedades en una copia anterior y ordena los años pendientes", () => {
+  it("carga las grabaciones vigentes en una copia anterior", () => {
     const g = game();
     Object.assign(g, {
       round: 2,
@@ -57,24 +58,70 @@ describe("Concurso", () => {
     ).toEqual([
       ["34", 1, true],
       ["35", 1, true],
-      ["36", 2, true],
-      ["37", 2, true],
       ["38", 3, true],
       ["39", 3, true],
     ]);
-    expect(updated.queue).toEqual([
-      "06",
-      "08",
-      "09",
-      "37",
-      "10",
-      "11",
-      "36",
-      "32",
-    ]);
+    expect(updated.queue).toEqual(g.queue);
     expect(updated.index).toBe(2);
-    expect(validateBackup(updated).songs).toHaveLength(38);
+    expect(validateBackup(updated).songs).toHaveLength(36);
     expect(validateBackup(updated).queue).toEqual(updated.queue);
+  });
+  it.each([
+    { index: 1, phase: "validate", next: "validate" },
+    { index: 2, phase: "answer", next: "ready" },
+    { index: 2, phase: "answer", next: "break", omitLast: true },
+  ])("retira las grabaciones de una copia y deja la ronda en $next", ({
+    index,
+    phase,
+    next,
+    omitLast,
+  }) => {
+    const g = game();
+    const template = g.songs.find(({ id }) => id === "10")!;
+    g.songs.push(
+      { ...template, id: "36", title: "El preso", year: 1975 },
+      { ...template, id: "37", title: "La tierra del olvido", year: 1995 },
+    );
+    const queue = ["37", "10", "36", ...(omitLast ? [] : ["32"])];
+    const [first] = g.teams;
+    Object.assign(g, {
+      round: 2,
+      roundStart: Date.now(),
+      phase,
+      queue,
+      index,
+      deadline: Date.now() + 10_000,
+      played: ["37"],
+      answers: Object.fromEntries(
+        g.teams.map(({ id }) => [id, { ...emptyAnswer(), title: true }]),
+      ),
+      events: [
+        {
+          id: "previous",
+          question: "37",
+          round: 2,
+          team: first.id,
+          kind: "answer",
+          points: 3,
+          reason: "La tierra del olvido",
+          at: Date.now(),
+          hit: true,
+        },
+      ],
+    });
+    const restored = validateBackup(structuredClone(g));
+    expect(restored.songs).toHaveLength(36);
+    expect(restored.songs.some(({ id }) => id === "36" || id === "37")).toBe(
+      false,
+    );
+    expect(restored.queue).toEqual(omitLast ? ["10"] : ["10", "32"]);
+    expect(restored.queue[restored.index]).toBe(next === "ready" ? "32" : "10");
+    expect(restored.phase).toBe(next);
+    expect(restored.answers[first.id].title).toBe(next === "validate");
+    expect(restored.deadline).toBe(next === "validate" ? g.deadline : null);
+    expect(restored.events).toEqual(g.events);
+    expect(report(restored).recognition[0]?.title).toBe("La tierra del olvido");
+    expect(validateBackup(restored)).toEqual(restored);
   });
   it("activa Ojitos en una sesión anterior y añade el corte al final de una ronda abierta", () => {
     const g = game();

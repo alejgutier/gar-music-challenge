@@ -41,17 +41,21 @@ const tracks: [string, string, Round, number?, string?][] = [
   ["El aguardientosky", "Los Hispanos y Los Graduados", 1],
   ["Otro año", "Los Caporales del Magdalena", 1],
 ];
-const newTracks: typeof tracks = [
-  ["La burrita", "Los Corraleros de Majagual", 1],
-  ["Las caleñas son como las flores", "The Latin Brothers", 1],
-  ["El preso", "Fruko y sus Tesos", 2, 1975],
-  ["La tierra del olvido", "Carlos Vives", 2, 1995],
-  ["El Niño Dios", "Joe Arroyo y La Verdad", 3],
-  ["Aires de Navidad", "Willie Colón y Héctor Lavoe", 3],
+export const retiredRecordingIds: ReadonlySet<string> = new Set(["36", "37"]);
+const addedTracks: [string, (typeof tracks)[number]][] = [
+  ["34", ["La burrita", "Los Corraleros de Majagual", 1]],
+  ["35", ["Las caleñas son como las flores", "The Latin Brothers", 1]],
+  ["38", ["El Niño Dios", "Joe Arroyo y La Verdad", 3]],
+  ["39", ["Aires de Navidad", "Willie Colón y Héctor Lavoe", 3]],
 ];
 function baseCatalog(): Song[] {
-  return [...tracks, ...newTracks].map(([title, artist, round, year], i) => ({
-    id: String(i + 1).padStart(2, "0"),
+  const entries: typeof addedTracks = tracks.map((track, i) => [
+    String(i + 1).padStart(2, "0"),
+    track,
+  ]);
+  entries.push(...addedTracks);
+  return entries.map(([id, [title, artist, round, year]], i) => ({
+    id,
     title,
     artist,
     round,

@@ -21,13 +21,13 @@ Para desarrollo con recarga automática, usa `npm run dev`. Usa siempre la misma
 ## Preparar el viernes
 
 1. En **Equipos**, pega los nombres uno por línea, elige la cantidad y pulsa **Sortear equipos**. Puedes editar colores, capitanes e integrantes.
-2. En **Sesión**, puedes seleccionar Clásica (26), Extendida (selección editable) o Completa (38). Ajusta animaciones, sonido y atajos. Puedes cargar el afiche, la ambientación y un recurso para el momento Doom. En **Estudio**, usa **Poner «Ojitos hechiceros»** para repetir un fragmento de espera a volumen bajo. Se apaga al comenzar el concurso.
-3. **Repertorio** incluye 38 grabaciones de YouTube con sus fragmentos preparados. «Ojitos hechiceros» viene activa en **Esto me suena** al abrir la cabina. Cada ficha muestra la grabación y sus tiempos. El concurso acepta 2008 para *A punta e’ copa*, 1975 para *El preso* y 1995 para *La tierra del olvido*.
+2. En **Sesión**, puedes seleccionar Clásica (24), Extendida (selección editable) o Completa (36). Ajusta animaciones, sonido y atajos. Puedes cargar el afiche, la ambientación y un recurso para el momento Doom. En **Estudio**, usa **Poner «Ojitos hechiceros»** para repetir un fragmento de espera a volumen bajo. Se apaga al comenzar el concurso.
+3. **Repertorio** incluye 36 grabaciones de YouTube con sus fragmentos preparados. «Ojitos hechiceros» viene activa en **Esto me suena** al abrir la cabina. Cada ficha muestra la grabación y sus tiempos. El concurso acepta 2008 para *A punta e’ copa*.
 4. Abre **Pantalla pública** desde la cabina y proyecta o comparte **solo esa ventana** por Teams. En Teams incluye el sonido del equipo para compartir el audio que emite la cabina. Las ventanas se comunican por BroadcastChannel en el mismo navegador, perfil y origen. La pantalla pública ofrece pantalla completa en la esquina inferior derecha.
 5. En **Estudio**, revisa el diagnóstico. Para música que reproducirás desde otro equipo, activa explícitamente el modo manual. **Ensayo** abre otra sesión con almacenamiento y proyección independientes. El primer ensayo toma los equipos, la configuración y el repertorio disponibles en la sesión oficial.
 6. **Comenzar concurso** presenta primero los equipos. Abre la ronda y pulsa **Comenzar pregunta**. El fragmento se reproduce y abre el tiempo de respuesta al llegar al corte. Con música externa, pulsa el botón cuando los equipos puedan responder.
 
-El [listado de grabaciones y tiempos](REPERTORIO.md) recoge las 38 preguntas.
+El [listado de grabaciones y tiempos](REPERTORIO.md) recoge las 36 preguntas.
 
 ## Reproducir desde YouTube
 

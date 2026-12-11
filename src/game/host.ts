@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { fresh, restoreSingingFinal } from "./engine";
+import { fresh, removeRetiredRecordings, restoreSingingFinal } from "./engine";
 import {
   prepareExistingSongs,
   prepareLineup,
@@ -42,9 +42,10 @@ export function useHost(practice: boolean) {
       const replaced = prepareRepertoireReplacements(game.songs, game);
       const prepared = prepareExistingSongs(game.songs);
       const migrated = prepareScoringRepertoire(game.songs, game.mode, game);
+      const retired = removeRetiredRecordings(game);
       const restored = restoreSingingFinal(game);
       const rearranged = !game.started && prepareLineup(game.songs, game.mode);
-      if (prepared || rearranged || migrated || restored || replaced) {
+      if (prepared || rearranged || migrated || retired || restored || replaced) {
         await saveGame(key, game);
         if (!live) return;
       }

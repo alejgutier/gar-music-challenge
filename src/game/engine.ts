@@ -1,4 +1,4 @@
-import { catalog } from "./catalog";
+import { catalog, retiredRecordingIds } from "./catalog";
 import {
   type Game,
   type Answer,
@@ -166,6 +166,40 @@ function closeRound(g: Game) {
   g.deadline = null;
   g.rankingAt = Date.now();
   log(g, "Clasificación al cierre de la ronda " + g.round);
+}
+export function removeRetiredRecordings(g: Game) {
+  if (!g.songs.some(({ id }) => retiredRecordingIds.has(id))) return false;
+  g.songs = g.songs.filter(({ id }) => !retiredRecordingIds.has(id));
+
+  const queue = g.queue.filter((id) => !retiredRecordingIds.has(id));
+  if (queue.length === g.queue.length) return true;
+
+  const removedCurrent = retiredRecordingIds.has(g.queue[g.index]);
+  const nextIndex = g.queue
+    .slice(0, g.index)
+    .filter((id) => !retiredRecordingIds.has(id)).length;
+  g.queue = queue;
+  g.index = Math.min(nextIndex, Math.max(0, queue.length - 1));
+
+  if (
+    removedCurrent &&
+    [
+      "intro",
+      "ready",
+      "playing",
+      "answer",
+      "locked",
+      "reveal",
+      "validate",
+      "scored",
+    ].includes(g.phase)
+  ) {
+    const intro = g.phase === "intro";
+    resetQuestion(g);
+    if (nextIndex === queue.length) closeRound(g);
+    else if (intro) g.phase = "intro";
+  }
+  return true;
 }
 export function snapshotRanks(g: Game) {
   g.previousScores = totals(g.events);

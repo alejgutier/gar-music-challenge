@@ -1,6 +1,6 @@
 # Repertorio del GAR Music Challenge 2026
 
-La cabina incluye estas 38 grabaciones. La modalidad Clásica utiliza 26, entre ellas «Ojitos hechiceros» en la ronda 4 y las seis grabaciones de los ID 34 a 39. Las otras 12 están disponibles en la modalidad Completa y como reservas. «Faltan cinco pa’ las doce» y «Esta Navidad no es mía» son reservas de la ronda 1, y «La piragua» es reserva de la ronda 4. Las tres entran en la Completa. Cada enlace abre la publicación utilizada por el reproductor, cerca de la entrada del fragmento.
+La cabina incluye estas 36 grabaciones. La modalidad Clásica utiliza 24, entre ellas «Ojitos hechiceros» en la ronda 4 y las grabaciones 34, 35, 38 y 39. Las otras 12 están disponibles en la modalidad Completa y como reservas. «Faltan cinco pa’ las doce» y «Esta Navidad no es mía» son reservas de la ronda 1, y «La piragua» es reserva de la ronda 4. Las tres entran en la Completa. Cada enlace abre la publicación utilizada por el reproductor, cerca de la entrada del fragmento.
 
 | ID | Grabación | Intérprete | Fragmento de la pregunta |
 | --- | --- | --- | --- |
@@ -38,8 +38,6 @@ La cabina incluye estas 38 grabaciones. La modalidad Clásica utiliza 26, entre 
 | 33 | [Otro año](https://www.youtube.com/watch?v=EALW_KofAWE&t=11s) | Los Caporales del Magdalena | 0:11,00 – 0:53,00 · 42 s |
 | 34 | [La burrita](https://www.youtube.com/watch?v=2iImZjCHRfc&t=17s) | Los Corraleros de Majagual | 0:17,10 – 0:59,10 · 42 s |
 | 35 | [Las caleñas son como las flores](https://www.youtube.com/watch?v=4XctaL5aHPg&t=15s) | The Latin Brothers | 0:15,60 – 0:57,60 · 42 s |
-| 36 | [El preso](https://www.youtube.com/watch?v=bkptbdUkVok&t=14s) | Fruko y sus Tesos | 0:14,10 – 0:59,10 · 45 s |
-| 37 | [La tierra del olvido](https://www.youtube.com/watch?v=xC-oRMeWd3I&t=8s) | Carlos Vives | 0:08,00 – 0:53,00 · 45 s |
 | 38 | [El Niño Dios](https://www.youtube.com/watch?v=zcPTjryvxJM&t=17s) | Joe Arroyo y La Verdad | 0:17,55 – 0:34,05 · continuación hasta 0:40,05 |
 | 39 | [Aires de Navidad](https://www.youtube.com/watch?v=V153dci3AQQ&t=28s) | Willie Colón y Héctor Lavoe | 0:28,50 – 0:47,35 · continuación hasta 0:54,35 |
 
@@ -48,5 +46,3 @@ Los tiempos corresponden al video enlazado. En **No olvides la letra** el reloj 
 El videoclip de «Modita antigua» acredita a Ryan Castro y SOG. «Tabaco y ron» corresponde a la grabación con La Típica RA7. «El aguardientosky» entra en **La máquina del tiempo** con 1972 como año de referencia. «Otro año» ocupa su antigua plaza de reserva. [Ficha de Codiscos en Apple Music](https://music.apple.com/us/song/1713996658) · [Video oficial de Otro año](https://www.youtube.com/watch?v=EALW_KofAWE).
 
 El concurso acepta 2008 para «A punta e’ copa», fecha que Amazon Music da a la pista. El distribuidor acredita el fonograma a Kanora Records en 2007 y Apple Music fecha la reedición de aniversario en 2023. [Amazon Music](https://music.amazon.com/tracks/B0DW6B3B68) · [Crédito del fonograma](https://www.youtube.com/watch?v=c3Jj_Dz5CLw) · [Apple Music](https://music.apple.com/us/song/1710733196).
-
-En **La máquina del tiempo**, «El preso» puntúa con **1975**, año de la grabación de Discos Fuentes con Wilson Manyoma. «La tierra del olvido» puntúa con **1995**, año de la edición original de Gaira Música Local. [Discos Fuentes](https://discosfuentes.com.co/artists/fruko_y_sus_tesos/) · [Gaira y Carlos Vives](https://carlosvives.com/carlos-vives-celebra-los-30-anos-de-la-tierra-del-olvido/).

@@ -1,5 +1,10 @@
 import type { Game } from "./types";
-import { fresh, phases, restoreSingingFinal } from "./engine";
+import {
+  fresh,
+  phases,
+  removeRetiredRecordings,
+  restoreSingingFinal,
+} from "./engine";
 import {
   prepareExistingSongs,
   prepareScoringRepertoire,
@@ -61,6 +66,7 @@ export function validateBackup(raw: unknown): Game {
   importMeta(g.songs, JSON.stringify(metadata(g.songs)), false);
   if (
     !["welcome", "draw", "podium", "tie"].includes(g.phase) &&
+    !(g.phase === "break" && g.queue.length === 0 && g.index === 0) &&
     !g.songs.some((s) => s.id === g.queue[g.index])
   )
     throw Error("Pregunta inválida");
@@ -80,6 +86,7 @@ export function validateBackup(raw: unknown): Game {
   prepareRepertoireReplacements(g.songs, g);
   prepareExistingSongs(g.songs);
   prepareScoringRepertoire(g.songs, g.mode, g);
+  removeRetiredRecordings(g);
   if (!base.songs.every((song) => g.songs.some(({ id }) => id === song.id)))
     throw Error("Copia incompleta");
   restoreSingingFinal(g);
