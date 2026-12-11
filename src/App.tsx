@@ -966,8 +966,8 @@ export default function App({ practice }: { practice: boolean }) {
               Restablecer todo
             </button>
             <p>
-              Quita los equipos y la preparación personalizada. Recupera las 32
-              canciones originales y los ajustes iniciales.
+              Quita los equipos y la preparación personalizada. Recupera el
+              repertorio original y los ajustes iniciales.
             </p>
           </div>
         </div>

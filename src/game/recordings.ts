@@ -5,6 +5,7 @@ export type Recording = {
   start: number;
   cut?: number;
   artist?: string;
+  source?: string;
 };
 export const recordings: Record<string, Recording> = {
   "01": {
@@ -183,5 +184,41 @@ export const recordings: Record<string, Recording> = {
     video: "EALW_KofAWE",
     version: "Video de Codiscos · Los Caporales del Magdalena",
     start: 11,
+  },
+  "34": {
+    video: "2iImZjCHRfc",
+    version: "Los Corraleros de Majagual · audio de Discos Fuentes",
+    start: 17.1,
+  },
+  "35": {
+    video: "4XctaL5aHPg",
+    version: "The Latin Brothers · voz de Píper Pimienta · Discos Fuentes",
+    start: 15.6,
+  },
+  "36": {
+    video: "bkptbdUkVok",
+    version:
+      "Fruko, El Grande · voz de Wilson «Saoko» Manyoma · Discos Fuentes, 1975",
+    source: "https://discosfuentes.com.co/artists/fruko_y_sus_tesos/",
+    start: 14.1,
+  },
+  "37": {
+    video: "xC-oRMeWd3I",
+    version: "La Tierra del Olvido · Gaira Música Local, 1995",
+    source:
+      "https://carlosvives.com/carlos-vives-celebra-los-30-anos-de-la-tierra-del-olvido/",
+    start: 8,
+  },
+  "38": {
+    video: "zcPTjryvxJM",
+    version: "Joe Arroyo y La Verdad · audio de Discos Fuentes",
+    start: 17.55,
+    cut: 34.05,
+  },
+  "39": {
+    video: "V153dci3AQQ",
+    version: "Asalto Navideño · audio oficial de Fania Records",
+    start: 28.5,
+    cut: 47.35,
   },
 };

@@ -42,7 +42,6 @@ export function validateBackup(raw: unknown): Game {
     ![1, 2, 3].includes(g.level) ||
     new Set(g.teams.map((t) => t.id)).size !== g.teams.length ||
     new Set(g.songs.map((s) => s.id)).size !== g.songs.length ||
-    !base.songs.every((s) => g.songs.some((t) => t.id === s.id)) ||
     !g.settings?.shortcuts ||
     !["question", "round"].includes(g.settings.update) ||
     g.teams.some(
@@ -81,6 +80,8 @@ export function validateBackup(raw: unknown): Game {
   prepareRepertoireReplacements(g.songs, g);
   prepareExistingSongs(g.songs);
   prepareScoringRepertoire(g.songs, g.mode, g);
+  if (!base.songs.every((song) => g.songs.some(({ id }) => id === song.id)))
+    throw Error("Copia incompleta");
   restoreSingingFinal(g);
   return g;
 }

@@ -18,7 +18,7 @@ async function teams(page: Page) {
   await button(page, "Sortear equipos").click();
 }
 
-test("modalidad Completa: 32 preguntas, año confirmado, saldo diferido y Palabra cantada", async ({
+test("modalidad Completa: 38 preguntas, año confirmado, saldo diferido y Palabra cantada", async ({
   page,
   context,
 }) => {
@@ -37,11 +37,11 @@ test("modalidad Completa: 32 preguntas, año confirmado, saldo diferido y Palabr
     page.on("pageerror", (e) => errors.push(e.message));
     await teams(page);
     await tab(page, "Sesión");
-    await expect(page.getByText(/20 canciones activas/)).toBeVisible();
+    await expect(page.getByText(/26 canciones activas/)).toBeVisible();
     await page.getByLabel("Modalidad").selectOption("Extendida");
-    await expect(page.getByText(/20 canciones activas/)).toBeVisible();
+    await expect(page.getByText(/26 canciones activas/)).toBeVisible();
     await page.getByLabel("Modalidad").selectOption("Completa");
-    await expect(page.getByText(/32 canciones activas/)).toBeVisible();
+    await expect(page.getByText(/38 canciones activas/)).toBeVisible();
     await page.getByLabel("Permitir video de YouTube en la cabina").check();
     await page.getByLabel("Actualizar puntuaciones").selectOption("round");
     await tab(page, "Estudio");
@@ -111,17 +111,31 @@ test("modalidad Completa: 32 preguntas, año confirmado, saldo diferido y Palabr
         if (r === 3) {
           await expect(button(page, "Pausar")).toHaveCount(0);
           await expect(button(page, "Cerrar y revelar")).toHaveCount(0);
+          await expect(screen.locator(".on-air")).not.toContainText(
+            song.lyricAnswer!,
+          );
           if (i === 0) {
             await page.locator("body").press("r");
             await expect(screen.locator(".timer")).toBeVisible();
           }
           await page.clock.fastForward(16000);
           await click("Revelar y puntuar");
+          await expect(screen.locator(".lyric-reveal")).toContainText(
+            song.lyricAnswer!,
+          );
         } else await click("Cerrar y revelar");
         await expect(screen.locator(".on-air h1")).toHaveText(song.title);
         const delta = 3;
         if (r === 2) {
           const year = first.getByLabel("Año respondido");
+          if (song.id === "36" || song.id === "37") {
+            await expect(screen.locator(".time-line strong")).toHaveText(
+              String(song.year),
+            );
+            await expect(screen.locator(".time-line")).toContainText("1972");
+            await year.fill(String(song.year! + 1));
+            await expect(first).toContainText("Año incorrecto · 0 puntos");
+          }
           if (song.id === "08") {
             await expect(screen.locator(".on-air")).toContainText("2008");
             await expect(
@@ -212,7 +226,7 @@ test("modalidad Completa: 32 preguntas, año confirmado, saldo diferido y Palabr
         );
       if (r < 4) await click("Continuar a la siguiente ronda");
     }
-    expect([questions, total, secondTotal]).toEqual([32, 95, 10]);
+    expect([questions, total, secondTotal]).toEqual([38, 113, 12]);
     await click("Abrir Palabra cantada");
     await click("Mostrar palabra · 20 s");
     await click("Dar paso al canto");
@@ -227,13 +241,13 @@ test("modalidad Completa: 32 preguntas, año confirmado, saldo diferido y Palabr
       );
     }
     await click("Presentar podio");
-    await expect(screen.locator(".step1")).toContainText("95 puntos");
-    await expect(screen.locator(".step2")).toContainText("12 puntos");
+    await expect(screen.locator(".step1")).toContainText("113 puntos");
+    await expect(screen.locator(".step2")).toContainText("14 puntos");
     await expect(
       page.getByText("Guardado local", { exact: false }),
     ).toBeVisible();
     await page.reload();
-    await expect(page.locator(".step1")).toContainText("95 puntos");
+    await expect(page.locator(".step1")).toContainText("113 puntos");
     const reset = async () => {
       await page
         .getByRole("banner")
@@ -243,7 +257,7 @@ test("modalidad Completa: 32 preguntas, año confirmado, saldo diferido y Palabr
     };
     await expect(await reset()).toBeVisible();
     await click("Cancelar");
-    await expect(screen.locator(".step1")).toContainText("95 puntos");
+    await expect(screen.locator(".step1")).toContainText("113 puntos");
     await reset();
     await click("Reiniciar con la misma preparación");
     await expect(
@@ -270,12 +284,12 @@ test("modalidad Completa: 32 preguntas, año confirmado, saldo diferido y Palabr
     ).toHaveCount(0);
     await tab(page, "Sesión");
     await expect(page.getByLabel("Modalidad")).toHaveValue("Clásica");
-    await expect(page.getByText(/20 canciones activas/)).toBeVisible();
+    await expect(page.getByText(/26 canciones activas/)).toBeVisible();
     await expect(
       page.getByLabel("Permitir video de YouTube en la cabina"),
     ).not.toBeChecked();
     await tab(page, "Repertorio");
-    await expect(page.locator(".tracklist button")).toHaveCount(32);
+    await expect(page.locator(".tracklist button")).toHaveCount(38);
     await page
       .locator(".tracklist button")
       .filter({ hasText: "Ojitos hechiceros" })

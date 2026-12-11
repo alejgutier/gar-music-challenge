@@ -45,6 +45,8 @@ export const reviewedCues: Record<
   "12": { revealLength: 3.3 },
   "20": { start: 11.75 },
   "29": { start: 18.5 },
+  "38": { revealLength: 6 },
+  "39": { revealLength: 7 },
 };
 
 type Passages = {

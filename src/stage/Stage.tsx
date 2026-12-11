@@ -205,9 +205,9 @@ export function Stage({
                     )}
                     {v.revealed?.year && (
                       <div className="time-line">
-                        <span>2026</span>
+                        <span>{v.revealed.yearRange?.newest}</span>
                         <strong>{v.revealed.year}</strong>
-                        <span>1986</span>
+                        <span>{v.revealed.yearRange?.oldest}</span>
                       </div>
                     )}
                     {showingClue && (

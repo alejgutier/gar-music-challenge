@@ -15,7 +15,20 @@ export function publicState(g: Game) {
         : rounds[g.round],
     bonusTotals = bonusClosed
       ? totals(g.events.filter((event) => event.kind === "bonus"))
-      : {};
+      : {},
+    revealedYear =
+      revealed && g.round === 2 && song?.yearScored ? song.year : undefined,
+    eraYears =
+      revealedYear === undefined
+        ? []
+        : g.songs.flatMap((track) =>
+            track.active &&
+            track.round === 2 &&
+            track.yearScored &&
+            track.year !== undefined
+              ? [track.year]
+              : [],
+          );
   const board =
     g.phase === "podium"
       ? "final"
@@ -89,7 +102,14 @@ export function publicState(g: Game) {
               g.round === 3 && song.round === 3
                 ? song.lyricAnswer?.trim()
                 : undefined,
-            year: g.round === 2 && song.yearScored ? song.year : undefined,
+            year: revealedYear,
+            yearRange:
+              revealedYear === undefined
+                ? undefined
+                : {
+                    oldest: Math.min(revealedYear, ...eraYears),
+                    newest: Math.max(revealedYear, ...eraYears),
+                  },
           }
         : null,
     bets: [],

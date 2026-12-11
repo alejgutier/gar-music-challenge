@@ -33,11 +33,48 @@ describe("Concurso", () => {
   });
   it("calcula los máximos a partir de las grabaciones y criterios activos", () => {
     const g = game();
-    expect(maxima(g)).toEqual([0, 15, 18, 12, 15, 5]);
+    expect(maxima(g)).toEqual([0, 21, 24, 18, 15, 5]);
     g.songs.forEach((s) => (s.active = true));
-    expect(maxima(g)).toEqual([0, 30, 18, 24, 24, 5]);
+    expect(maxima(g)).toEqual([0, 36, 24, 30, 24, 5]);
     g.songs[7].yearScored = false;
-    expect(maxima(g)[2]).toBe(17);
+    expect(maxima(g)[2]).toBe(23);
+  });
+  it("carga las seis novedades en una copia anterior y ordena los años pendientes", () => {
+    const g = game();
+    Object.assign(g, {
+      round: 2,
+      phase: "validate",
+      queue: ["06", "08", "09", "10", "11", "32"],
+      index: 2,
+      played: ["06", "08"],
+      answers: Object.fromEntries(g.teams.map(({ id }) => [id, emptyAnswer()])),
+    });
+    g.songs = g.songs.filter(({ id }) => Number(id) < 34);
+    const updated = validateBackup(structuredClone(g));
+    const additions = updated.songs.filter(({ id }) => Number(id) >= 34);
+    expect(
+      additions.map(({ id, round, active }) => [id, round, active]),
+    ).toEqual([
+      ["34", 1, true],
+      ["35", 1, true],
+      ["36", 2, true],
+      ["37", 2, true],
+      ["38", 3, true],
+      ["39", 3, true],
+    ]);
+    expect(updated.queue).toEqual([
+      "06",
+      "08",
+      "09",
+      "37",
+      "10",
+      "11",
+      "36",
+      "32",
+    ]);
+    expect(updated.index).toBe(2);
+    expect(validateBackup(updated).songs).toHaveLength(38);
+    expect(validateBackup(updated).queue).toEqual(updated.queue);
   });
   it("activa Ojitos en una sesión anterior y añade el corte al final de una ronda abierta", () => {
     const g = game();

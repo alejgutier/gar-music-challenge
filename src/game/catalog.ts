@@ -41,15 +41,23 @@ const tracks: [string, string, Round, number?, string?][] = [
   ["El aguardientosky", "Los Hispanos y Los Graduados", 1],
   ["Otro año", "Los Caporales del Magdalena", 1],
 ];
+const newTracks: typeof tracks = [
+  ["La burrita", "Los Corraleros de Majagual", 1],
+  ["Las caleñas son como las flores", "The Latin Brothers", 1],
+  ["El preso", "Fruko y sus Tesos", 2, 1975],
+  ["La tierra del olvido", "Carlos Vives", 2, 1995],
+  ["El Niño Dios", "Joe Arroyo y La Verdad", 3],
+  ["Aires de Navidad", "Willie Colón y Héctor Lavoe", 3],
+];
 function baseCatalog(): Song[] {
-  return tracks.map(([title, artist, round, year], i) => ({
+  return [...tracks, ...newTracks].map(([title, artist, round, year], i) => ({
     id: String(i + 1).padStart(2, "0"),
     title,
     artist,
     round,
     year,
-    extra: i >= 19,
-    active: i < 19,
+    extra: i >= 19 && i < tracks.length,
+    active: i < 19 || i >= tracks.length,
     verified: year !== undefined,
     yearScored: true,
     aliases: "",
@@ -152,6 +160,16 @@ const lyricsById: Record<string, LyricCue | undefined> = {
     previousCuts: [30.82],
     revealLength: { current: 3.75 },
     text: "Con tus brisas decembrinas",
+  },
+  "38": {
+    video: "zcPTjryvxJM",
+    cut: 34.05,
+    text: "Qué nos vas a regalar",
+  },
+  "39": {
+    video: "V153dci3AQQ",
+    cut: 47.35,
+    text: "El jíbarito cantando aires de felicidad",
   },
 };
 
@@ -318,7 +336,7 @@ export function prepareExistingSongs(songs: Song[]) {
       )
         continue;
       song.youtubeUrl = url;
-      song.source ||= url;
+      song.source ||= recording.source ?? url;
       song.version = recording.version;
       if (recording.artist) song.artist = recording.artist;
       if (!cleanCue) continue;
@@ -451,7 +469,10 @@ function prepareLyricLineup(songs: Song[]) {
 export function prepareScoringRepertoire(
   songs: Song[],
   mode: Mode,
-  session?: Pick<Game, "round" | "phase" | "queue" | "played" | "skipped">,
+  session?: Pick<
+    Game,
+    "round" | "phase" | "queue" | "index" | "played" | "skipped"
+  >,
 ) {
   const oldFinals = songs.filter((song) => song.round === 5);
   for (const song of oldFinals) {
@@ -460,6 +481,13 @@ export function prepareScoringRepertoire(
     song.active = song.id === "20" && mode === "Completa" && song.active;
   }
 
+  const existing = new Set(songs.map(({ id }) => id));
+  const additions = stockSongs
+    .slice(tracks.length)
+    .filter(({ id }) => !existing.has(id))
+    .map((song) => structuredClone(song));
+  songs.push(...additions);
+
   const ojitos = songs.find(
     (song) =>
       song.id === "30" &&
@@ -467,21 +495,40 @@ export function prepareScoringRepertoire(
       song.round === 4 &&
       song.extra,
   );
-  if (!ojitos) return oldFinals.length > 0;
-
-  ojitos.extra = false;
-  ojitos.active = true;
-  if (
-    session?.round === 4 &&
-    session.queue.length > 0 &&
-    !["break", "podium"].includes(session.phase) &&
-    ![...session.queue, ...session.played, ...session.skipped].includes(
-      ojitos.id,
-    )
-  ) {
-    session.queue.push(ojitos.id);
+  if (ojitos) {
+    ojitos.extra = false;
+    ojitos.active = true;
+    additions.push(ojitos);
   }
-  return true;
+
+  if (
+    session &&
+    session.round < 5 &&
+    session.queue.length > 0 &&
+    !["break", "podium"].includes(session.phase)
+  ) {
+    const used = new Set([
+      ...session.queue,
+      ...session.played,
+      ...session.skipped,
+    ]);
+    const incoming = additions.filter(
+      ({ round, id }) => round === session.round && !used.has(id),
+    );
+    if (incoming.length) {
+      if (session.round === 2) {
+        const from = session.phase === "intro" ? 0 : session.index + 1;
+        const pending = [
+          ...session.queue.slice(from),
+          ...incoming.map(({ id }) => id),
+        ];
+        const years = new Map(songs.map(({ id, year }) => [id, year ?? 0]));
+        pending.sort((a, b) => years.get(b)! - years.get(a)!);
+        session.queue.splice(from, session.queue.length - from, ...pending);
+      } else session.queue.push(...incoming.map(({ id }) => id));
+    }
+  }
+  return oldFinals.length > 0 || additions.length > 0;
 }
 
 const replacedRecordings = [
