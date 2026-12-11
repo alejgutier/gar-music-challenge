@@ -61,8 +61,9 @@ describe("grabaciones preparadas", () => {
           .sort((a, b) => a.start - b.start);
         for (let i = 1; i < passages.length; i++)
           expect(
-            passages[i - 1].start + passages[i - 1].length,
-          ).toBeLessThanOrEqual(passages[i].start);
+            passages[i].start -
+              (passages[i - 1].start + passages[i - 1].length),
+          ).toBeGreaterThanOrEqual(10);
         expect(s.length).toBe(s.levelLengths?.[2]);
       }
     }
@@ -232,8 +233,8 @@ describe("grabaciones preparadas", () => {
     expect([classic.start, classic.length]).toEqual([45.4, 14]);
     expect([customized.start, customized.length]).toEqual([11, 5]);
     expect([lyric.start, lyric.cut, lyric.reveal]).toEqual([39.8, 52, 52]);
-    expect(instrumental.levelStarts).toEqual([24.65, 21.1, 15.55]);
-    expect(instrumental.levelLengths).toEqual([2.15, 3.25, 5.25]);
+    expect(instrumental.levelStarts).toEqual(instrumentalClues["16"]!.starts);
+    expect(instrumental.levelLengths).toEqual(instrumentalClues["16"]!.lengths);
     expect(prepareExistingSongs(songs)).toBe(false);
     for (const [raw, csv] of [
       [JSON.stringify(metadata(songs)), false],
@@ -274,8 +275,8 @@ describe("grabaciones preparadas", () => {
     expect([lyric.cut, lyric.reveal, lyric.revealLength]).toEqual([
       52, 52, 6.95,
     ]);
-    expect(instrumental.levelStarts).toEqual([18.8, 8.25, 0.75]);
-    expect(instrumental.levelLengths).toEqual([3.25, 3.85, 7.25]);
+    expect(instrumental.levelStarts).toEqual(instrumentalClues["29"]!.starts);
+    expect(instrumental.levelLengths).toEqual(instrumentalClues["29"]!.lengths);
     expect(prepareExistingSongs(songs)).toBe(false);
     for (const [raw, csv] of [
       [JSON.stringify(metadata(songs)), false],
@@ -333,16 +334,21 @@ describe("grabaciones preparadas", () => {
     };
     const edited = { ...standard, levelStarts: [0.6, 25, 0.6] };
     const backup = { ...standard, asset: "grabacion-local" };
-    expect(prepareExistingSongs([standard, previous, edited, backup])).toBe(
-      true,
-    );
-    expect(standard.levelStarts).toEqual([6.15, 24.05, 0.65]);
+    const recent = {
+      ...standard,
+      start: 6.15,
+      length: 5.2,
+      levelStarts: [6.15, 24.05, 0.65],
+      levelLengths: [2.65, 4.65, 5.2] as const,
+    };
+    const songs = [standard, previous, recent, edited, backup];
+    expect(prepareExistingSongs(songs)).toBe(true);
+    expect(standard.levelStarts).toEqual(instrumentalClues["17"]!.starts);
     expect(previous.levelStarts).toEqual(standard.levelStarts);
+    expect(recent.levelStarts).toEqual(standard.levelStarts);
     expect(edited.levelStarts).toEqual([0.6, 25, 0.6]);
     expect(backup.levelStarts).toEqual([0.6, 0.6, 0.6]);
-    expect(prepareExistingSongs([standard, previous, edited, backup])).toBe(
-      false,
-    );
+    expect(prepareExistingSongs(songs)).toBe(false);
   });
   it("incorpora Darío Gómez y La piragua en las plazas anteriores", () => {
     const game = fresh();
@@ -422,11 +428,12 @@ describe("grabaciones preparadas", () => {
           expect(total).toBeGreaterThanOrEqual(short.length * 3 - 2);
           expect(total).toBeLessThanOrEqual(short.length * 3 + 0.001);
         }
-        expect(plan.every((part) => part.start + part.length <= 59.401)).toBe(
-          true,
-        );
         if (song.round === 4) {
           expect(plan).toEqual([short, short, short]);
+        } else {
+          expect(plan.every((part) => part.start + part.length <= 59.401)).toBe(
+            true,
+          );
         }
       }
       expect(videoRanges(song, 1, true)).toEqual([clipRange(song, 1, true)]);

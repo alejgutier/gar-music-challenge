@@ -212,19 +212,19 @@ function prepareInstrumentalClues(songs: Song[]) {
       sameLevelStarts(song, previousStart) &&
       song.levelLengths?.length === previousLengths.length &&
       previousLengths.every((length, i) => song.levelLengths?.[i] === length);
-    const previous = cue.previous;
-    const overlappingCut =
-      previous &&
-      song.start === previous.starts[0] &&
-      song.length === previous.lengths[2] &&
-      song.levelStarts.length === previous.starts.length &&
-      previous.starts.every((start, i) => song.levelStarts[i] === start) &&
-      song.levelLengths?.length === previous.lengths.length &&
-      previous.lengths.every((length, i) => song.levelLengths?.[i] === length);
+    const historicalCut = cue.previous.some(
+      ({ starts, lengths }) =>
+        song.start === starts[0] &&
+        song.length === lengths[2] &&
+        song.levelStarts.length === starts.length &&
+        starts.every((start, i) => song.levelStarts[i] === start) &&
+        song.levelLengths?.length === lengths.length &&
+        lengths.every((length, i) => song.levelLengths?.[i] === length),
+    );
     if (
       song.youtubeUrl !==
         "https://www.youtube.com/watch?v=" + recording.video ||
-      !(standardCut || overlappingCut)
+      !(standardCut || historicalCut)
     )
       continue;
 
