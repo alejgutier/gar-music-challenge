@@ -41,7 +41,7 @@ export function useHost(practice: boolean) {
       if (!live) return;
       const replaced = prepareRepertoireReplacements(game.songs, game);
       const prepared = prepareExistingSongs(game.songs);
-      const migrated = prepareScoringRepertoire(game.songs, game.mode);
+      const migrated = prepareScoringRepertoire(game.songs, game.mode, game);
       const restored = restoreSingingFinal(game);
       const rearranged = !game.started && prepareLineup(game.songs, game.mode);
       if (prepared || rearranged || migrated || restored || replaced) {

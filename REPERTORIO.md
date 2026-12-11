@@ -1,6 +1,6 @@
 # Repertorio del GAR Music Challenge 2026
 
-La cabina incluye estas 32 grabaciones. La modalidad Clásica utiliza 19 grabaciones. Las otras 13 están disponibles en la modalidad Completa y como reservas. «Faltan cinco pa’ las doce» queda en el repertorio de la primera ronda como reserva de la Clásica. «Esta Navidad no es mía» es reserva de la ronda 1 y «La piragua» de la ronda 4. Ambas entran en la Completa. Cada enlace abre la publicación utilizada por el reproductor, cerca de la entrada del fragmento.
+La cabina incluye estas 32 grabaciones. La modalidad Clásica utiliza 20 grabaciones, entre ellas «Ojitos hechiceros» en la ronda 4. Las otras 12 están disponibles en la modalidad Completa y como reservas. «Faltan cinco pa’ las doce» y «Esta Navidad no es mía» son reservas de la ronda 1, y «La piragua» es reserva de la ronda 4. Las tres entran en la Completa. Cada enlace abre la publicación utilizada por el reproductor, cerca de la entrada del fragmento.
 
 | ID | Grabación | Intérprete | Fragmento de la pregunta |
 | --- | --- | --- | --- |

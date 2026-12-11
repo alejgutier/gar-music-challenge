@@ -15,7 +15,12 @@ import { fresh } from "./engine";
 describe("grabaciones preparadas", () => {
   it("prepara también las reservas y todas las mecánicas de audio", () => {
     const game = fresh();
-    expect(game.songs.filter((s) => s.active)).toHaveLength(19);
+    expect(game.songs.filter((s) => s.active)).toHaveLength(20);
+    expect(game.songs.find((s) => s.id === "30")).toMatchObject({
+      title: "Ojitos hechiceros",
+      active: true,
+      extra: false,
+    });
     expect(new Set(game.songs.map((s) => s.youtubeUrl)).size).toBe(32);
     expect(game.songs.find((s) => s.id === "07")).toBeUndefined();
     expect(game.songs.find((s) => s.id === "32")).toMatchObject({
@@ -426,6 +431,8 @@ describe("grabaciones preparadas", () => {
       ...game.songs.find((song) => song.id === id)!,
       title,
       artist,
+      extra: id !== "19",
+      active: id === "19",
       youtubeUrl: "https://www.youtube.com/watch?v=" + video,
     }));
     const archived = structuredClone(songs[2]);

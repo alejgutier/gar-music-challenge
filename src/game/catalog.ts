@@ -448,14 +448,40 @@ function prepareLyricLineup(songs: Song[]) {
   return changed;
 }
 
-export function prepareScoringRepertoire(songs: Song[], mode: Mode) {
+export function prepareScoringRepertoire(
+  songs: Song[],
+  mode: Mode,
+  session?: Pick<Game, "round" | "phase" | "queue" | "played" | "skipped">,
+) {
   const oldFinals = songs.filter((song) => song.round === 5);
   for (const song of oldFinals) {
     song.round = 1;
     song.extra = true;
     song.active = song.id === "20" && mode === "Completa" && song.active;
   }
-  return oldFinals.length > 0;
+
+  const ojitos = songs.find(
+    (song) =>
+      song.id === "30" &&
+      song.title === "Ojitos hechiceros" &&
+      song.round === 4 &&
+      song.extra,
+  );
+  if (!ojitos) return oldFinals.length > 0;
+
+  ojitos.extra = false;
+  ojitos.active = true;
+  if (
+    session?.round === 4 &&
+    session.queue.length > 0 &&
+    !["break", "podium"].includes(session.phase) &&
+    ![...session.queue, ...session.played, ...session.skipped].includes(
+      ojitos.id,
+    )
+  ) {
+    session.queue.push(ojitos.id);
+  }
+  return true;
 }
 
 const replacedRecordings = [
@@ -553,9 +579,9 @@ export function prepareRepertoireReplacements(
 }
 
 export function prepareLineup(songs: Song[], mode: Mode = "Clásica") {
+  const replaced = prepareRepertoireReplacements(songs);
   const migrated = prepareScoringRepertoire(songs, mode);
   const rearranged = prepareLyricLineup(songs);
-  const replaced = prepareRepertoireReplacements(songs);
   const changed = prepareLyricCues(songs) || rearranged || migrated || replaced;
   const retired = songs.findIndex(
     (song) =>

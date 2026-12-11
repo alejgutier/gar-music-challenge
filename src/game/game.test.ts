@@ -33,11 +33,29 @@ describe("Concurso", () => {
   });
   it("calcula los máximos a partir de las grabaciones y criterios activos", () => {
     const g = game();
-    expect(maxima(g)).toEqual([0, 15, 18, 12, 12, 5]);
+    expect(maxima(g)).toEqual([0, 15, 18, 12, 15, 5]);
     g.songs.forEach((s) => (s.active = true));
     expect(maxima(g)).toEqual([0, 30, 18, 24, 24, 5]);
     g.songs[7].yearScored = false;
     expect(maxima(g)[2]).toBe(17);
+  });
+  it("activa Ojitos en una sesión anterior y añade el corte al final de una ronda abierta", () => {
+    const g = game();
+    Object.assign(g, { round: 4, phase: "intro", queue: ["16"] });
+    const song = g.songs.find((s) => s.id === "30")!;
+    Object.assign(song, { extra: true, active: false });
+    const restored = validateBackup(structuredClone(g));
+    const promoted = restored.songs.find((s) => s.id === "30")!;
+    expect(promoted).toMatchObject({ extra: false, active: true });
+    expect(restored.queue).toEqual(["16", "30"]);
+    expect(restored.index).toBe(0);
+    expect(validateBackup(restored).queue).toEqual(["16", "30"]);
+    promoted.active = false;
+    expect(
+      validateBackup(restored).songs.find((s) => s.id === "30")?.active,
+    ).toBe(false);
+    g.phase = "break";
+    expect(validateBackup(g).queue).toEqual(["16"]);
   });
   it.each([
     ["1991", 0],

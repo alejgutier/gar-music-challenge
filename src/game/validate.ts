@@ -80,7 +80,7 @@ export function validateBackup(raw: unknown): Game {
     throw Error("Respuestas incompletas");
   prepareRepertoireReplacements(g.songs, g);
   prepareExistingSongs(g.songs);
-  prepareScoringRepertoire(g.songs, g.mode);
+  prepareScoringRepertoire(g.songs, g.mode, g);
   restoreSingingFinal(g);
   return g;
 }

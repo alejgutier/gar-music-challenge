@@ -37,7 +37,11 @@ test("modalidad Completa: 32 preguntas, año confirmado, saldo diferido y Palabr
     page.on("pageerror", (e) => errors.push(e.message));
     await teams(page);
     await tab(page, "Sesión");
+    await expect(page.getByText(/20 canciones activas/)).toBeVisible();
+    await page.getByLabel("Modalidad").selectOption("Extendida");
+    await expect(page.getByText(/20 canciones activas/)).toBeVisible();
     await page.getByLabel("Modalidad").selectOption("Completa");
+    await expect(page.getByText(/32 canciones activas/)).toBeVisible();
     await page.getByLabel("Permitir video de YouTube en la cabina").check();
     await page.getByLabel("Actualizar puntuaciones").selectOption("round");
     await tab(page, "Estudio");
@@ -266,11 +270,17 @@ test("modalidad Completa: 32 preguntas, año confirmado, saldo diferido y Palabr
     ).toHaveCount(0);
     await tab(page, "Sesión");
     await expect(page.getByLabel("Modalidad")).toHaveValue("Clásica");
+    await expect(page.getByText(/20 canciones activas/)).toBeVisible();
     await expect(
       page.getByLabel("Permitir video de YouTube en la cabina"),
     ).not.toBeChecked();
     await tab(page, "Repertorio");
     await expect(page.locator(".tracklist button")).toHaveCount(32);
+    await page
+      .locator(".tracklist button")
+      .filter({ hasText: "Ojitos hechiceros" })
+      .click();
+    await expect(page.getByLabel("Activa en esta partida")).toBeChecked();
     expect(errors).toEqual([]);
   } finally {
     await server.stop();
