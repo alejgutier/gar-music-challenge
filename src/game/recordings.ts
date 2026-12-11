@@ -104,9 +104,9 @@ export const recordings: Record<string, Recording> = {
     start: 40,
   },
   "19": {
-    video: "enHDkfONQl8",
-    version: "Richie Ray y Bobby Cruz · video letra de Discos Fuentes",
-    start: 1.4,
+    video: "YLjGoiOi8ac",
+    version: "Grupo Niche · No Hay Quinto Malo · Codiscos",
+    start: 232,
   },
   "20": {
     video: "ocU2Ygsi3FM",
@@ -119,9 +119,9 @@ export const recordings: Record<string, Recording> = {
     start: 1.5,
   },
   "22": {
-    video: "Qp8JGclUt9I",
-    version: "Guillermo Buitrago · audio de Discos Fuentes",
-    start: 13.5,
+    video: "tAZhmyY-BiE",
+    version: "Pedro Salcedo y su Orquesta · voz de Wilson Choperena",
+    start: 81.7,
   },
   "23": {
     video: "cgVZWNsyiAs",
@@ -162,9 +162,9 @@ export const recordings: Record<string, Recording> = {
     start: 111,
   },
   "30": {
-    video: "g3Fea3-rEFc",
-    version: "Tania · grabación de estudio",
-    start: 5,
+    video: "YRsDY-OMvSw",
+    version: "Rodolfo Aicardi con La Típica RA7 · audio de Discos Fuentes",
+    start: 123.2,
   },
   "31": {
     video: "KDIsc1d_ytQ",

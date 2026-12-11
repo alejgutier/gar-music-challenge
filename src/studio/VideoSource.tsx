@@ -44,9 +44,7 @@ export function VideoSource({
       <legend>Fuente de reproducción</legend>
       {(song.youtubeUrl || song.asset) && (
         <p>
-          <strong>
-            {song.round === 4 ? "Niveles instrumentales" : "Fragmento"}
-          </strong>
+          <strong>{song.round === 4 ? "Pistas musicales" : "Fragmento"}</strong>
           {" · "}
           {cue}
           {song.round === 3 &&

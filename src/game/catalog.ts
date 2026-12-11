@@ -25,10 +25,10 @@ const tracks: [string, string, Round, number?, string?][] = [
   ["Daniela", "Rodolfo Aicardi y Los Hispanos", 4],
   ["Tabaco y ron", "Rodolfo Aicardi y Los Hispanos", 4],
   ["La víspera de Año Nuevo", "Guillermo Buitrago", 4],
-  ["Bella es la Navidad", "Richie Ray y Bobby Cruz", 4],
+  ["Cali Pachanguero", "Grupo Niche", 4],
   ["Faltan cinco pa’ las doce", "Néstor Zavarce", 1],
   ["Adonay", "Rodolfo Aicardi", 1],
-  ["Grito vagabundo", "Guillermo Buitrago", 4],
+  ["La pollera colorá", "Pedro Salcedo y su Orquesta con Wilson Choperena", 4],
   ["25 de diciembre", "Diomedes Díaz", 3],
   ["Traicionera", "Pastor López", 1],
   ["Esta Navidad no es mía", "Darío Gómez", 1],
@@ -36,7 +36,7 @@ const tracks: [string, string, Round, number?, string?][] = [
   ["Vientos de Navidad", "Los Diablitos", 3],
   ["Pascua de Navidad", "Nelson y sus Estrellas", 3],
   ["Año Nuevo", "Billo’s Caracas Boys", 4],
-  ["Parranda de Navidad", "Tania", 4],
+  ["Ojitos hechiceros", "Rodolfo Aicardi y La Típica RA7", 4],
   ["Navidad", "Binomio de Oro", 3],
   ["El aguardientosky", "Los Hispanos y Los Graduados", 1],
   ["Otro año", "Los Caporales del Magdalena", 1],
@@ -199,7 +199,7 @@ function prepareInstrumentalClues(songs: Song[]) {
   let changed = false;
   for (const song of songs) {
     const cue = instrumentalClues[song.id];
-    if (song.round !== 4 || song.asset || !cue) continue;
+    if (song.round !== 4 || song.asset || cue?.title !== song.title) continue;
 
     const recording = recordings[song.id];
     const previousCue = reviewedCues[song.id];
@@ -460,6 +460,20 @@ export function prepareScoringRepertoire(songs: Song[], mode: Mode) {
 
 const replacedRecordings = [
   {
+    id: "19",
+    title: "Bella es la Navidad",
+    artist: "Richie Ray y Bobby Cruz",
+    video: "enHDkfONQl8",
+    round: 4,
+  },
+  {
+    id: "22",
+    title: "Grito vagabundo",
+    artist: "Guillermo Buitrago",
+    video: "Qp8JGclUt9I",
+    round: 4,
+  },
+  {
     id: "25",
     title: "El pájaro amarillo",
     artist: "Los 50 de Joselito",
@@ -471,6 +485,13 @@ const replacedRecordings = [
     title: "Melancolía",
     artist: "Willy García",
     video: "a9k_KHVJCog",
+    round: 4,
+  },
+  {
+    id: "30",
+    title: "Parranda de Navidad",
+    artist: "Tania",
+    video: "g3Fea3-rEFc",
     round: 4,
   },
 ] as const;

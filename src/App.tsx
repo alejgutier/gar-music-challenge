@@ -312,7 +312,7 @@ export default function App({ practice }: { practice: boolean }) {
       mode: "external",
       message: ["playing", "ready"].includes(s.phase)
         ? s.round === 4
-          ? "Reproduce el instrumental desde tu equipo externo. Corta el sonido en ese equipo cuando haya un acierto."
+          ? "Reproduce esta pista desde tu equipo externo. Corta el sonido cuando haya un acierto."
           : "Reproduce la música desde tu equipo externo. Pulsa Abrir respuestas cuando acabe la música."
         : "Reproduce la continuación desde tu equipo externo.",
     });

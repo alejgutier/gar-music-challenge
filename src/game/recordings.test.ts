@@ -414,6 +414,39 @@ describe("grabaciones preparadas", () => {
     expect(played.title).toBe("El pájaro amarillo");
     expect(local.title).toBe("Melancolía");
   });
+
+  it("renueva las tres plazas de Esto me suena y respeta el historial de una partida", () => {
+    const game = fresh();
+    const previous = [
+      ["19", "Bella es la Navidad", "Richie Ray y Bobby Cruz", "enHDkfONQl8"],
+      ["22", "Grito vagabundo", "Guillermo Buitrago", "Qp8JGclUt9I"],
+      ["30", "Parranda de Navidad", "Tania", "g3Fea3-rEFc"],
+    ];
+    const songs = previous.map(([id, title, artist, video]) => ({
+      ...game.songs.find((song) => song.id === id)!,
+      title,
+      artist,
+      youtubeUrl: "https://www.youtube.com/watch?v=" + video,
+    }));
+    const archived = structuredClone(songs[2]);
+    game.played = ["30"];
+    expect(prepareRepertoireReplacements(songs, game)).toBe(true);
+    expect(songs.map(({ title, active }) => [title, active])).toEqual([
+      ["Cali Pachanguero", true],
+      ["La pollera colorá", false],
+      ["Parranda de Navidad", false],
+    ]);
+    expect(songs[2]).toEqual(archived);
+    expect(prepareRepertoireReplacements(songs)).toBe(true);
+    expect(songs[2]).toMatchObject({
+      title: "Ojitos hechiceros",
+      extra: true,
+      round: 4,
+      active: false,
+      levelStarts: instrumentalClues["30"]!.starts,
+    });
+  });
+
   it("amplía cada pista de catálogo y conserva las ventanas de letra y de los niveles", () => {
     const songs = catalog();
     for (const song of songs) {
