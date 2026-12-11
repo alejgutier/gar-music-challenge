@@ -108,7 +108,7 @@ test("cinco rondas, dos ventanas, marcador, recuperación y podio", async ({
       });
       const total = [0, 3, 5, 8, 10][round];
       if (round === 4) {
-        await click("Saltar espera · Pista 2");
+        await click("Escuchar pista 2 · 2 puntos");
         await expect(
           screen.getByRole("heading", { name: "Pista 2 de 3" }),
         ).toBeVisible();

@@ -360,8 +360,8 @@ export default function App({ practice }: { practice: boolean }) {
       return;
     if (
       s.round === 3 &&
-      (s.phase === "answer" ||
-        (s.phase === "playing" && audioNotice?.mode !== "external"))
+      s.phase === "playing" &&
+      audioNotice?.mode !== "external"
     )
       return;
     if (s.phase === "welcome") {
@@ -387,7 +387,7 @@ export default function App({ practice }: { practice: boolean }) {
       nextInstrumentalClue();
       return;
     }
-    if (s.round !== 3 || s.phase !== "locked") audio.stop();
+    if (s.round !== 3 || !["answer", "locked"].includes(s.phase)) audio.stop();
     setAudioNotice(null);
     if (s.phase === "playing") {
       edit((d) => {
@@ -440,15 +440,14 @@ export default function App({ practice }: { practice: boolean }) {
       !state ||
       state.round !== 4 ||
       state.overlay ||
-      !["ready", "playing", "answer", "locked"].includes(state.phase)
+      !["playing", "answer", "locked"].includes(state.phase)
     )
       return;
     audio.stop();
     setAudioNotice(null);
     edit((draft) => {
       draft.resumePhase = null;
-      if (draft.phase === "ready" || draft.phase === "playing")
-        answerTime(draft);
+      if (draft.phase === "playing") answerTime(draft);
       lock(draft);
       advance(draft);
     });

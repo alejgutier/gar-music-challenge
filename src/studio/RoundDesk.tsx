@@ -41,10 +41,6 @@ import { manualTracks } from "../game/questionClips";
 import { clipRange, stop } from "../media/audio";
 import { QuickScore, QuestionRecap } from "./QuickScore";
 function clueLabel(g: Game) {
-  if (g.phase !== "locked")
-    return moreLevels(g)
-      ? `Saltar espera · Pista ${g.level + 1}`
-      : "Saltar espera y revelar sin acierto";
   return moreLevels(g)
     ? "Escuchar pista " +
         (g.level + 1) +
@@ -64,7 +60,12 @@ export function nextLabel(g: Game) {
         ? "Reproducir fragmento"
         : "Iniciar tiempo de respuesta",
     playing: g.round === 4 ? clueLabel(g) : "Abrir respuestas",
-    answer: g.round === 4 ? clueLabel(g) : "Cerrar y revelar",
+    answer:
+      g.round === 3
+        ? "Saltar espera y puntuar"
+        : g.round === 4
+          ? clueLabel(g)
+          : "Cerrar y revelar",
     locked: g.round === 4 ? clueLabel(g) : "Revelar y puntuar",
     reveal: "Puntuar equipos",
     validate: "Guardar resultados existentes",
@@ -560,29 +561,29 @@ export function Desk(p: DeskProps) {
                 {instrumentalHint(song, g.level)}
               </p>
             )}
-            {g.phase !== "intro" && (
-              <div className="toolbar">
-                <button onClick={p.nextInstrumentalClue}>
-                  <SkipForward /> {clueLabel(g)}
-                </button>
-              </div>
-            )}
             {["playing", "answer", "locked"].includes(g.phase) && (
-              <div className="team-actions">
-                {g.teams.map((team) => (
-                  <button
-                    className="team-action"
-                    key={team.id}
-                    onClick={() =>
-                      p.awardInstrumental(song.id, team.id, g.level)
-                    }
-                  >
-                    <i style={{ background: team.color }} />
-                    <span>{team.name}</span>
-                    <strong>Acertó +{4 - g.level}</strong>
+              <>
+                <div className="team-actions">
+                  {g.teams.map((team) => (
+                    <button
+                      className="team-action"
+                      key={team.id}
+                      onClick={() =>
+                        p.awardInstrumental(song.id, team.id, g.level)
+                      }
+                    >
+                      <i style={{ background: team.color }} />
+                      <span>{team.name}</span>
+                      <strong>Acertó +{4 - g.level}</strong>
+                    </button>
+                  ))}
+                </div>
+                <div className="toolbar">
+                  <button onClick={p.nextInstrumentalClue}>
+                    <SkipForward /> {clueLabel(g)}
                   </button>
-                ))}
-              </div>
+                </div>
+              </>
             )}
           </section>
         )}
@@ -661,7 +662,6 @@ export function Desk(p: DeskProps) {
       <div className="toolbar">
         {!failed &&
           !needsSource &&
-          !(g.round === 3 && g.phase === "answer") &&
           !(g.round === 4 && ["answer", "locked"].includes(g.phase)) &&
           (!["podium", "tie", "validate", "reveal", "playing"].includes(
             g.phase,

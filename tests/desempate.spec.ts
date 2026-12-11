@@ -3,7 +3,7 @@ import { adjust, draw, fresh } from "../src/game/engine";
 import { offlineServer } from "./offlineServer";
 import { wavFixture } from "./wavFixture";
 
-test("corta el instrumental al acertar o saltar la espera y desempata sin YouTube", async ({
+test("corta el instrumental con el primer acierto y desempata cantando sin YouTube", async ({
   page,
   context,
 }) => {
@@ -27,17 +27,16 @@ test("corta el instrumental al acertar o saltar la espera y desempata sin YouTub
     seed.started = seed.roundStart = Date.now();
     seed.phase = "intro";
     seed.round = 4;
-    seed.queue = ["16", "17"];
+    seed.queue = ["16"];
     adjust(seed, seed.teams[1].id, 3, "Resultado de las primeras rondas");
-    for (const song of seed.songs.filter(({ id }) => seed.queue.includes(id))) {
-      Object.assign(song, {
-        asset: "instrumental",
-        youtubeUrl: "",
-        duration: 20,
-        start: 0,
-        levelStarts: [0, 0, 0],
-      });
-    }
+    const song = seed.songs.find((song) => song.id === "16")!;
+    Object.assign(song, {
+      asset: "instrumental",
+      youtubeUrl: "",
+      duration: 20,
+      start: 0,
+      levelStarts: [0, 0, 0],
+    });
     await page.goto(server.url + "/reproductor.html");
     await page.evaluate(
       async ({ seed, bytes }) => {
@@ -94,24 +93,6 @@ test("corta el instrumental al acertar o saltar la espera y desempata sin YouTub
     ).toBe(true);
     await expect(screen.locator(".timer")).toHaveCount(0);
     await expect(button("Los Parranderos Acertó +3")).toHaveCount(0);
-    await button("Siguiente canción").click();
-    await button("Saltar espera · Pista 2").click();
-    await expect(
-      screen.getByRole("heading", { name: "Pista 2 de 3" }),
-    ).toBeVisible();
-    await button("Saltar espera · Pista 3").click();
-    await expect(
-      screen.getByRole("heading", { name: "Pista 3 de 3" }),
-    ).toBeVisible();
-    await button("Saltar espera y revelar sin acierto").click();
-    await expect(
-      screen.getByRole("heading", { name: "Tabaco y ron" }),
-    ).toBeVisible();
-    await expect(screen.getByRole("status")).toHaveText("Sin aciertos.");
-    await expect
-      .poll(() => page.evaluate(() => Reflect.get(window, "instrumental")?.paused))
-      .toBe(true);
-    await expect(screen.locator(".timer")).toHaveCount(0);
     await button("Mostrar clasificación").click();
     await expect(screen.getByText(/Queda Palabra cantada/)).toBeVisible();
     await button("Abrir Palabra cantada").click();

@@ -4,7 +4,7 @@ import { emptyAnswer } from "../src/game/types";
 import { offlineServer } from "./offlineServer";
 import { wavFixture } from "./wavFixture";
 
-test("repetir, puntuar y escuchar la continuación son acciones separadas", async ({
+test("saltar el reloj de la letra revela y puntúa sin volver a reproducir el audio", async ({
   page,
   context,
 }) => {
@@ -97,6 +97,11 @@ test("repetir, puntuar y escuchar la continuación son acciones separadas", asyn
       screen.getByRole("heading", { name: "Pregunta 01" }),
     ).toBeVisible();
     await expectHidden();
+    const skipWait = page.getByRole("button", {
+      name: "Saltar espera y puntuar",
+      exact: true,
+    });
+    await expect(skipWait).toHaveCount(0);
     await page
       .getByRole("button", { name: "Reproducir fragmento", exact: true })
       .click();
@@ -104,7 +109,9 @@ test("repetir, puntuar y escuchar la continuación son acciones separadas", asyn
     await expectHidden();
     const timer = page.locator(".preview .timer");
     await expect(timer).toBeVisible();
-    await expect(screen.getByText(/den su respuesta antes/i)).toBeVisible();
+    await expect(
+      screen.getByText(/entreguen una hoja por equipo/i),
+    ).toBeVisible();
     await expectHidden();
     await page.clock.fastForward(7000);
     await page.getByRole("button", { name: "Repetir preludio" }).click();
@@ -113,6 +120,10 @@ test("repetir, puntuar y escuchar la continuación son acciones separadas", asyn
     await expect(timer).toHaveText(/^(14|15) s$/);
     await page.clock.fastForward(16000);
     await expect(screen.getByText(/respuestas cerradas/i)).toBeVisible();
+    await expect(skipWait).toHaveCount(0);
+    await expect(
+      page.getByRole("button", { name: "Revelar y puntuar", exact: true }),
+    ).toBeVisible();
     await expectHidden();
 
     await page.locator("body").press("r");
@@ -125,12 +136,10 @@ test("repetir, puntuar y escuchar la continuación son acciones separadas", asyn
       expect(stop).toBeGreaterThanOrEqual(1.19);
       expect(stop).toBeLessThan(1.3);
     }
-    await page.clock.fastForward(16000);
-    await expect(screen.getByText(/respuestas cerradas/i)).toBeVisible();
     await expectHidden();
-    await page
-      .getByRole("button", { name: "Revelar y puntuar", exact: true })
-      .click();
+    await expect(timer).toBeVisible();
+    await skipWait.click();
+    await expect(timer).toHaveCount(0);
     await expect(
       page.getByRole("button", { name: "Acertó +3", exact: true }).first(),
     ).toBeVisible();

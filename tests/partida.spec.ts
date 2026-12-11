@@ -79,7 +79,7 @@ test("modalidad Completa: 36 preguntas, año confirmado, saldo diferido y Palabr
         });
         if (r === 4) {
           if (i === 0) {
-            await click("Saltar espera · Pista 2");
+            await click("Escuchar pista 2 · 2 puntos");
             await click("Los Cañonazos Acertó +2");
             total += 2;
           } else {
@@ -117,9 +117,11 @@ test("modalidad Completa: 36 preguntas, año confirmado, saldo diferido y Palabr
           if (i === 0) {
             await page.locator("body").press("r");
             await expect(screen.locator(".timer")).toBeVisible();
+            await click("Saltar espera y puntuar");
+          } else {
+            await page.clock.fastForward(16000);
+            await click("Revelar y puntuar");
           }
-          await page.clock.fastForward(16000);
-          await click("Revelar y puntuar");
           await expect(screen.locator(".lyric-reveal")).toContainText(
             song.lyricAnswer!,
           );
