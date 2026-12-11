@@ -482,9 +482,10 @@ nav button[aria-current="page"] {
   width: 20px;
 }
 .round-item {
-  display: flex;
-  align-items: center;
-  gap: 13px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.3rem 13px;
   padding: 10px 16px;
   flex: 1;
   border-bottom: 1px solid #dedfce;
@@ -508,9 +509,21 @@ nav button[aria-current="page"] {
 }
 .round-item > span {
   font-size: 0.85rem;
-  margin-left: auto;
   color: #63705f;
   white-space: nowrap;
+}
+.round-instruction,
+.round-results {
+  grid-column: 2 / -1;
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+.round-results {
+  color: #465c4d;
+}
+.round-results strong {
+  margin-right: 0.2rem;
 }
 .round-no {
   background: #e4eadb;

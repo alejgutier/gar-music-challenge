@@ -440,14 +440,15 @@ export default function App({ practice }: { practice: boolean }) {
       !state ||
       state.round !== 4 ||
       state.overlay ||
-      !["playing", "answer", "locked"].includes(state.phase)
+      !["ready", "playing", "answer", "locked"].includes(state.phase)
     )
       return;
     audio.stop();
     setAudioNotice(null);
     edit((draft) => {
       draft.resumePhase = null;
-      if (draft.phase === "playing") answerTime(draft);
+      if (draft.phase === "ready" || draft.phase === "playing")
+        answerTime(draft);
       lock(draft);
       advance(draft);
     });

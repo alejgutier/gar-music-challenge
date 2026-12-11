@@ -11,6 +11,7 @@ import {
   AudioLines,
 } from "lucide-react";
 import { type Game, rounds } from "../game/types";
+import { roundBriefs } from "../game/roundBriefs";
 import {
   current,
   answerTime,
@@ -40,6 +41,10 @@ import { manualTracks } from "../game/questionClips";
 import { clipRange, stop } from "../media/audio";
 import { QuickScore, QuestionRecap } from "./QuickScore";
 function clueLabel(g: Game) {
+  if (g.phase !== "locked")
+    return moreLevels(g)
+      ? `Saltar espera · Pista ${g.level + 1}`
+      : "Saltar espera y revelar sin acierto";
   return moreLevels(g)
     ? "Escuchar pista " +
         (g.level + 1) +
@@ -555,29 +560,29 @@ export function Desk(p: DeskProps) {
                 {instrumentalHint(song, g.level)}
               </p>
             )}
+            {g.phase !== "intro" && (
+              <div className="toolbar">
+                <button onClick={p.nextInstrumentalClue}>
+                  <SkipForward /> {clueLabel(g)}
+                </button>
+              </div>
+            )}
             {["playing", "answer", "locked"].includes(g.phase) && (
-              <>
-                <div className="team-actions">
-                  {g.teams.map((team) => (
-                    <button
-                      className="team-action"
-                      key={team.id}
-                      onClick={() =>
-                        p.awardInstrumental(song.id, team.id, g.level)
-                      }
-                    >
-                      <i style={{ background: team.color }} />
-                      <span>{team.name}</span>
-                      <strong>Acertó +{4 - g.level}</strong>
-                    </button>
-                  ))}
-                </div>
-                <div className="toolbar">
-                  <button onClick={p.nextInstrumentalClue}>
-                    <SkipForward /> {clueLabel(g)}
+              <div className="team-actions">
+                {g.teams.map((team) => (
+                  <button
+                    className="team-action"
+                    key={team.id}
+                    onClick={() =>
+                      p.awardInstrumental(song.id, team.id, g.level)
+                    }
+                  >
+                    <i style={{ background: team.color }} />
+                    <span>{team.name}</span>
+                    <strong>Acertó +{4 - g.level}</strong>
                   </button>
-                </div>
-              </>
+                ))}
+              </div>
             )}
           </section>
         )}
@@ -789,32 +794,36 @@ export function Desk(p: DeskProps) {
 }
 export function Rundown({ g }: { g: Game }) {
   return (
-    <aside className="rundown">
+    <aside className="rundown" aria-label="Guion de rondas">
       <div className="rundown-top">
         <ListMusic />
         <strong>Escaleta del concurso</strong>
       </div>
-      {Object.entries(rounds).map(([n, title]) => (
+      {([1, 2, 3, 4, 5] as const).map((round) => (
         <div
-          key={n}
+          key={round}
           className={
             "round-item " +
-            (g.started && g.round === Number(n) ? "current" : "")
+            (g.started && g.round === round ? "current" : "")
           }
         >
           <div className="round-no">
-            {n === "5" ? <Trophy size={18} /> : String(n).padStart(2, "0")}
+            {round === 5 ? <Trophy size={18} /> : String(round).padStart(2, "0")}
           </div>
           <div>
-            <small>{"RONDA " + n}</small>
-            <b>{title}</b>
+            <small>RONDA {round}</small>
+            <b>{rounds[round]}</b>
           </div>
-          {n !== "5" && (
+          {round !== 5 && (
             <span>
-              {g.songs.filter((s) => s.active && s.round === Number(n)).length}{" "}
+              {g.songs.filter((s) => s.active && s.round === round).length}{" "}
               ♫
             </span>
           )}
+          <p className="round-instruction">{roundBriefs[round].instruction}</p>
+          <p className="round-results">
+            <strong>Registro</strong> {roundBriefs[round].results}
+          </p>
         </div>
       ))}
       <div className="rundown-end">

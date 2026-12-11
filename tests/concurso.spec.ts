@@ -20,6 +20,17 @@ test("cinco rondas, dos ventanas, marcador, recuperación y podio", async ({
     await expect(
       page.getByRole("heading", { name: "Cabina de control." }),
     ).toBeVisible();
+    const rundown = page.getByRole("complementary", { name: "Guion de rondas" });
+    await expect(rundown.locator(".round-item")).toHaveCount(5);
+    for (const round of await rundown.locator(".round-item").all()) {
+      await expect(round.locator(".round-instruction")).toBeVisible();
+      await expect(round.locator(".round-results")).toContainText("Registro");
+    }
+    await expect(rundown.getByText(/en una hoja/)).toHaveCount(3);
+    await expect(rundown.getByText(/Digan el título en voz alta/)).toBeVisible();
+    await expect(
+      rundown.getByText(/canten un fragmento de cada una/),
+    ).toBeVisible();
     await page.screenshot({ path: "test-results/cabina.png" });
     await tab("Equipos").click();
     await page
@@ -97,7 +108,7 @@ test("cinco rondas, dos ventanas, marcador, recuperación y podio", async ({
       });
       const total = [0, 3, 5, 8, 10][round];
       if (round === 4) {
-        await click("Escuchar pista 2 · 2 puntos");
+        await click("Saltar espera · Pista 2");
         await expect(
           screen.getByRole("heading", { name: "Pista 2 de 3" }),
         ).toBeVisible();

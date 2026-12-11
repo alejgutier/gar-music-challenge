@@ -79,7 +79,7 @@ test("modalidad Completa: 36 preguntas, año confirmado, saldo diferido y Palabr
         });
         if (r === 4) {
           if (i === 0) {
-            await click("Escuchar pista 2 · 2 puntos");
+            await click("Saltar espera · Pista 2");
             await click("Los Cañonazos Acertó +2");
             total += 2;
           } else {

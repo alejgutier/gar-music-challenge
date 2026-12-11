@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Disc3, Radio, Maximize, Star } from "lucide-react";
-import { bonusPoints, bonusTurns, singingPrompt } from "../game/singing";
+import { bonusPoints, bonusTurns } from "../game/singing";
+import { roundBriefs } from "../game/roundBriefs";
 import { Board } from "./Board";
 import { channelName, type PublicView } from "./public";
 import { useAsset } from "../media/useAsset";
@@ -20,14 +21,6 @@ export function useNow() {
   }, []);
   return now;
 }
-const instructions = [
-  "",
-  "Reconozcan el título y el intérprete.",
-  "Identifiquen el título, el intérprete y el año exacto.",
-  "Escuchen el preludio. Cuando se corte la música, completen la frase.",
-  "Digan el título en voz alta. El primer equipo en acertar gana la pista.",
-  singingPrompt,
-];
 export function Stage({
   v,
   preview = false,
@@ -127,14 +120,14 @@ export function Stage({
                           ? v.revealed.artist +
                             (v.revealed.year ? " · " + v.revealed.year : "")
                           : v.yearExcluded
-                            ? "Título e intérprete · 1 punto por cada acierto. El año no puntúa."
-                            : instructions[v.round]}
+                            ? "Escriban el título y el intérprete en una hoja. Cada acierto vale 1 punto."
+                            : roundBriefs[v.round].instruction}
                     </p>
                     {v.phase === "answer" && (
                       <p className="stage-cue">
                         {v.round === 4
                           ? "Capitanes, digan el título en voz alta."
-                          : "Capitanes, den su respuesta antes de que termine el tiempo."}
+                          : "Capitanes, entreguen una hoja por equipo cuando cierre el reloj."}
                       </p>
                     )}
                     {v.phase === "locked" && (
@@ -153,9 +146,8 @@ export function Stage({
                     )}
                     {v.phase === "draw" && (
                       <p className="rules">
-                        El capitán entrega la respuesta antes del cierre.
-                        Jueguen de memoria, sin búsquedas ni reconocimiento
-                        musical.
+                        El capitán representa al equipo en cada reto. Jueguen
+                        de memoria, sin búsquedas ni reconocimiento musical.
                       </p>
                     )}
                     {v.phase === "draw" && (
