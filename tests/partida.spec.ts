@@ -230,19 +230,19 @@ test("modalidad Completa: 36 preguntas, año confirmado, saldo diferido y Palabr
     await click("Abrir Palabra cantada");
     await click("Mostrar palabra · 20 s");
     await click("Dar paso al canto");
-    await click("Los Parranderos Ganó +5");
+    await click("Los Parranderos Ganó +4");
     for (let turn = 2; turn <= 5; turn++) {
       await click("Mostrar palabra · 20 s");
       await click("Dar paso al canto");
       await click(
         turn === 5
-          ? "Los Parranderos Ganó +5"
+          ? "Los Parranderos Ganó +4"
           : "Sin ganador · siguiente vuelta",
       );
     }
     await click("Presentar podio");
     await expect(screen.locator(".step1")).toContainText("107 puntos");
-    await expect(screen.locator(".step2")).toContainText("22 puntos");
+    await expect(screen.locator(".step2")).toContainText("20 puntos");
     await expect(
       page.getByText("Guardado local", { exact: false }),
     ).toBeVisible();
